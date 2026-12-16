@@ -4,6 +4,8 @@ import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import ScrollRail from '../components/ScrollRail.astro';
 import SectionRail from '../components/SectionRail.astro';
+import { paperMonth, papers } from '../lib/papers';
+import { scholarlyArticleSchema } from '../lib/schema';
 
 const nav = [
   { href: '#areas', label: 'Areas' },
@@ -40,38 +42,11 @@ const areas = [
     note: 'The parts of the toolkit the rest of the work keeps reaching for.',
   },
 ];
-
-/* Real work only. The index is never padded. */
-const papers = [
-  {
-    title:
-      'When Routing Doesn’t Move the Loss: Genre-Associated Routing Specialisation in a 125M-Parameter Hybrid Language Model',
-    ref: 'openreview.net/forum?id=uZuaQlxfwG',
-    venue: 'TMLR',
-    date: 'Sep 2026',
-    href: 'https://openreview.net/forum?id=uZuaQlxfwG',
-  },
-  {
-    title:
-      'Usable Information Theory: A Framework for Meaning, Utility, and Intelligence in Bounded Agents',
-    ref: 'doi 10.5281/zenodo.21063048',
-    venue: 'Preprint · Zenodo',
-    date: 'Jun 2026',
-    href: 'https://zenodo.org/records/21063048',
-  },
-  {
-    title:
-      'Aham: A Metacognitive Architecture for Latent-Steered Theory-of-Mind in Large Language Models',
-    ref: 'doi 10.5281/zenodo.18154827',
-    venue: 'Preprint · Zenodo',
-    date: 'Jan 2026',
-    href: 'https://zenodo.org/records/18154827',
-  },
-];
 ---
 
 <Base
   ground="paper"
+  schema={papers.map(scholarlyArticleSchema)}
   title="K Research — the research arm of Kaaldarshi"
   description="K Research is where the theory behind Kaaldarshi's systems gets worked out. We publish openly where we can: information theory, learning architectures, cognitive systems and applied mathematics."
 >
@@ -175,7 +150,7 @@ const papers = [
                 <span class="mono paper__ref">{paper.ref}</span>
               </span>
               <span class="mono index__venue paper__venue">{paper.venue}</span>
-              <span class="mono index__date paper__date">{paper.date}</span>
+              <span class="mono index__date paper__date">{paperMonth(paper)}</span>
             </a>
           ))
         }

@@ -1,6 +1,8 @@
 ---
 import '../styles/global.css';
+import JsonLd from '../components/JsonLd.astro';
 import MarkBezel from '../components/MarkBezel.astro';
+import { organizationSchema, websiteSchema } from '../lib/schema';
 import { absoluteUrl, canonicalPath } from '../lib/urls';
 
 interface Props {
@@ -9,14 +11,24 @@ interface Props {
   ground?: 'ink' | 'paper';
   /** Keeps utility pages (404, form confirmation) out of search results. */
   noindex?: boolean;
+  /** Page-specific structured data, added to Organization and WebSite. */
+  schema?: object[];
 }
 
-const { title, description, ground = 'ink', noindex = false } = Astro.props;
+const {
+  title,
+  description,
+  ground = 'ink',
+  noindex = false,
+  schema = [],
+} = Astro.props;
+
+const site = Astro.site!.href;
 
 // build.format 'file' makes Astro.url.pathname "/udant.html"; the page is
 // served, linked and listed in the sitemap as "/udant".
-const canonical = absoluteUrl(canonicalPath(Astro.url.pathname), Astro.site!);
-const ogImage = absoluteUrl('/og.png', Astro.site!);
+const canonical = absoluteUrl(canonicalPath(Astro.url.pathname), site);
+const ogImage = absoluteUrl('/og.png', site);
 const themeColor = ground === 'paper' ? '#F4F2ED' : '#0B0C0E';
 const htmlClass = ground === 'paper' ? 'ground-paper' : undefined;
 ---
@@ -62,6 +74,7 @@ const htmlClass = ground === 'paper' ? 'ground-paper' : undefined;
       crossorigin
     />
 
+    <JsonLd data={[organizationSchema(site), websiteSchema(site), ...schema]} />
     <script is:inline src="/js/boot.js"></script>
   </head>
 

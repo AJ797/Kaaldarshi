@@ -1,0 +1,13 @@
+---
+/* A data block, not executable script, so script-src 'self' does not apply.
+   is:inline stops Astro trying to bundle it. */
+import { serializeJsonLd } from '../lib/schema';
+
+interface Props {
+  data: object | object[];
+}
+
+const { data } = Astro.props;
+---
+
+<script is:inline type="application/ld+json" set:html={serializeJsonLd(data)} />
