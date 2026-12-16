@@ -50,7 +50,9 @@ project's Design canvas.
 path, traced from the supplied raster with marching squares plus
 Douglas-Peucker simplification — 14 subpaths, 341 points, 3.4KB, crisp from
 20px to full bleed. It takes `currentColor`, so it recolours with the ground.
-`public/favicon.svg` and `public/og.svg` are generated from the same path.
+`public/favicon.svg` and `tools/og.svg` are generated from the same path.
+`node tools/make-images.mjs` renders them to `public/og.png` (link previews do
+not accept SVG) and `public/logo.png`.
 
 **The artwork is never animated internally.** Its ring, spokes and triangle
 share hole boundaries and cannot be separated without distorting it. Motion

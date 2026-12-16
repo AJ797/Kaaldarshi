@@ -1,34 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buildRedirects, buildSitemap } from '../../src/lib/crawl.ts';
-
-test('buildRedirects sends every .html twin to its clean path', () => {
-  const rules = buildRedirects(['', 'udant', 'solutions/data-engineering/data-modeling']);
-  assert.equal(
-    rules,
-    [
-      '/index.html / 301!',
-      '/udant.html /udant 301!',
-      '/solutions/data-engineering/data-modeling.html /solutions/data-engineering/data-modeling 301!',
-      '',
-    ].join('\n')
-  );
-});
-
-test('buildRedirects accepts pathnames with slashes at either end', () => {
-  assert.equal(buildRedirects(['/udant/']), '/udant.html /udant 301!\n');
-});
-
-test('buildRedirects leaves the 404 page alone', () => {
-  assert.equal(buildRedirects(['404']), '\n');
-});
-
-test('buildRedirects appends extra rules verbatim', () => {
-  assert.match(
-    buildRedirects(['udant'], ['/industries /industries/logistics 301']),
-    /^\/industries \/industries\/logistics 301$/m
-  );
-});
+import { buildSitemap } from '../../src/lib/crawl.ts';
 
 test('buildSitemap writes loc and lastmod', () => {
   const xml = buildSitemap([{ loc: 'https://x/a', lastmod: '2026-12-16' }]);

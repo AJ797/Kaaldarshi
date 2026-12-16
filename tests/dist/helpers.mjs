@@ -3,6 +3,9 @@ import { join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { canonicalPath } from '../../src/lib/urls.ts';
 
+/** The origin tests/build.mjs builds with. */
+export const SITE = 'https://kaaldarshi.systems';
+
 export const DIST = fileURLToPath(new URL('../../dist/', import.meta.url));
 
 /** Every built page, with the clean path it is meant to be served at. */

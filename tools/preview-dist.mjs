@@ -1,5 +1,6 @@
 /* Serves dist/ with the Content-Security-Policy from netlify.toml, so policy
    violations show up locally. `astro dev` and `astro preview` send no CSP.
+   It does not imitate Netlify's redirects or its other headers.
      npm run build && node tools/preview-dist.mjs [port] */
 import { createServer } from 'node:http';
 import { existsSync, readFileSync, statSync } from 'node:fs';
@@ -30,7 +31,12 @@ const TYPES = {
 const isFile = (file) => existsSync(file) && statSync(file).isFile();
 
 createServer((req, res) => {
-  const path = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname));
+  let path;
+  try {
+    path = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname));
+  } catch {
+    return res.writeHead(400).end();
+  }
   const base = join(dist, path);
   if (!base.startsWith(dist)) return res.writeHead(400).end();
   const file = [base, `${base}.html`, join(base, 'index.html')].find(isFile);

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { DIST, attr, pages } from './helpers.mjs';
+import { DIST, SITE, attr, pages } from './helpers.mjs';
 
 /** Width and height from a PNG's IHDR chunk. */
 function pngSize(name) {
@@ -24,7 +24,7 @@ for (const { path, html } of pages()) {
     for (const property of ['og:image', 'twitter:image']) {
       const key = property.startsWith('og') ? 'property' : 'name';
       const url = attr(html, new RegExp(`<meta[^>]*${key}="${property}"[^>]*>`), 'content');
-      assert.equal(new URL(url).pathname, '/og.png');
+      assert.equal(url, `${SITE}/og.png`);
     }
   });
 }

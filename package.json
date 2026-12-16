@@ -13,7 +13,7 @@
     "preview": "astro preview",
     "audit": "npm audit --omit=dev",
     "test": "node --test \"tests/unit/*.test.mjs\"",
-    "test:dist": "astro build && node --test \"tests/dist/*.test.mjs\"",
+    "test:dist": "node tests/build.mjs && node --test \"tests/dist/*.test.mjs\"",
     "test:release": "node --test \"tests/release/*.test.mjs\""
   },
   "dependencies": {

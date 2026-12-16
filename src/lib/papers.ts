@@ -7,6 +7,7 @@ export interface Paper {
   href: string;
   /** Short reference shown under the title. */
   ref: string;
+  doi?: string;
 }
 
 export const papers: Paper[] = [
@@ -25,6 +26,7 @@ export const papers: Paper[] = [
     venue: 'Preprint · Zenodo',
     date: '2026-06',
     href: 'https://zenodo.org/records/21063048',
+    doi: '10.5281/zenodo.21063048',
   },
   {
     title:
@@ -33,6 +35,7 @@ export const papers: Paper[] = [
     venue: 'Preprint · Zenodo',
     date: '2026-01',
     href: 'https://zenodo.org/records/18154827',
+    doi: '10.5281/zenodo.18154827',
   },
 ];
 
