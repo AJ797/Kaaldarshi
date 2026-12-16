@@ -2,7 +2,7 @@
 import Breadcrumbs, { type Crumb } from './Breadcrumbs.astro';
 
 /* The opening of every inner page. The default slot takes actions; "figure"
-   takes a schematic, shown beside the heading on wide screens. */
+   takes a small schematic, shown above the heading. */
 interface Props {
   title: string;
   kicker?: string;
@@ -18,27 +18,19 @@ const hasFigure = Astro.slots.has('figure');
   <div class="hero__field" aria-hidden="true"></div>
   <div class="hero__inner wrap">
     {crumbs && <Breadcrumbs items={crumbs} />}
-    <div class:list={['page-hero__grid', hasFigure && 'page-hero__grid--figure']}>
-      <div>
-        {
-          kicker && (
-            <p class="kicker">
-              <span class="kicker__rule" aria-hidden="true" />
-              <span class="label">{kicker}</span>
-            </p>
-          )
-        }
-        <h1 class="t-display-2 page-hero__title">{title}</h1>
-        {lede && <p class="t-lede page-hero__lede">{lede}</p>}
-        <slot />
-      </div>
+    <div class="page-hero__body">
+      {hasFigure && <div class="page-hero__figure" aria-hidden="true"><slot name="figure" /></div>}
       {
-        hasFigure && (
-          <div class="page-hero__figure" aria-hidden="true">
-            <slot name="figure" />
-          </div>
+        kicker && (
+          <p class="kicker">
+            <span class="kicker__rule" aria-hidden="true" />
+            <span class="label">{kicker}</span>
+          </p>
         )
       }
+      <h1 class="t-display-2 page-hero__title">{title}</h1>
+      {lede && <p class="t-lede page-hero__lede">{lede}</p>}
+      <slot />
     </div>
   </div>
 </section>
@@ -48,8 +40,13 @@ const hasFigure = Astro.slots.has('figure');
     padding-block: clamp(28px, 3vw, 44px) clamp(56px, 7vw, 104px);
   }
 
-  .page-hero__grid {
-    margin-block-start: clamp(40px, 6vw, 88px);
+  .page-hero__body {
+    margin-block-start: clamp(36px, 4.5vw, 64px);
+  }
+
+  .page-hero__figure {
+    width: 72px;
+    margin-block-end: 28px;
   }
 
   .page-hero__title {
@@ -60,22 +57,5 @@ const hasFigure = Astro.slots.has('figure');
   .page-hero__lede {
     margin-block-start: clamp(24px, 2.6vw, 36px);
     max-width: 58ch;
-  }
-
-  .page-hero__figure {
-    display: none;
-  }
-
-  @media (min-width: 1000px) {
-    .page-hero__grid--figure {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 280px;
-      gap: 64px;
-      align-items: end;
-    }
-
-    .page-hero__figure {
-      display: block;
-    }
   }
 </style>

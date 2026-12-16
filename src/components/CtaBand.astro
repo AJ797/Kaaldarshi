@@ -1,0 +1,45 @@
+---
+interface Props {
+  /** A value from NEEDS; pre-selects it on the contact form. */
+  need?: string;
+  heading?: string;
+  body?: string;
+}
+
+const {
+  need,
+  heading = 'Tell us what is not working.',
+  body = 'A paragraph is enough. If it looks like something we can help with, the first step is a conversation, not a proposal.',
+} = Astro.props;
+---
+
+<section class="section">
+  <div class="wrap panel cta reveal">
+    <div>
+      <h2 class="t-h4">{heading}</h2>
+      <p class="cta__body">{body}</p>
+    </div>
+    <a class="btn btn--primary" href={need ? `/contact?need=${need}` : '/contact'}>
+      Start a conversation
+      <span class="btn__arrow" aria-hidden="true">→</span>
+    </a>
+  </div>
+</section>
+
+<style>
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px 64px;
+    align-items: end;
+    justify-content: space-between;
+  }
+
+  .cta__body {
+    margin: 18px 0 0;
+    max-width: 52ch;
+    font-size: 16px;
+    line-height: 1.68;
+    color: var(--ink-2);
+  }
+</style>

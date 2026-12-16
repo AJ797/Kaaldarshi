@@ -1,0 +1,151 @@
+---
+import Base from '../../layouts/Base.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import EngagementSteps from '../../components/EngagementSteps.astro';
+import HeadedSection from '../../components/HeadedSection.astro';
+import PageHero from '../../components/PageHero.astro';
+import PillarGlyph from '../../components/PillarGlyph.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import { breadcrumbSchema } from '../../lib/schema';
+import { getSolutions, pillarPath, servicePath } from '../../lib/solutions';
+
+const solutions = await getSolutions();
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Solutions', path: '/solutions' },
+];
+---
+
+<Base
+  title="Data and Analytics Services | Kaaldarshi"
+  description="Data and analytics services for mid-sized companies: custom ERP and CRM, data engineering, forecasting, live operations and the running of it all."
+  schema={[breadcrumbSchema(crumbs, Astro.site!.href)]}
+>
+  <SiteHeader slot="header" />
+
+  <PageHero
+    title="Data and analytics services"
+    lede="We design, build and run the systems a company works from: the data underneath, the software on top, and the analysis that tells people what to do next."
+    crumbs={crumbs}
+  />
+
+  <section id="pillars" class="section">
+    <div class="wrap pillars">
+      {
+        solutions.map(({ pillar, services }) => (
+          <article class="pillar reveal">
+            <div class="pillar__glyph">
+              <PillarGlyph pillar={pillar.id} />
+            </div>
+            <div>
+              <h2 class="pillar__name">
+                <a href={pillarPath(pillar)}>{pillar.data.name}</a>
+              </h2>
+              <p class="pillar__summary">{pillar.data.summary}</p>
+            </div>
+            <ul class="pillar__services">
+              {services.map((service) => (
+                <li>
+                  <a href={servicePath(service)}>{service.data.name}</a>
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <HeadedSection id="engagement" label="How it runs" heading="Pilot first. Then we build it, and keep running it.">
+    <EngagementSteps />
+  </HeadedSection>
+
+  <CtaBand />
+
+  <SiteFooter slot="footer" />
+</Base>
+
+<style>
+  .pillar {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr);
+    gap: 24px 32px;
+    padding-block: 44px;
+    border-top: 1px solid var(--hairline);
+  }
+
+  .pillar:last-child {
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .pillar__name {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(26px, 2.8vw, 38px);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+  }
+
+  .pillar__name a {
+    color: var(--ink);
+    text-decoration: none;
+    transition: color var(--quick) ease-out;
+  }
+
+  .pillar__name a:hover {
+    color: var(--signal-ink);
+  }
+
+  .pillar__summary {
+    margin: 16px 0 0;
+    max-width: 46ch;
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--ink-2);
+  }
+
+  .pillar__services {
+    grid-column: 1 / -1;
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pillar__services a {
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+    font-size: 15px;
+    color: var(--ink-2);
+    text-decoration: none;
+    transition: color var(--quick) ease-out;
+  }
+
+  .pillar__services a:hover {
+    color: var(--ink);
+  }
+
+  @media (min-width: 620px) {
+    .pillar__services {
+      grid-column: 2;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 24px;
+    }
+  }
+
+  @media (min-width: 980px) {
+    .pillar {
+      grid-template-columns: 112px minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: 56px;
+      padding-block: 56px;
+    }
+
+    .pillar__services {
+      grid-column: 3;
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
