@@ -7,7 +7,8 @@ search volumes are pulled (see "Demand provenance").
 
 Which search needs Kaaldarshi's new pages should own, one primary need per
 page, so that the site (a) becomes discoverable for its Solutions services,
-(b) converts its first clients (mid-sized companies and 3PLs), and (c) builds
+(b) converts operations-heavy businesses, mid-sized companies first, without
+headlining any one client type, and (c) builds
 toward leadership on the big category searches without its own pages
 competing with each other.
 
@@ -45,6 +46,15 @@ was not worked around.
 | 3pl analytics | Guides and blog posts | 3PL operators (Rush Order, Becker, G10, Group O) and WMS vendors (Linnworks, Cybership, Cleverence) | **No data or analytics consultancy ranks.** Open lane. Intent is a guide. |
 | demand forecasting for logistics companies | Guides + academic papers | Throughput, GoFreight, Transmetrics, SAP; ScienceDirect, ResearchGate | Informational. Academic sources rank, which favours K Research-backed writing. |
 
+**Second sample, 2026-12-16, region `in-en`** (added after the owner set India
+as the first market):
+
+| Query | What ranks | Who ranks | Implication |
+| --- | --- | --- | --- |
+| custom erp development | Vendor service pages, mostly Indian firms, plus one guide | Naapbooks, Zenflow, Arobit, Milestone, CG-VAK, CSD ERP; Itransition; DevSquad | Commercial and India-heavy. Titles of the form "Custom ERP Development Company in India" dominate (see section 6a). |
+| mlops services | Service pages + one listicle + one vendor guide | Rapyder, Toptal, Mindpath, Azilen, Xongolab, Intellias, Nexuslink; worldmetrics; Databricks | Commercial; specialists rank. |
+| byoc bring your own cloud data platform | Definitions and vendor docs only | Confluent, TrueFoundry, Redpanda, Aiven, Airbyte, Northflank, Vercel | **No service intent.** BYOC is a deployment-model term owned by platform vendors. It is explained on the Platform & Operations pillar, not given its own service page. |
+
 **Recurring winners on commercial queries:** Itransition, Innowise, Toptal.
 Their pattern is one deep, specific page per service — not a scale claim.
 That is the pattern to match and beat; it is not gated on headcount.
@@ -53,8 +63,8 @@ That is the pattern to match and beat; it is not gated on headcount.
 
 No search volumes or difficulty scores appear in this document, because none
 were measured. The owner has Semrush; volumes, KD and intent tags should be
-pulled for every query family below via Keyword Overview (US database, and the
-India database if that market is confirmed), dated, and added as a column.
+pulled for every query family below via Keyword Overview, **India database
+first** (the first market), then US, dated, and added as a column.
 Vendor numbers are estimates and get re-pulled quarterly.
 
 ## 5. Page ownership map
@@ -84,9 +94,9 @@ pages are built in wave 1 and earn rank as the pages beneath them accumulate.
 | `…/data-engineering/data-pipelines` | data pipeline development | ETL services; data warehouse development; ELT pipelines | N |
 | `…/data-engineering/platform-modernization` | data platform modernization | legacy data migration; cloud data migration services | N |
 | `…/data-engineering/systems-integration` | data integration services | system integration services; API integration for business systems | N |
-| `/solutions/business-systems` | ERP and CRM services | business systems implementation; ERP CRM consulting | **L** |
-| `…/business-systems/erp-implementation` | ERP implementation services | ERP integration; ERP consulting for mid-sized companies | **L** |
-| `…/business-systems/crm-implementation` | CRM implementation services | CRM customization; CRM integration services | **L** |
+| `/solutions/business-systems` | custom ERP and CRM development | business systems development; custom business software | **L** |
+| `…/business-systems/custom-erp-development` | custom ERP development | ERP implementation services; ERP integration; ERP software development | **L** |
+| `…/business-systems/custom-crm-development` | custom CRM development | CRM implementation services; CRM customization; CRM integration | **L** |
 | `…/business-systems/custom-software` | custom business software development | internal tools development; custom operations software | N |
 | `/solutions/analytics-ai` | advanced analytics and AI services | AI and analytics consulting; data science services | **L** |
 | `…/analytics-ai/predictive-analytics` | predictive analytics services | predictive modeling services; predictive analytics consulting | **L** |
@@ -101,6 +111,10 @@ pages are built in wave 1 and earn rank as the pages beneath them accumulate.
 | `/solutions/strategy` | data strategy consulting | data and AI strategy; analytics roadmap | **L** |
 | `…/strategy/data-audit` | data audit services | data maturity assessment; data quality audit | N |
 | `…/strategy/data-roadmap` | data and AI roadmap | analytics roadmap consulting; data transformation roadmap | N |
+| `/solutions/platform-operations` | data platform services | cloud-native data platform; bring your own cloud (BYOC); managed data platform | **L** |
+| `…/platform-operations/mlops` | MLOps services | MLOps consulting; ML model deployment and monitoring; ML CI/CD | **L** |
+| `…/platform-operations/llmops` | LLMOps services | LLM deployment and monitoring; LLM evaluation | N |
+| `…/platform-operations/managed-operations` | managed analytics services | managed data operations; data platform operations | N |
 
 ### Industries
 
@@ -126,6 +140,19 @@ pages are built in wave 1 and earn rank as the pages beneath them accumulate.
 | "operational intelligence": pillar vs article | The **pillar** owns it outright, including the definition. No separate "what is" article. |
 | "predictive analytics": pillar `analytics-ai` vs service | The **service** page owns "predictive analytics services". The pillar owns the umbrella "advanced analytics and AI services". |
 | "supply chain risk": OI service vs Udant vs chokepoints guide | Service owns "supply chain risk monitoring" (buying intent); Udant owns "geopolitical risk monitoring" (platform intent); guide owns "shipping chokepoints" (learning intent). |
+| Machine learning vs MLOps | `analytics-ai/machine-learning` owns building models ("machine learning development services"); `platform-operations/mlops` owns running them in production ("MLOps services"). |
+| Platform pillar vs managed operations | The pillar owns the umbrella "data platform services" and the BYOC definition; `managed-operations` owns "managed analytics services". |
+| "ERP implementation" vs "custom ERP development" | One page. Kaaldarshi builds in-house, so `custom-erp-development` owns "custom ERP development" and carries "ERP implementation" as supporting language. Same for CRM. |
+
+## 6a. Location in titles
+
+Indian result sets for commercial queries reward titles ending "…Company in
+India". The owner's direction is India first without limiting to India, so
+titles and H1s stay **location-neutral**. India, the US and the EU are
+signalled through body copy, the About page and `areaServed` in structured
+data. Trade-off accepted: some India-specific ranking strength is given up to
+keep the pages usable in every market. Revisit if Search Console shows India
+impressions with weak click-through.
 
 ## 7. Head-term leadership track
 
@@ -159,7 +186,9 @@ category term:
 | Separate "what is operational intelligence" article | Declined | Would cannibalize the pillar. |
 | `/industries` hub page with one industry | Deferred | A one-item hub is a stub. `/industries` redirects to `/industries/logistics` until a second industry exists. |
 | Mid-market segment page ("data analytics for mid-sized companies") | Deferred to wave 2 | Real demand likely; needs the core pages first. |
-| Platform-specific pages (e.g. "Odoo implementation", "Zoho CRM implementation") | **Owner decision needed** | Large mid-market search families, but only if Kaaldarshi genuinely works on those platforms. |
+| Platform-specific pages (e.g. "Odoo implementation", "Zoho CRM implementation") | Declined | Owner: systems are built in-house; naming third-party platforms would be untrue. |
+| Standalone BYOC service page | Declined | No service intent in the result set (section 3); explained on the pillar instead. |
+| "…in India" in titles | Declined | Location-neutral titles by owner direction (section 6a). |
 | FAQ rich results | Not relied on | FAQ markup can ship where a visible FAQ exists, but rich-result display is not expected for this site type. |
 
 ## 10. Refresh trigger

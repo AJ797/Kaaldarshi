@@ -7,10 +7,11 @@ SEO pass; it owns every keyword decision referenced here).
 
 Kaaldarshi has been presented as an intelligence-software company because the
 site only describes Udant. Clients are now lined up for a services arm,
-**Kaaldarshi Solutions**: ERP and CRM work, custom data modelling, predictive
-analytics, operational intelligence and related data services. The first
-clients are mid-sized companies and third-party logistics firms (3PLs), with
-more coming.
+**Kaaldarshi Solutions**: custom ERP and CRM systems, custom data modelling,
+predictive analytics, operational intelligence and related data services,
+built in-house and kept running by Kaaldarshi (section 3a). Early clients
+include mid-sized companies and logistics firms. The site does not headline
+any one client type: that would narrow who it speaks to.
 
 The overhaul makes the site describe the real company — three arms, with
 Solutions as the commercial lead — and builds it to be found, for the big
@@ -26,8 +27,9 @@ structure. Kaaldarshi keeps its own voice and look.
 - A visitor understands within the first screen that Kaaldarshi builds data
   systems and analytics for businesses, and that Udant and K Research are part
   of the same company.
-- A 3PL operations lead finds a page that speaks to their problems in their
-  terms.
+- An operations or technology lead at a mid-sized company finds pages that
+  speak to their problems in their terms. Logistics gets its own industry page
+  as the first of several, not as the company's headline.
 - Every page owns one search need (keyword map, section 5) and the pages
   reinforce rather than compete with each other.
 - The technical SEO faults found on the live site are fixed.
@@ -72,6 +74,28 @@ structure. Kaaldarshi keeps its own voice and look.
 - Addresses: `ariet@kaaldarshi.systems` (general),
   `intelligence@kaaldarshi.systems` (Udant). Both in `src/lib/site.ts`.
 
+## 3a. Delivery model (facts from the owner, 2026-12-16)
+
+These are the facts the service pages describe. Nothing beyond them is
+claimed.
+
+- **In-house.** Solutions are built entirely or mostly in-house: the client
+  receives a complete working system with few or no external dependencies,
+  not a stitched set of vendor products. ERP and CRM are custom-built.
+- **Cloud-native, services-led, BYOC.** Systems are deployed into the client's
+  own cloud account (bring your own cloud), so the data stays in the client's
+  environment. Cloud providers are not named on the site.
+- **Pilot, then deployment.** Every deployment is shaped to the client. A pilot
+  of a few months comes first; full engagements run from one year to five or
+  more, depending on the client.
+- **Kaaldarshi keeps running it.** After deployment, Kaaldarshi operates the
+  systems for the length of the contract, on terms set per deployment.
+- **Remote by default**, on-site when the work requires it.
+- **Delivery practice:** CI/CD, MLOps and LLMOps are part of how systems are
+  built and run. The site describes them as practice applied where a
+  deployment calls for them, never as guarantees (section 14).
+- **Udant** can be used within Solutions deployments today.
+
 ## 4. Approaches
 
 | | Approach | Trade-off |
@@ -90,13 +114,15 @@ structure. Kaaldarshi keeps its own voice and look.
 /solutions/data-engineering              pillar
   /data-modeling  /data-pipelines  /platform-modernization  /systems-integration
 /solutions/business-systems              pillar
-  /erp-implementation  /crm-implementation  /custom-software
+  /custom-erp-development  /custom-crm-development  /custom-software
 /solutions/analytics-ai                  pillar
   /predictive-analytics  /demand-forecasting  /machine-learning  /business-intelligence
 /solutions/operational-intelligence      pillar
   /real-time-monitoring  /kpi-systems  /anomaly-detection  /supply-chain-risk
 /solutions/strategy                      pillar
   /data-audit  /data-roadmap
+/solutions/platform-operations           pillar (proposed, see service menu)
+  /mlops  /llmops  /managed-operations
 /industries/logistics                    Logistics & 3PL
 /industries                              301 → /industries/logistics (until a 2nd industry exists)
 /udant                                   unchanged role; retuned copy and links
@@ -109,24 +135,32 @@ structure. Kaaldarshi keeps its own voice and look.
 /thanks  /404                            existing
 ```
 
-Wave-1 page count: 1 home + 1 hub + 5 pillars + 17 services + 1 industry +
+Wave-1 page count: 1 home + 1 hub + 6 pillars + 20 services + 1 industry +
 1 insights hub + 4 insights + about + contact + privacy + Udant + K Research =
-**35**.
+**39**.
 
 **Service menu** (owner-approved):
 - *Data Engineering*: data modelling, pipelines and warehousing, platform
   modernisation, systems integration
-- *Business Systems*: ERP implementation and integration, CRM implementation
-  and customisation, custom internal tools
+- *Business Systems*: custom ERP development, custom CRM development, custom
+  internal tools. Built in-house, not vendor implementations (section 3a).
 - *Analytics & AI*: predictive analytics, demand forecasting, ML models, BI and
   dashboards
 - *Operational Intelligence*: real-time monitoring, KPI systems, anomaly
   detection (exception alerting), supply-chain risk (the Udant link)
 - *Strategy & Advisory*: data audits, roadmaps
+- *Platform & Operations* (**proposed 2026-12-16, needs owner approval**):
+  MLOps, LLMOps, managed operations; the pillar page itself explains the
+  cloud-native BYOC model and CI/CD. Follows from the delivery model in
+  section 3a: Kaaldarshi deploys into the client's cloud and keeps running what
+  it builds. It is where CI/CD, MLOps and LLMOps are described honestly, as
+  practice, without binding promises. BYOC has no service searches of its own
+  (keyword map, section 3), so it is not a separate page.
 
-Slugs use US spelling (`data-modeling`, `platform-modernization`) because the
-larger search volume is US-spelled. This is **provisional** on the target
-market (open question Q1).
+Slugs, titles and headings use US spelling. The markets are India first, then
+the US and EU, and technical searches in all three mostly use US spelling
+("data modeling services"). Existing owner-written prose on Udant and
+K Research keeps its British spelling.
 
 ## 6. Page templates
 
@@ -144,8 +178,9 @@ analytics services"). Sections in order:
 1. Opening: who it's for and the problem, in two or three sentences.
 2. What it is (a concise definition where the result set is mixed-intent).
 3. What we build / what's included (concrete deliverables).
-4. How an engagement runs (discovery → build → handover/run), specific to the
-   service.
+4. How an engagement runs, from the real model in section 3a: a pilot of a
+   few months, then deployment into the client's cloud, then Kaaldarshi
+   operating it for the contract term. Told specifically for the service.
 5. Where it fits: typical situations, including logistics examples.
 6. Related services (2–4, cross-pillar allowed) and the logistics industry page.
 7. A short visible FAQ (3–5 real questions) rendered with `<details>` (native,
@@ -153,19 +188,20 @@ analytics services"). Sections in order:
 8. CTA to `/contact` with the service pre-selected.
 Target 600–1,000 words of substance. Breadcrumbs on every nested page.
 
-**Industry page (logistics)** — written to a 3PL operations lead: the problems
+**Industry page (logistics)** — written to an operations lead at a logistics
+or 3PL business: the problems
 (margin per order, dock and labour scheduling, carrier and SLA performance,
 inventory accuracy, customer reporting, disruption), which services address
 each, the Udant link (external route and chokepoint risk alongside internal
 operational data), engagement model, CTA.
 
-**Insight** — long-form, genuinely useful article, 1,500–2,500 words, with a
-byline field (open question Q2), published and updated dates, links into the
+**Insight** — long-form, genuinely useful article, 1,500–2,500 words, bylined
+to Kaaldarshi (no named person), published and updated dates, links into the
 relevant service and pillar. No invented statistics; any figure cites a source.
 
 **About** — what the company is, the three arms, how it works, research
-credentials (the three papers), contact. Whether a person is named is open
-question Q2.
+credentials (the three papers), contact. The founder, Ariet Jha, is named
+once, in a single line. The page is about the company, not the person.
 
 **Contact** — Netlify Forms, honeypot, posts same-origin to `/thanks`. Fields:
 name, work email, company, "What do you need?" (select: Solutions — with the
@@ -201,9 +237,10 @@ Order below the hero:
    each and a link. Udant and K Research shown as arms, not the headline.
 2. **Solutions pillars** — the five pillars as a compact grid, each linking to
    its pillar page.
-3. **Built for operations** — the logistics/3PL spotlight and the Udant link:
+3. **Built for operations** — for operations-heavy businesses in general.
+   Logistics appears as one worked example, not the headline. The Udant link:
    "We build your operational data systems; our own intelligence platform
-   watches the routes they depend on."
+   watches the outside world they depend on."
 4. **About** — the current problem-solving copy, shortened, with the flat
    domain list kept intact.
 5. **Approach** — kept.
@@ -259,8 +296,9 @@ Footer gains the five pillars and Logistics, Insights, About, Contact.
 - Every page: `Organization` (name, url, logo PNG, email) and `WebSite`.
 - Nested pages: `BreadcrumbList`.
 - Service pages: `Service` (name, description, provider → Organization,
-  `serviceType`; `areaServed` only once the market is confirmed — Q1).
-- Insights: `Article` (headline, dates, author if Q2 allows, publisher).
+  `serviceType`, `areaServed`: India, United States, European Union).
+- Insights: `Article` (headline, dates, author → Organization, publisher).
+- About: `Person` for the founder, linked from `Organization.founder`.
 - K Research papers: `ScholarlyArticle` with the DOI / OpenReview URL.
 - Visible FAQs may carry `FAQPage`; rich-result display is not expected.
 - All values must match visible content. No `aggregateRating`, no reviews.
@@ -285,6 +323,14 @@ carry only figures the client has agreed to.
 
 ## 14. Copy and voice
 
+**Describe practice, never promise outcomes.** CI/CD, MLOps, LLMOps and
+ongoing operation are described as how Kaaldarshi works ("models are
+versioned, monitored and retrained as part of running the system"). The site
+carries no uptime figures, no SLA numbers, no response times, and no
+"guarantee", "always", "zero downtime" or "100%". Operating terms are set per
+contract, and the pages say so. This makes the capability visible without
+making it binding.
+
 Plain, specific, confident; written for an operations or engineering lead,
 not a procurement checklist. No buzzwords ("synergy", "unlock", "leverage",
 "cutting-edge", "seamless"). Short sentences. Every service page names what is
@@ -308,7 +354,7 @@ Solutions pages are on the ink ground; K Research stays paper.
   `ScholarlyArticle` markup on existing pages. Independent of copy, low risk,
   and every day it waits is a day Google sees contradictory signals.
 - **Release 1b — the content build.** Navigation; home rework; Solutions hub,
-  5 pillars, 17 services; logistics page; insights hub and 4 insights; About;
+  6 pillars, 20 services; logistics page; insights hub and 4 insights; About;
   Contact; Privacy; remaining structured data. Ships after the owner's copy
   review. Within 1b, build order follows what the lined-up clients need first:
   logistics, contact, business systems, then the rest; insights last.
@@ -324,26 +370,19 @@ Component internals; collection schema details; the redirect rule syntax
 section headings within the templates above; copy drafting within the voice
 rules (owner reviews).
 
-## 18. Open questions for the owner
+## 18. Owner answers (2026-12-16)
 
-- **Q1. Target market.** US, India, UK, or global? Decides US vs British
-  spelling in slugs and headings, the Semrush database, and `areaServed`.
-- **Q2. Named person.** Can the founder be named on About and as the author on
-  insights? Strongly affects trust for a services buyer.
-- **Q3. Platforms and stack.** Which ERP/CRM platforms (for example Odoo, SAP
-  Business One, Microsoft Dynamics, Zoho, Salesforce, HubSpot) and which data
-  and BI tools (cloud, warehouse, pipeline, BI) does the team actually work
-  in? Pages name only what is true; platform pages enter wave 2 if any.
-- **Q4. How Solutions delivers.** Commercial basis (fixed scope,
-  time-and-materials, retainer), typical engagement length, remote or on-site,
-  and whether Kaaldarshi runs systems after handover. Section 13 makes the
-  engagement model the main proof at launch; without these facts the 17
-  service pages either invent claims or go vague.
-- **Q5. Udant for Solutions clients.** Can a 3PL client use Udant's route and
-  chokepoint monitoring today, or is it still in closed access? Decides
-  whether the supply-chain-risk service and the "Built for operations"
-  section are written in present tense, and whether that service stands as
-  its own page in wave 1.
+- **Q1. Market:** India for the next few months; the US and EU alongside it;
+  open to global. Semrush: pull the India database now, US next.
+- **Q2. Named person:** the founder is named on About, briefly. Insights are
+  bylined to Kaaldarshi.
+- **Q3. Platforms and stack:** in-house; no third-party ERP/CRM platforms or
+  tool brands are named. Platform-specific pages are dropped from wave 2.
+- **Q4. Delivery:** recorded in section 3a.
+- **Q5. Udant:** usable in Solutions deployments now; present tense is
+  correct, and the supply-chain-risk service stands as its own page.
+- **Positioning:** do not present 3PLs, or any one client type, as the main
+  client.
 
 ## 19. Calls made after the builder check
 
@@ -352,9 +391,13 @@ without the owner; each can be overruled.
 
 - **Hero:** H1, lede and kicker untouched; facts row corrected to three arms
   (section 8).
-- **Client claims:** until engagements are delivered, copy says "built for
-  3PLs and mid-sized operations", never "we work with" or "our clients". True
-  whether clients are lined up or signed.
+- **Client claims:** until engagements are delivered, copy never says "our
+  clients" or "we work with". It describes who the systems are built for, in
+  general terms ("operations-heavy businesses"), without naming a client type
+  as the main one.
+- **Spelling:** US spelling in slugs, titles and headings (section 5).
+- **Cloud providers:** not named. "Your own cloud account" is true for any of
+  them, and naming one would imply a partnership.
 - **Releases:** technical fixes ship first as release 1a; content as 1b
   (section 16).
 - **Semrush volumes do not block the build.** Slugs use the standard search
