@@ -46,7 +46,6 @@
       publickey-credentials-get=(), screen-wake-lock=(), serial=(),
       usb=(), xr-spatial-tracking=()
     """
-    X-Robots-Tag = "index, follow"
 
 # Fingerprinted build assets — safe to cache forever
 [[headers]]

@@ -7,9 +7,11 @@ interface Props {
   title: string;
   description: string;
   ground?: 'ink' | 'paper';
+  /** Keeps utility pages (404, form confirmation) out of search results. */
+  noindex?: boolean;
 }
 
-const { title, description, ground = 'ink' } = Astro.props;
+const { title, description, ground = 'ink', noindex = false } = Astro.props;
 
 // build.format 'file' makes Astro.url.pathname "/udant.html"; the page is
 // served, linked and listed in the sitemap as "/udant".
@@ -28,6 +30,7 @@ const htmlClass = ground === 'paper' ? 'ground-paper' : undefined;
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Kaaldarshi" />

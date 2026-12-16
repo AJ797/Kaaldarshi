@@ -1,18 +1,18 @@
-const ROUTES = ['/', '/udant', '/k-research'];
+import { buildSitemap } from '../lib/crawl';
+import { absoluteUrl, canonicalPath } from '../lib/urls';
+
+/* Static pages are read from the files in this folder, so adding one is
+   enough to list it. Dynamic routes ([param]) are added from their data. */
+const UNLISTED = ['/404', '/thanks'];
+const staticPaths = Object.keys(import.meta.glob('./**/*.astro'))
+  .filter((file) => !file.includes('['))
+  .map((file) => canonicalPath(file.replace(/^\./, '').replace(/\.astro$/, '.html')))
+  .filter((path) => !UNLISTED.includes(path));
 
 export function GET({ site }) {
-  const urls = ROUTES.map((route) => {
-    const loc = new URL(route.replace(/^\//, ''), site).href;
-    return `  <url><loc>${loc}</loc></url>`;
-  }).join('\n');
+  const entries = staticPaths.map((path) => ({ loc: absoluteUrl(path, site) }));
 
-  const body = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls}
-</urlset>
-`;
-
-  return new Response(body, {
+  return new Response(buildSitemap(entries), {
     headers: { 'Content-Type': 'application/xml; charset=utf-8' },
   });
 }
