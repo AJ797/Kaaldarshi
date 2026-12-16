@@ -9,6 +9,8 @@ const entries = (folder: string) => glob({ pattern: '*.md', base: `./src/content
 
 /** What every search landing page needs. */
 const page = {
+  /** Short label for menus and breadcrumbs. */
+  name: z.string(),
   /** H1, in the words people search for. */
   title: z.string(),
   seoTitle: z.string().max(60),
@@ -22,8 +24,6 @@ const pillars = defineCollection({
   loader: entries('pillars'),
   schema: z.object({
     ...page,
-    /** Short label for menus and breadcrumbs. */
-    name: z.string(),
     order: z.number(),
     summary: z.string().max(120),
   }),
@@ -33,7 +33,6 @@ const services = defineCollection({
   loader: entries('services'),
   schema: z.object({
     ...page,
-    name: z.string(),
     pillar: reference('pillars'),
     supportingQueries: z.array(z.string()),
     order: z.number(),
@@ -48,7 +47,6 @@ const industries = defineCollection({
   loader: entries('industries'),
   schema: z.object({
     ...page,
-    name: z.string(),
     summary: z.string().max(160),
     relatedServices: z.array(reference('services')),
   }),

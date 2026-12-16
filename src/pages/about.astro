@@ -1,0 +1,111 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+import EngagementSteps from '../components/EngagementSteps.astro';
+import HeadedSection from '../components/HeadedSection.astro';
+import PageHero from '../components/PageHero.astro';
+import Prose from '../components/Prose.astro';
+import RowLinks from '../components/RowLinks.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import { personSchema } from '../lib/schema';
+---
+
+<Base
+  title="About Kaaldarshi"
+  description="Kaaldarshi is a problem-solving company that works in information: systems for businesses, an intelligence platform, and open research behind both."
+  schema={[personSchema(Astro.site!.href)]}
+>
+  <SiteHeader slot="header" />
+
+  <PageHero
+    title="About Kaaldarshi"
+    lede="A problem-solving company. Information is the material we work in."
+  />
+
+  <section class="section">
+    <div class="wrap">
+      <Prose>
+        <p>
+          Companies rarely run short of data. They run short of answers they can act on. The order
+          is in one system, the cost is in another, the reason it was late is in somebody’s inbox,
+          and the decision is due this afternoon. We build the systems that close that gap.
+        </p>
+
+        <h2>What we do</h2>
+        <p>
+          Three things, under one roof. <a href="/solutions">Solutions</a> designs, builds and runs
+          systems for businesses: ERP and CRM, data models and pipelines, forecasting, live
+          operations, and the platform they run on. <a href="/udant">Udant</a> is our own product, an
+          intelligence platform for people who analyze the world for a living.
+          <a href="/k-research">K Research</a> works on the theory underneath both, and publishes it
+          openly where the work allows.
+        </p>
+        <p>
+          They feed each other. A question from client work can become a research problem, and a
+          research result can become a method we use. Udant watches the routes, markets and institutions that
+          a client’s operation depends on and cannot see from inside its own systems.
+        </p>
+
+        <h2>How we work</h2>
+        <p>
+          We build most of what we deliver ourselves, so a client gets one working system with few
+          outside dependencies. It runs in the client’s own cloud account, and the client’s data
+          stays there. We start with a pilot, because a few months on a real problem says more than a
+          long proposal. After deployment the same team keeps the system running for the length of
+          the contract.
+        </p>
+        <p>
+          We would rather solve a problem than describe it. That means being plain about what an
+          answer rests on, where it stops being reliable, and when the honest advice is to build
+          something smaller.
+        </p>
+
+        <h2>Where the research fits</h2>
+        <p>
+          Three papers are out so far: one in Transactions on Machine Learning Research, on how hybrid
+          language models route their work, and two preprints, on usable information and on
+          metacognition in language models. The subjects sound far from a warehouse or a sales team.
+          The question is the same one: what is this information worth to somebody who has to act on
+          it?
+        </p>
+
+        <h2>Who is behind it</h2>
+        <p id="founder">
+          Kaaldarshi was founded by Ariet Jha. It takes on work in India, the United States and the
+          European Union, remotely by default and on site when the work needs it.
+        </p>
+      </Prose>
+    </div>
+  </section>
+
+  <HeadedSection id="engagement" label="How it runs" heading="Pilot first. Then we build it, and keep running it.">
+    <EngagementSteps />
+  </HeadedSection>
+
+  <HeadedSection id="arms" label="Three arms" heading="Where to go next.">
+    <RowLinks
+      rows={[
+        {
+          path: '/solutions',
+          name: 'Solutions',
+          summary: 'Data systems, business software and analytics, built for one company at a time.',
+        },
+        {
+          path: '/udant',
+          name: 'Udant',
+          summary: 'Institutional intelligence tooling, built for analysts.',
+        },
+        {
+          path: '/k-research',
+          name: 'K Research',
+          summary: 'The open questions underneath, worked on in public where we can.',
+        },
+      ]}
+    />
+  </HeadedSection>
+
+  <CtaBand />
+
+  <SiteFooter slot="footer" />
+</Base>

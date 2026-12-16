@@ -110,6 +110,10 @@ test('personSchema describes the founder', () => {
   assert.deepEqual(person.worksFor, ORG);
 });
 
+test('organizationSchema names the founder by reference', () => {
+  assert.deepEqual(organizationSchema(SITE).founder, { '@id': personSchema(SITE)['@id'] });
+});
+
 test('paperMonth formats a paper date for display', () => {
   assert.deepEqual(papers.map(paperMonth), ['Sep 2026', 'Jun 2026', 'Jan 2026']);
 });

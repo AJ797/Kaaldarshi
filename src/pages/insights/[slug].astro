@@ -1,0 +1,107 @@
+---
+import { getCollection, getEntries, render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import HeadedSection from '../../components/HeadedSection.astro';
+import PageHero from '../../components/PageHero.astro';
+import Prose from '../../components/Prose.astro';
+import RowLinks from '../../components/RowLinks.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import { isoDate, longDate } from '../../lib/dates';
+import { articleSchema, breadcrumbSchema } from '../../lib/schema';
+import { servicePath } from '../../lib/solutions';
+
+export async function getStaticPaths() {
+  const insights = await getCollection('insights');
+  return insights.map((insight) => ({ params: { slug: insight.id }, props: { insight } }));
+}
+
+interface Props {
+  insight: CollectionEntry<'insights'>;
+}
+
+const { insight } = Astro.props;
+const { data } = insight;
+const { Content } = await render(insight);
+const services = await getEntries(data.relatedServices);
+
+const site = Astro.site!.href;
+const path = `/insights/${insight.id}`;
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Insights', path: '/insights' },
+  { name: data.name, path },
+];
+---
+
+<Base
+  ground="paper"
+  title={data.seoTitle}
+  description={data.description}
+  schema={[
+    breadcrumbSchema(crumbs, site),
+    articleSchema(
+      {
+        headline: data.title,
+        description: data.description,
+        path,
+        published: data.published,
+        updated: data.updated,
+      },
+      site
+    ),
+  ]}
+>
+  <SiteHeader slot="header" />
+
+  <PageHero title={data.title} crumbs={crumbs}>
+    <p class="byline mono">
+      <span>Kaaldarshi</span>
+      <time datetime={isoDate(data.published)}>{longDate(data.published)}</time>
+      {
+        data.updated && (
+          <span>
+            Updated <time datetime={isoDate(data.updated)}>{longDate(data.updated)}</time>
+          </span>
+        )
+      }
+    </p>
+  </PageHero>
+
+  <article class="section">
+    <div class="wrap">
+      <Prose><Content /></Prose>
+    </div>
+  </article>
+
+  {
+    services.length > 0 && (
+      <HeadedSection id="services" label="Services" heading="If you want this built.">
+        <RowLinks
+          rows={services.map((service) => ({
+            path: servicePath(service),
+            name: service.data.name,
+            summary: service.data.summary,
+          }))}
+        />
+      </HeadedSection>
+    )
+  }
+
+  <CtaBand />
+
+  <SiteFooter slot="footer" />
+</Base>
+
+<style>
+  .byline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 28px;
+    margin-block: 32px 0;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: var(--ink-2);
+  }
+</style>

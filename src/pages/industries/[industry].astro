@@ -1,0 +1,71 @@
+---
+import { getCollection, getEntries, render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import EngagementSteps from '../../components/EngagementSteps.astro';
+import HeadedSection from '../../components/HeadedSection.astro';
+import PageHero from '../../components/PageHero.astro';
+import Prose from '../../components/Prose.astro';
+import RowLinks from '../../components/RowLinks.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import { breadcrumbSchema } from '../../lib/schema';
+import { servicePath } from '../../lib/solutions';
+
+export async function getStaticPaths() {
+  const industries = await getCollection('industries');
+  return industries.map((industry) => ({ params: { industry: industry.id }, props: { industry } }));
+}
+
+interface Props {
+  industry: CollectionEntry<'industries'>;
+}
+
+const { industry } = Astro.props;
+const { data } = industry;
+const { Content } = await render(industry);
+const services = await getEntries(data.relatedServices);
+
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Solutions', path: '/solutions' },
+  { name: data.name, path: `/industries/${industry.id}` },
+];
+---
+
+<Base
+  title={data.seoTitle}
+  description={data.description}
+  schema={[breadcrumbSchema(crumbs, Astro.site!.href)]}
+>
+  <SiteHeader slot="header" />
+
+  <PageHero title={data.title} lede={data.summary} crumbs={crumbs} />
+
+  <section class="section">
+    <div class="wrap">
+      <Prose><Content /></Prose>
+    </div>
+  </section>
+
+  <HeadedSection id="services" label="Services" heading="What we build for it.">
+    <RowLinks
+      rows={services.map((service) => ({
+        path: servicePath(service),
+        name: service.data.name,
+        summary: service.data.summary,
+      }))}
+    />
+  </HeadedSection>
+
+  <HeadedSection id="engagement" label="How it runs" heading="Pilot first. Then we build it, and keep running it.">
+    <EngagementSteps />
+  </HeadedSection>
+
+  <CtaBand
+    need="solutions-operational-intelligence"
+    heading="Tell us which number you argue about most."
+  />
+
+  <SiteFooter slot="footer" />
+</Base>

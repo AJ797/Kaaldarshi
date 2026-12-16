@@ -5,6 +5,7 @@ import SiteFooter from '../components/SiteFooter.astro';
 import ScrollRail from '../components/ScrollRail.astro';
 import SectionRail from '../components/SectionRail.astro';
 import ReadingStrip from '../components/ReadingStrip.astro';
+import RowLinks from '../components/RowLinks.astro';
 import { UDANT_EMAIL } from '../lib/site';
 
 const nav = [
@@ -16,6 +17,7 @@ const rail = [
   { id: 'top', label: 'Udant' },
   { id: 'thesis', label: 'Thesis' },
   { id: 'capabilities', label: 'Capabilities' },
+  { id: 'in-use', label: 'In use' },
   { id: 'access', label: 'Access' },
 ];
 
@@ -112,7 +114,7 @@ const pillars = [
     <div class="hero__inner wrap">
       <p class="kicker">
         <span class="dot dot--live" aria-hidden="true"></span>
-        <span class="label">Kaaldarshi · arm 01 · closed access</span>
+        <span class="label">An arm of Kaaldarshi · closed access</span>
       </p>
 
       <h1 class="t-display-2 hero__title">
@@ -241,11 +243,36 @@ const pillars = [
     </div>
   </section>
 
+  <section id="in-use" class="section">
+    <div class="wrap ruled reveal">
+      <div class="heads">
+        <span class="label">04 — In use</span>
+        <h2 class="t-h2">On its own, or inside a system we build for you.</h2>
+      </div>
+      <RowLinks
+        rows={[
+          {
+            path: '/solutions/operational-intelligence/supply-chain-risk',
+            name: 'Supply chain risk',
+            summary:
+              'Udant’s view of routes, ports and events, set beside a company’s own shipments and suppliers.',
+          },
+          {
+            path: '/industries/logistics',
+            name: 'Logistics',
+            summary:
+              'Where the outside world meets the dock schedule: disruption, and what it does to the week’s plan.',
+          },
+        ]}
+      />
+    </div>
+  </section>
+
   <section id="access" class="section">
     <div class="wrap panel access reveal">
       <div class="access__body">
         <h2 class="t-h4">
-          Closed access while the model is being built out.
+          Udant is in closed access.
         </h2>
         <p class="access__note">
           Tell us what you analyse and who you brief. We read every one.

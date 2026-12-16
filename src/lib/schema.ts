@@ -1,5 +1,6 @@
 /** Structured data (JSON-LD). Every value must also be true on the visible
     page: no ratings, no reviews, nothing the copy does not say. */
+import { isoDate } from './dates.ts';
 import { CONTACT_EMAIL } from './site.ts';
 import { absoluteUrl } from './urls.ts';
 import type { Paper } from './papers.ts';
@@ -11,7 +12,7 @@ const AREA_SERVED = ['India', 'United States', 'European Union'];
 
 const organizationRef = (site: string) => ({ '@id': absoluteUrl('/#organization', site) });
 
-const isoDate = (date: Date) => date.toISOString().slice(0, 10);
+const founderId = (site: string) => absoluteUrl('/about#founder', site);
 
 /** Escaping "<" keeps copy containing "</script>" inside the data block. */
 export const serializeJsonLd = (data: object | object[]): string =>
@@ -25,6 +26,7 @@ export const organizationSchema = (site: string): Schema => ({
   url: absoluteUrl('/', site),
   logo: absoluteUrl('/logo.png', site),
   email: CONTACT_EMAIL,
+  founder: { '@id': founderId(site) },
 });
 
 export const websiteSchema = (site: string): Schema => ({
@@ -99,7 +101,7 @@ export const scholarlyArticleSchema = (paper: Paper): Schema => ({
 export const personSchema = (site: string): Schema => ({
   '@context': CONTEXT,
   '@type': 'Person',
-  '@id': absoluteUrl('/about#founder', site),
+  '@id': founderId(site),
   name: 'Ariet Jha',
   jobTitle: 'Founder',
   worksFor: organizationRef(site),

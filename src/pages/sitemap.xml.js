@@ -1,4 +1,6 @@
+import { getCollection } from 'astro:content';
 import { buildSitemap } from '../lib/crawl';
+import { isoDate } from '../lib/dates';
 import { getPillars, getServices, pillarPath, servicePath } from '../lib/solutions';
 import { absoluteUrl, canonicalPath } from '../lib/urls';
 
@@ -10,18 +12,25 @@ const staticPaths = Object.keys(import.meta.glob('./**/*.astro'))
   .map((file) => canonicalPath(file.replace(/^\./, '').replace(/\.astro$/, '.html')))
   .filter((path) => !UNLISTED.includes(path));
 
-const dated = (path, { data }) => ({
-  path,
-  lastmod: (data.updated ?? data.published)?.toISOString().slice(0, 10),
-});
+const dated = (path, { data }) => {
+  const date = data.updated ?? data.published;
+  return { path, lastmod: date && isoDate(date) };
+};
 
 export async function GET({ site }) {
-  const [pillars, services] = await Promise.all([getPillars(), getServices()]);
+  const [pillars, services, industries, insights] = await Promise.all([
+    getPillars(),
+    getServices(),
+    getCollection('industries'),
+    getCollection('insights'),
+  ]);
 
   const entries = [
     ...staticPaths.map((path) => ({ path })),
     ...pillars.map((pillar) => dated(pillarPath(pillar), pillar)),
     ...services.map((service) => dated(servicePath(service), service)),
+    ...industries.map((industry) => dated(`/industries/${industry.id}`, industry)),
+    ...insights.map((insight) => dated(`/insights/${insight.id}`, insight)),
   ].map(({ path, lastmod }) => ({ loc: absoluteUrl(path, site), lastmod }));
 
   return new Response(buildSitemap(entries), {

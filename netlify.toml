@@ -10,6 +10,12 @@
   NODE_VERSION = "24"
   NPM_FLAGS = "--no-audit --no-fund"
 
+# One industry page so far. Replace with a hub when there is a second.
+[[redirects]]
+  from = "/industries"
+  to = "/industries/logistics"
+  status = 301
+
 # ---------------------------------------------------------------------------
 # Security headers — applied to every response
 # ---------------------------------------------------------------------------
