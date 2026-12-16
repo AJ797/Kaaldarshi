@@ -38,7 +38,7 @@ There are three services under this heading, and they share one foundation.
 
 [Custom CRM](/solutions/business-systems/custom-crm-development) follows your real sales and service process, including the parts that are awkward. It shares customers, prices and orders with the rest of the business, so a salesperson can answer a question without calling the warehouse.
 
-[Custom software](/solutions/business-systems/custom-software) is for the tools that have no category. These are often small, and are often the ones people thank us for.
+[Custom software](/solutions/business-systems/custom-software) is for the tools that have no category. These are often small, and they are often the ones a team uses most.
 
 The foundation is a single data model. Because the systems sit on it together, reporting and forecasting come from the same records the operation uses. Nobody has to reconcile them at the end of the month, and later work, such as [demand forecasting](/solutions/analytics-ai/demand-forecasting) or [KPI systems](/solutions/operational-intelligence/kpi-systems), starts from clean ground.
 

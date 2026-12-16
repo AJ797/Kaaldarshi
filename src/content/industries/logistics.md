@@ -10,9 +10,9 @@ relatedServices: [custom-erp-development, systems-integration, demand-forecastin
 
 Most logistics companies can tell you what they shipped yesterday. Fewer can tell you which customer made them money, which dock will be short of people on Thursday, or which orders are sitting on a vessel that has just been rerouted. Our logistics data analytics services are for warehouses, carriers, freight operators and 3PLs that want those answers while there is still time to use them.
 
-## The problems we hear first
+## Where the trouble usually is
 
-The details differ from one building to the next. The list of complaints is remarkably stable.
+The details differ from one building to the next. The same few problems turn up across the industry.
 
 - **Margin by customer is a guess.** Revenue is easy to see. The cost of serving one account is spread across pick rates, storage, returns, special handling and the hour somebody spent on the phone, and nobody has put it in one place.
 - **Labor is planned from last week.** Volume moves, the roster does not, and the gap is paid for in overtime or in idle hands.
