@@ -92,6 +92,17 @@ test('scholarlyArticleSchema points at the published record and names no author'
   assert.equal('author' in paper, false);
 });
 
+test('scholarlyArticleSchema links a DOI only where one exists', () => {
+  assert.deepEqual(
+    papers.map((paper) => scholarlyArticleSchema(paper).sameAs),
+    [
+      undefined,
+      'https://doi.org/10.5281/zenodo.21063048',
+      'https://doi.org/10.5281/zenodo.18154827',
+    ]
+  );
+});
+
 test('personSchema describes the founder', () => {
   const person = personSchema(SITE);
   assert.equal(person['@type'], 'Person');

@@ -20,7 +20,10 @@ for (const { path, html } of built) {
     assert.doesNotMatch(html, /(src|href)="data:/, 'data: URI');
     assert.doesNotMatch(html, /\son[a-z]+="/, 'inline event handler');
     for (const [tag] of html.matchAll(/<script[^>]*>/g)) {
-      assert.match(tag, /src="\/[^"]+"|type="application\/ld\+json"/, `inline script: ${tag}`);
+      assert.match(tag, /src="\/(?!\/)[^"]+"|type="application\/ld\+json"/, `script: ${tag}`);
+    }
+    for (const [tag] of html.matchAll(/<link[^>]*rel="(?:stylesheet|preload|icon)"[^>]*>|<img[^>]*>/g)) {
+      assert.match(tag, /(?:href|src)="\/(?!\/)/, `loads from another origin: ${tag}`);
     }
   });
 
@@ -46,6 +49,13 @@ for (const { path, html } of built) {
     }
   });
 }
+
+test('the Udant form is set up for Netlify Forms', () => {
+  const form = page('/udant').html.match(/<form[^>]*name="udant-access"[^>]*>/)?.[0] ?? '';
+  for (const setting of ['method="POST"', 'action="/thanks"', 'data-netlify="true"', 'netlify-honeypot="bot-field"']) {
+    assert.ok(form.includes(setting), setting);
+  }
+});
 
 test('titles and descriptions are unique', () => {
   const descriptions = built.map(({ html }) => attr(html, /<meta[^>]*name="description"[^>]*>/, 'content'));

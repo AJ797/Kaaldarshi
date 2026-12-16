@@ -1,15 +1,4 @@
-/** Files crawlers read: Netlify redirects and the sitemap. */
-import { canonicalPath } from './urls.ts';
-
-/** Netlify serves dist/udant.html at both /udant and /udant.html. These rules
-    send the second to the first; "!" applies them even though the file exists. */
-export function buildRedirects(pathnames: string[], extra: string[] = []): string {
-  const rules = pathnames
-    .map((pathname) => canonicalPath(`/${pathname.replace(/^\//, '')}`))
-    .filter((path) => path !== '/404')
-    .map((path) => `${path === '/' ? '/index' : path}.html ${path} 301!`);
-  return [...rules, ...extra].join('\n') + '\n';
-}
+/** The sitemap. */
 
 export interface SitemapEntry {
   loc: string;

@@ -93,6 +93,7 @@ export const scholarlyArticleSchema = (paper: Paper): Schema => ({
   headline: paper.title,
   url: paper.href,
   datePublished: paper.date,
+  ...(paper.doi && { sameAs: `https://doi.org/${paper.doi}` }),
 });
 
 export const personSchema = (site: string): Schema => ({
