@@ -1,0 +1,81 @@
+---
+import Breadcrumbs, { type Crumb } from './Breadcrumbs.astro';
+
+/* The opening of every inner page. The default slot takes actions; "figure"
+   takes a schematic, shown beside the heading on wide screens. */
+interface Props {
+  title: string;
+  kicker?: string;
+  lede?: string;
+  crumbs?: Crumb[];
+}
+
+const { title, kicker, lede, crumbs } = Astro.props;
+const hasFigure = Astro.slots.has('figure');
+---
+
+<section id="top" class="hero page-hero">
+  <div class="hero__field" aria-hidden="true"></div>
+  <div class="hero__inner wrap">
+    {crumbs && <Breadcrumbs items={crumbs} />}
+    <div class:list={['page-hero__grid', hasFigure && 'page-hero__grid--figure']}>
+      <div>
+        {
+          kicker && (
+            <p class="kicker">
+              <span class="kicker__rule" aria-hidden="true" />
+              <span class="label">{kicker}</span>
+            </p>
+          )
+        }
+        <h1 class="t-display-2 page-hero__title">{title}</h1>
+        {lede && <p class="t-lede page-hero__lede">{lede}</p>}
+        <slot />
+      </div>
+      {
+        hasFigure && (
+          <div class="page-hero__figure" aria-hidden="true">
+            <slot name="figure" />
+          </div>
+        )
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .page-hero {
+    padding-block: clamp(28px, 3vw, 44px) clamp(56px, 7vw, 104px);
+  }
+
+  .page-hero__grid {
+    margin-block-start: clamp(40px, 6vw, 88px);
+  }
+
+  .page-hero__title {
+    max-width: 16ch;
+    text-wrap: balance;
+  }
+
+  .page-hero__lede {
+    margin-block-start: clamp(24px, 2.6vw, 36px);
+    max-width: 58ch;
+  }
+
+  .page-hero__figure {
+    display: none;
+  }
+
+  @media (min-width: 1000px) {
+    .page-hero__grid--figure {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 280px;
+      gap: 64px;
+      align-items: end;
+    }
+
+    .page-hero__figure {
+      display: block;
+    }
+  }
+</style>

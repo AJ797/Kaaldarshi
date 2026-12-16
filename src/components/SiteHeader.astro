@@ -7,14 +7,22 @@ interface NavLink {
 }
 
 interface Props {
-  links: NavLink[];
+  links?: NavLink[];
   cta?: NavLink;
   /** Set on an arm's page to render the "Kaaldarshi | Udant" lockup. */
   lockup?: string;
   current?: string;
 }
 
-const { links, cta, lockup, current } = Astro.props;
+const {
+  links = [
+    { href: '/udant', label: 'Udant' },
+    { href: '/k-research', label: 'K Research' },
+  ],
+  cta = { href: '/contact', label: 'Contact' },
+  lockup,
+  current,
+} = Astro.props;
 ---
 
 <header class="site-head">

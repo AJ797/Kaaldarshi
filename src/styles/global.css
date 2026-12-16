@@ -968,6 +968,7 @@ em {
 }
 
 .field input,
+.field select,
 .field textarea {
   width: 100%;
   padding: 14px 16px;
@@ -979,7 +980,8 @@ em {
   transition: border-color var(--quick) ease-out;
 }
 
-.field input {
+.field input,
+.field select {
   min-height: 48px;
 }
 
@@ -994,8 +996,32 @@ em {
 }
 
 .field input:focus-visible,
+.field select:focus-visible,
 .field textarea:focus-visible {
   border-color: var(--ink-3);
+}
+
+/* The native arrow is replaced so the control matches the inputs. */
+.select {
+  position: relative;
+}
+
+.select select {
+  appearance: none;
+  padding-inline-end: 40px;
+}
+
+.select::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 18px;
+  width: 7px;
+  height: 7px;
+  border-right: 1px solid var(--ink-2);
+  border-bottom: 1px solid var(--ink-2);
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
 }
 
 /* honeypot: present for bots, gone for people and screen readers */

@@ -1,0 +1,170 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import { OTHER_NEEDS, SOLUTION_NEEDS } from '../lib/contact';
+import { CONTACT_EMAIL, UDANT_EMAIL } from '../lib/site';
+---
+
+<Base
+  title="Contact Kaaldarshi"
+  description="Tell us about the system you need or the problem you are stuck on. Enquiries about Solutions, Udant and research are read and answered by a person."
+>
+  <SiteHeader slot="header" />
+
+  <PageHero
+    kicker="Solutions, Udant and research"
+    title="Contact Kaaldarshi"
+    lede="Describe the problem in your own words. What is slow, missing or guessed at today is more useful to us than a finished specification."
+  />
+
+  <section class="section">
+    <div class="wrap contact">
+      <form
+        class="contact__form panel"
+        name="contact"
+        method="POST"
+        action="/thanks"
+        data-netlify="true"
+        netlify-honeypot="bot-field"
+      >
+        <p class="hp">
+          <label for="contact-bot-field">Leave this field empty</label>
+          <input id="contact-bot-field" name="bot-field" type="text" tabindex="-1" autocomplete="off" />
+        </p>
+
+        <div class="contact__pair">
+          <div class="field">
+            <label class="label" for="contact-name">Name</label>
+            <input id="contact-name" name="name" type="text" autocomplete="name" required />
+          </div>
+          <div class="field">
+            <label class="label" for="contact-email">Work email</label>
+            <input id="contact-email" name="email" type="email" autocomplete="email" required />
+          </div>
+        </div>
+
+        <div class="contact__pair">
+          <div class="field">
+            <label class="label" for="contact-company">
+              Company <span class="contact__opt">(optional)</span>
+            </label>
+            <input id="contact-company" name="company" type="text" autocomplete="organization" />
+          </div>
+          <div class="field">
+            <label class="label" for="contact-need">What do you need?</label>
+            <div class="select">
+              <select id="contact-need" name="need">
+                <option value="">Not sure yet</option>
+                <optgroup label="Solutions">
+                  {SOLUTION_NEEDS.map(({ value, label }) => <option value={value}>{label}</option>)}
+                </optgroup>
+                <optgroup label="The rest of Kaaldarshi">
+                  {OTHER_NEEDS.map(({ value, label }) => <option value={value}>{label}</option>)}
+                </optgroup>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="label" for="contact-message">What are you trying to solve?</label>
+          <textarea id="contact-message" name="message" rows="7" required></textarea>
+        </div>
+
+        <div class="contact__send">
+          <button class="btn btn--primary" type="submit">Send message</button>
+          <p class="t-small">
+            Used to reply to you, and nothing else. <a class="link-ink" href="/privacy">Privacy</a>
+          </p>
+        </div>
+      </form>
+
+      <dl class="contact__direct">
+        <div>
+          <dt class="label">General</dt>
+          <dd><a class="link-ink" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></dd>
+        </div>
+        <div>
+          <dt class="label">Udant</dt>
+          <dd><a class="link-ink" href={`mailto:${UDANT_EMAIL}`}>{UDANT_EMAIL}</a></dd>
+        </div>
+        <div>
+          <dt class="label">What happens next</dt>
+          <dd>
+            A person reads it and replies. If there is a fit, the first step is a conversation about
+            the problem, then a proposal for a pilot.
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <SiteFooter slot="footer" />
+</Base>
+
+<script>
+  import '../scripts/contact';
+</script>
+
+<style>
+  .contact {
+    display: grid;
+    gap: 48px;
+  }
+
+  .contact__form {
+    display: grid;
+    gap: 28px;
+  }
+
+  .contact__pair {
+    display: grid;
+    gap: 28px;
+  }
+
+  .contact__opt {
+    letter-spacing: 0.04em;
+    text-transform: none;
+  }
+
+  .contact__send {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 24px;
+    align-items: center;
+  }
+
+  .contact__direct {
+    display: grid;
+    gap: 28px;
+    align-content: start;
+    margin: 0;
+  }
+
+  .contact__direct > div {
+    padding-block-start: 18px;
+    border-top: 1px solid var(--hairline);
+  }
+
+  .contact__direct dd {
+    margin: 12px 0 0;
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--ink-2);
+  }
+
+  @media (min-width: 680px) {
+    .contact__pair {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (min-width: 980px) {
+    .contact {
+      grid-template-columns: minmax(0, 1fr) 320px;
+      gap: 64px;
+    }
+  }
+</style>
