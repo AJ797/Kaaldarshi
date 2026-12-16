@@ -105,11 +105,13 @@ structure. Kaaldarshi keeps its own voice and look.
   /3pl-analytics  /demand-forecasting-in-logistics  /erp-vs-crm  /shipping-chokepoints
 /about                                   new
 /contact                                 new, with form
+/privacy                                 new: what the contact forms collect and why
 /thanks  /404                            existing
 ```
 
 Wave-1 page count: 1 home + 1 hub + 5 pillars + 17 services + 1 industry +
-1 insights hub + 4 insights + about + contact + Udant + K Research = **34**.
+1 insights hub + 4 insights + about + contact + privacy + Udant + K Research =
+**35**.
 
 **Service menu** (owner-approved):
 - *Data Engineering*: data modelling, pipelines and warehousing, platform
@@ -188,7 +190,13 @@ structured data all derive from the same data, so they cannot drift apart.
 
 ## 8. Home page
 
-Keeps the hero exactly as the owner wrote it. Order below the hero:
+Keeps the hero's H1, both sentences of the lede, and the kicker exactly as the
+owner wrote them. The facts row changes, because "Arms 02" becomes false: it
+reads **Arms 03** and names them (Solutions · Udant · K Research). First-screen
+clarity comes from that row plus the "What we do" section directly below, not
+from rewriting the owner's hero. (Builder call, section 19.)
+
+Order below the hero:
 1. **What we do** — three arms with Solutions first and largest: one line on
    each and a link. Udant and K Research shown as arms, not the headline.
 2. **Solutions pillars** — the five pillars as a compact grid, each linking to
@@ -294,9 +302,16 @@ Solutions pages are on the ink ground; K Research stays paper.
 
 ## 16. Waves
 
-**Wave 1 (this build):** technical SEO fixes; navigation; home rework; Solutions
-hub, 5 pillars, 17 services; logistics page; insights hub and 4 insights;
-About; Contact; structured data; sitemap; share image.
+**Wave 1 (this build)**, shipped as two releases:
+- **Release 1a — technical fixes, ships first.** Canonicals, `.html` redirects,
+  generated sitemap, PNG share image, `Organization`/`WebSite` and
+  `ScholarlyArticle` markup on existing pages. Independent of copy, low risk,
+  and every day it waits is a day Google sees contradictory signals.
+- **Release 1b — the content build.** Navigation; home rework; Solutions hub,
+  5 pillars, 17 services; logistics page; insights hub and 4 insights; About;
+  Contact; Privacy; remaining structured data. Ships after the owner's copy
+  review. Within 1b, build order follows what the lined-up clients need first:
+  logistics, contact, business systems, then the rest; insights last.
 
 **Wave 2 (as material arrives):** case studies; further industry pages as
 clients in those industries arrive; mid-market segment page; per-page share
@@ -315,7 +330,38 @@ rules (owner reviews).
   spelling in slugs and headings, the Semrush database, and `areaServed`.
 - **Q2. Named person.** Can the founder be named on About and as the author on
   insights? Strongly affects trust for a services buyer.
-- **Q3. Platforms.** Does Kaaldarshi work on specific ERP/CRM platforms (for
-  example Odoo, SAP Business One, Microsoft Dynamics, Zoho, Salesforce,
-  HubSpot)? If yes, pages can name them truthfully, and platform-specific
-  pages enter wave 2. If no, the pages stay platform-neutral.
+- **Q3. Platforms and stack.** Which ERP/CRM platforms (for example Odoo, SAP
+  Business One, Microsoft Dynamics, Zoho, Salesforce, HubSpot) and which data
+  and BI tools (cloud, warehouse, pipeline, BI) does the team actually work
+  in? Pages name only what is true; platform pages enter wave 2 if any.
+- **Q4. How Solutions delivers.** Commercial basis (fixed scope,
+  time-and-materials, retainer), typical engagement length, remote or on-site,
+  and whether Kaaldarshi runs systems after handover. Section 13 makes the
+  engagement model the main proof at launch; without these facts the 17
+  service pages either invent claims or go vague.
+- **Q5. Udant for Solutions clients.** Can a 3PL client use Udant's route and
+  chokepoint monitoring today, or is it still in closed access? Decides
+  whether the supply-chain-risk service and the "Built for operations"
+  section are written in present tense, and whether that service stands as
+  its own page in wave 1.
+
+## 19. Calls made after the builder check
+
+A fresh reviewer read this document as a builder would. These were settled
+without the owner; each can be overruled.
+
+- **Hero:** H1, lede and kicker untouched; facts row corrected to three arms
+  (section 8).
+- **Client claims:** until engagements are delivered, copy says "built for
+  3PLs and mid-sized operations", never "we work with" or "our clients". True
+  whether clients are lined up or signed.
+- **Releases:** technical fixes ship first as release 1a; content as 1b
+  (section 16).
+- **Semrush volumes do not block the build.** Slugs use the standard search
+  phrasing already observed in live results; volumes later inform priority
+  and title wording, not URLs. Slugs change only if Q1 changes the spelling.
+- **Privacy page added.** The contact and Udant forms collect name, work email
+  and company, so a plain-language privacy page states what is collected, why,
+  where it is stored (Netlify Forms), how long, and who to contact. Drafted in
+  plain language; the owner should have it checked against the jurisdiction
+  from Q1 before launch.
