@@ -309,7 +309,9 @@ button {
 }
 
 /* Everything real sits above the material. */
-body > *:not(.grain):not(.vignette):not(.page-mark) {
+/* :where() keeps this at zero weight, so the fixed and absolute layers below
+   (skip link, progress line, header) keep their own positioning. */
+body > :where(*:not(.grain, .vignette, .page-mark)) {
   position: relative;
   z-index: 1;
 }

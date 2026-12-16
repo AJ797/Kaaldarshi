@@ -8,12 +8,6 @@ import ReadingStrip from '../components/ReadingStrip.astro';
 import Ticker from '../components/Ticker.astro';
 import { CONTACT_EMAIL } from '../lib/site';
 
-const nav = [
-  { href: '/#about', label: 'About' },
-  { href: '/udant', label: 'Udant' },
-  { href: '/k-research', label: 'K Research' },
-];
-
 const rail = [
   { id: 'top', label: 'Our business is information' },
   { id: 'about', label: 'About' },
@@ -57,11 +51,7 @@ const approach = [
   title="Kaaldarshi — Data Systems, Analytics and Intelligence"
   description="Kaaldarshi builds data systems, analytics and intelligence tooling that aid decisions, backed by open research into information and inference."
 >
-  <SiteHeader
-    slot="header"
-    links={nav}
-    cta={{ href: '/#contact', label: 'Contact' }}
-  />
+  <SiteHeader slot="header" />
 
   <ScrollRail items={rail} />
 
@@ -294,7 +284,7 @@ const approach = [
     </div>
   </section>
 
-  <SiteFooter slot="footer" />
+  <SiteFooter slot="footer" corporate />
 </Base>
 
 <style>

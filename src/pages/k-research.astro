@@ -7,12 +7,6 @@ import SectionRail from '../components/SectionRail.astro';
 import { paperMonth, papers } from '../lib/papers';
 import { scholarlyArticleSchema } from '../lib/schema';
 
-const nav = [
-  { href: '#areas', label: 'Areas' },
-  { href: '#index', label: 'Index' },
-  { href: '/udant', label: 'Udant' },
-];
-
 const rail = [
   { id: 'top', label: 'K Research' },
   { id: 'statement', label: 'Statement' },
@@ -50,7 +44,7 @@ const areas = [
   title="K Research — the research arm of Kaaldarshi"
   description="The open research behind Kaaldarshi's systems: information theory, learning architectures, cognitive systems and applied mathematics."
 >
-  <SiteHeader slot="header" links={nav} lockup="K Research" />
+  <SiteHeader slot="header" lockup="K Research" />
 
   <ScrollRail items={rail} />
 
@@ -170,9 +164,7 @@ const areas = [
     </div>
   </section>
 
-  <SiteFooter slot="footer" variant="compact">
-    K Research is the research arm of Kaaldarshi, an information company.
-  </SiteFooter>
+  <SiteFooter slot="footer" />
 </Base>
 
 <style>

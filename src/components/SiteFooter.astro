@@ -1,73 +1,74 @@
 ---
 import Mark from './Mark.astro';
 import { CONTACT_EMAIL } from '../lib/site';
+import { getPillars, pillarPath } from '../lib/solutions';
 
 interface Props {
-  variant?: 'full' | 'compact';
+  /** The corporate line. Shown on the home page and nowhere else. */
+  corporate?: boolean;
 }
 
-const { variant = 'full' } = Astro.props;
+const { corporate = false } = Astro.props;
+const pillars = await getPillars();
+
+const groups = [
+  {
+    heading: 'Solutions',
+    links: [
+      ...pillars.map((pillar) => ({ href: pillarPath(pillar), label: pillar.data.name })),
+      { href: '/industries/logistics', label: 'Logistics' },
+    ],
+  },
+  {
+    heading: 'Company',
+    links: [
+      { href: '/about', label: 'About' },
+      { href: '/udant', label: 'Udant' },
+      { href: '/k-research', label: 'K Research' },
+      { href: '/insights', label: 'Insights' },
+      { href: '/contact', label: 'Contact' },
+      { href: '/privacy', label: 'Privacy' },
+    ],
+  },
+];
 ---
 
-{
-  variant === 'full' ? (
-    <footer class="site-foot">
-      <div class="site-foot__inner wrap">
-        <div class="colophon">
-          <p class="colophon__mark">
-            <Mark class="colophon__glyph" />
-            <span class="wordmark">Kaaldarshi</span>
-            <span class="translit" lang="sa-Latn">
-              Kāladarśī
-            </span>
-          </p>
-          <p class="colophon__body">
-            Kaaldarshi is a problem-solving company. We build systems that work
-            out what follows from what is already known, across whichever
-            domains that question is worth asking in, supported by open
-            research into information, inference and failure.
-          </p>
-        </div>
+<footer class="site-foot">
+  <div class="site-foot__inner wrap">
+    <div class="colophon">
+      <p class="colophon__mark">
+        <Mark class="colophon__glyph" />
+        <span class="wordmark">Kaaldarshi</span>
+        <span class="translit" lang="sa-Latn">Kāladarśī</span>
+      </p>
+      <p class="colophon__body">
+        A problem-solving company. We build and run the systems that turn what a business already
+        knows into what it should do next, backed by open research into information and inference.
+      </p>
+      <a class="foot-mail" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+      {corporate && <p class="legal">© Kaaldarshi Pvt Ltd · Est. 2026</p>}
+    </div>
 
-        <nav class="site-foot__nav" aria-label="Footer">
-          <a class="nav-link" href="/#about">
-            About
-          </a>
-          <a class="nav-link" href="/udant">
-            Udant
-          </a>
-          <a class="nav-link" href="/k-research">
-            K Research
-          </a>
-          <a class="nav-link" href="/#contact">
-            Contact
-          </a>
-        </nav>
-
-        <div class="site-foot__end">
-          <a class="foot-mail" href={`mailto:${CONTACT_EMAIL}`}>
-            {CONTACT_EMAIL}
-          </a>
-          <p class="legal">© Kaaldarshi Pvt Ltd · Est. 2026</p>
-        </div>
-      </div>
-    </footer>
-  ) : (
-    <footer class="site-foot site-foot--compact">
-      <div class="site-foot__inner site-foot__inner--compact wrap">
-        <a class="back" href="/">
-          <span aria-hidden="true">←</span> Kaaldarshi
-        </a>
-        <p class="legal legal--wide">
-          <slot />
-        </p>
-        <a class="foot-mail" href={`mailto:${CONTACT_EMAIL}`}>
-          {CONTACT_EMAIL}
-        </a>
-      </div>
-    </footer>
-  )
-}
+    <nav id="site-footer-nav" class="site-foot__nav" aria-label="Footer">
+      {
+        groups.map(({ heading, links }) => (
+          <div>
+            <p class="label">{heading}</p>
+            <ul>
+              {links.map(({ href, label }) => (
+                <li>
+                  <a class="nav-link" href={href}>
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </nav>
+  </div>
+</footer>
 
 <style>
   .site-foot {
@@ -76,26 +77,16 @@ const { variant = 'full' } = Astro.props;
   }
 
   .site-foot__inner {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 40px 64px;
-    justify-content: space-between;
-    align-items: flex-start;
-    padding-block: 56px;
-  }
-
-  .site-foot__inner--compact {
-    gap: 20px 48px;
-    align-items: center;
-    padding-block: 44px;
+    display: grid;
+    gap: 56px;
+    padding-block: 64px;
   }
 
   .colophon {
-    flex: 1 1 380px;
-    min-width: 0;
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 18px;
+    align-items: flex-start;
   }
 
   .colophon__mark {
@@ -126,25 +117,10 @@ const { variant = 'full' } = Astro.props;
   }
 
   .colophon__body {
-    max-width: 58ch;
+    max-width: 52ch;
     font-size: 14px;
     line-height: 1.7;
     color: var(--ink-3);
-  }
-
-  .site-foot__nav {
-    flex: 0 1 auto;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-
-  .site-foot__end {
-    flex: 0 1 280px;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    align-items: flex-start;
   }
 
   .legal {
@@ -154,14 +130,6 @@ const { variant = 'full' } = Astro.props;
     color: var(--ink-label);
   }
 
-  .legal--wide {
-    flex: 1 1 380px;
-    max-width: 62ch;
-    font-family: var(--font-body);
-    font-size: 13px;
-    color: var(--ink-2);
-  }
-
   .foot-mail {
     padding-block: 6px 8px;
     font-family: var(--font-mono);
@@ -169,8 +137,7 @@ const { variant = 'full' } = Astro.props;
     color: var(--ink-2);
     text-decoration: none;
     border-bottom: 1px solid var(--hairline-bright);
-    transition: color var(--quick) ease-out,
-      border-color var(--quick) ease-out;
+    transition: color var(--quick) ease-out, border-color var(--quick) ease-out;
   }
 
   .foot-mail:hover {
@@ -178,19 +145,27 @@ const { variant = 'full' } = Astro.props;
     border-color: var(--signal);
   }
 
-  .back {
-    display: inline-block;
-    padding-block: 7px;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    text-decoration: none;
-    color: var(--ink-2);
-    transition: color var(--quick) ease-out;
+  .site-foot__nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+    scroll-margin-top: 32px;
   }
 
-  .back:hover {
-    color: var(--ink);
+  .site-foot__nav ul {
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-foot__nav li {
+    padding-block: 2px;
+  }
+
+  @media (min-width: 860px) {
+    .site-foot__inner {
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 96px;
+    }
   }
 </style>

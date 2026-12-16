@@ -1,28 +1,28 @@
 ---
 import Mark from './Mark.astro';
-
-interface NavLink {
-  href: string;
-  label: string;
-}
+import PillarGlyph from './PillarGlyph.astro';
+import { getSolutions, pillarPath, servicePath } from '../lib/solutions';
+import { canonicalPath } from '../lib/urls';
 
 interface Props {
-  links?: NavLink[];
-  cta?: NavLink;
   /** Set on an arm's page to render the "Kaaldarshi | Udant" lockup. */
   lockup?: string;
-  current?: string;
 }
 
-const {
-  links = [
-    { href: '/udant', label: 'Udant' },
-    { href: '/k-research', label: 'K Research' },
-  ],
-  cta = { href: '/contact', label: 'Contact' },
-  lockup,
-  current,
-} = Astro.props;
+const { lockup } = Astro.props;
+const solutions = await getSolutions();
+
+const links = [
+  { href: '/industries/logistics', label: 'Logistics' },
+  { href: '/udant', label: 'Udant' },
+  { href: '/k-research', label: 'Research' },
+  { href: '/insights', label: 'Insights' },
+  { href: '/about', label: 'About' },
+];
+
+const here = canonicalPath(Astro.url.pathname);
+const isCurrent = (href: string) => here === href || here.startsWith(`${href}/`);
+const current = (href: string) => (here === href ? 'page' : isCurrent(href) ? 'true' : undefined);
 ---
 
 <header class="site-head">
@@ -43,24 +43,98 @@ const {
     </p>
 
     <nav class="site-nav" aria-label="Primary">
+      <a class="nav-link nav-solutions-link" href="/solutions" aria-current={current('/solutions')}>
+        Solutions
+      </a>
+      <button
+        type="button"
+        class:list={['nav-link nav-solutions-btn', isCurrent('/solutions') && 'is-current']}
+        aria-expanded="false"
+        aria-controls="solutions-panel"
+      >
+        Solutions
+        <span class="chevron" aria-hidden="true"></span>
+      </button>
+      {/* Directly after its button, so Tab moves from one into the other. */}
+      <div class="panel-wrap" id="solutions-panel" hidden>
+        <div class="wrap solutions-panel">
+          {
+            solutions.map(({ pillar, services }) => (
+              <div class="group">
+                <PillarGlyph pillar={pillar.id} class="group__glyph" />
+                <div>
+                  <a class="group__name" href={pillarPath(pillar)}>
+                    {pillar.data.name}
+                  </a>
+                  <ul>
+                    {services.map((service) => (
+                      <li>
+                        <a href={servicePath(service)}>{service.data.name}</a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            ))
+          }
+          <a class="solutions-panel__all" href="/solutions">
+            All solutions <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
       {
-        links.map((link) => (
-          <a
-            class="nav-link"
-            href={link.href}
-            aria-current={current === link.href ? 'page' : undefined}
-          >
-            {link.label}
+        links.map(({ href, label }) => (
+          <a class="nav-link" href={href} aria-current={current(href)}>
+            {label}
           </a>
         ))
       }
+      <a class="btn btn--sm" href="/contact" aria-current={current('/contact')}>Contact</a>
+    </nav>
+
+    <a class="btn btn--sm nav-menu-link" href="#site-footer-nav">Menu</a>
+    <button type="button" class="btn btn--sm nav-menu-btn" aria-expanded="false" aria-controls="mobile-menu">
+      Menu
+    </button>
+  </div>
+
+  <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+    <div class="mobile-menu__head">
+      <span class="wordmark">Kaaldarshi</span>
+      <button type="button" class="btn btn--sm mobile-menu__close">Close</button>
+    </div>
+    <nav aria-label="Menu">
+      <a class="mobile-menu__link" href="/solutions">Solutions</a>
+      <div class="mobile-menu__groups">
+        {
+          solutions.map(({ pillar, services }) => (
+            <details>
+              <summary>
+                {pillar.data.name}
+                <span class="chevron" aria-hidden="true" />
+              </summary>
+              <ul>
+                <li>
+                  <a href={pillarPath(pillar)}>Overview</a>
+                </li>
+                {services.map((service) => (
+                  <li>
+                    <a href={servicePath(service)}>{service.data.name}</a>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          ))
+        }
+      </div>
       {
-        cta && (
-          <a class="btn btn--sm" href={cta.href}>
-            {cta.label}
+        links.map(({ href, label }) => (
+          <a class="mobile-menu__link" href={href} aria-current={current(href)}>
+            {label}
           </a>
-        )
+        ))
       }
+      <a class="btn btn--primary mobile-menu__cta" href="/contact">Contact</a>
     </nav>
   </div>
 </header>
@@ -75,17 +149,25 @@ const {
 
   .site-head__inner {
     display: flex;
-    flex-wrap: wrap;
     gap: 16px 32px;
     align-items: center;
     justify-content: space-between;
-    padding-block: 22px;
+    padding-block: 16px;
   }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* --- lockup --- */
 
   .lockup {
     display: flex;
     align-items: center;
     gap: 14px;
+    min-width: 0;
   }
 
   .home {
@@ -98,7 +180,7 @@ const {
   }
 
   .home :global(.home__mark) {
-    width: 34px;
+    width: 28px;
     height: auto;
     flex: none;
     transition: color var(--quick) ease-out;
@@ -112,8 +194,8 @@ const {
   .lockup__arm {
     font-family: var(--font-display);
     font-weight: 600;
-    font-size: 15px;
-    letter-spacing: 0.2em;
+    font-size: 13px;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
     white-space: nowrap;
   }
@@ -132,33 +214,259 @@ const {
     background: var(--hairline-bright);
   }
 
-  .site-nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 16px 28px;
-    align-items: center;
+  @media (max-width: 480px) {
+    .home--muted .wordmark {
+      position: absolute;
+      clip-path: inset(50%);
+      width: 1px;
+      overflow: hidden;
+    }
   }
 
-  /* Four links do not need a hamburger, but they do need to stop eating the
-     first screen once they wrap. */
-  @media (max-width: 620px) {
-    .site-head__inner {
-      gap: 14px 24px;
-      padding-block: 16px;
-    }
+  /* --- desktop menu --- */
 
-    .site-nav {
-      gap: 12px 20px;
+  .site-nav {
+    display: none;
+  }
+
+  .nav-solutions-btn {
+    align-items: center;
+    gap: 9px;
+    border: 0;
+    background: none;
+    font-family: inherit;
+    cursor: pointer;
+  }
+
+  .nav-solutions-btn:hover,
+  .nav-solutions-btn.is-current,
+  .nav-solutions-btn[aria-expanded='true'] {
+    color: var(--ink);
+  }
+
+  .nav-solutions-btn.is-current::after,
+  .nav-solutions-btn[aria-expanded='true']::after {
+    transform: scaleX(1);
+  }
+
+  .chevron {
+    flex: none;
+    width: 6px;
+    height: 6px;
+    border-right: 1px solid currentColor;
+    border-bottom: 1px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+    transition: transform var(--t-200) var(--ease);
+  }
+
+  [aria-expanded='true'] > .chevron,
+  details[open] > summary > .chevron {
+    transform: translateY(1px) rotate(-135deg);
+  }
+
+  .nav-solutions-btn,
+  .nav-menu-btn,
+  :global(.js) .nav-solutions-link,
+  :global(.js) .nav-menu-link {
+    display: none;
+  }
+
+  :global(.js) .nav-solutions-btn,
+  :global(.js) .nav-menu-btn {
+    display: inline-flex;
+  }
+
+  .panel-wrap {
+    position: absolute;
+    inset: 100% 0 auto;
+    padding-inline: var(--gutter);
+    border-block: 1px solid var(--hairline);
+    background: var(--ground-deep);
+    transition: opacity var(--t-200) var(--ease), transform var(--t-200) var(--ease);
+  }
+
+  @starting-style {
+    .panel-wrap {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+  }
+
+  .solutions-panel {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px 48px;
+    padding-block: 44px 36px;
+  }
+
+  .group {
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .group :global(.group__glyph) {
+    margin-block-start: 2px;
+  }
+
+  .group a,
+  .solutions-panel__all {
+    display: inline-flex;
+    align-items: center;
+    min-height: 30px;
+    font-size: 14px;
+    color: var(--ink-2);
+    text-decoration: none;
+    transition: color var(--quick) ease-out;
+  }
+
+  .group a:hover,
+  .solutions-panel__all:hover {
+    color: var(--signal-ink);
+  }
+
+  .group .group__name {
+    margin-block-end: 6px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 16px;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+
+  .solutions-panel__all {
+    grid-column: 1 / -1;
+    gap: 10px;
+    padding-block-start: 22px;
+    border-top: 1px solid var(--hairline);
+    color: var(--ink);
+  }
+
+  /* --- small-screen menu --- */
+
+  .mobile-menu {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    padding: 0 var(--gutter) 40px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--ground);
+    transition: opacity var(--t-200) var(--ease);
+  }
+
+  @starting-style {
+    .mobile-menu {
+      opacity: 0;
+    }
+  }
+
+  .mobile-menu__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 16px;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .mobile-menu__link {
+    display: flex;
+    align-items: center;
+    min-height: 60px;
+    border-bottom: 1px solid var(--hairline);
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 24px;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .mobile-menu__link[aria-current] {
+    color: var(--signal-ink);
+  }
+
+  .mobile-menu__groups {
+    padding-inline-start: 18px;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .mobile-menu summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 48px;
+    padding-inline-end: 6px;
+    font-size: 16px;
+    color: var(--ink);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .mobile-menu summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .mobile-menu details + details {
+    border-top: 1px solid var(--hairline-dim);
+  }
+
+  .mobile-menu ul {
+    padding-block-end: 12px;
+  }
+
+  .mobile-menu li a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline-start: 18px;
+    font-size: 15px;
+    color: var(--ink-2);
+    text-decoration: none;
+  }
+
+  .mobile-menu__cta {
+    width: 100%;
+    margin-block-start: 28px;
+    justify-content: center;
+  }
+
+  /* Same breakpoint as src/scripts/nav.ts. */
+  @media (min-width: 1040px) {
+    .site-head__inner {
+      padding-block: 20px;
     }
 
     .home :global(.home__mark) {
-      width: 28px;
+      width: 34px;
     }
 
     .wordmark,
     .lockup__arm {
-      font-size: 13px;
-      letter-spacing: 0.18em;
+      font-size: 15px;
+      letter-spacing: 0.2em;
     }
+
+    .site-nav {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .site-head .nav-menu-link,
+    .site-head .nav-menu-btn,
+    .site-head .mobile-menu {
+      display: none;
+    }
+  }
+</style>
+
+<style is:global>
+  .menu-open {
+    overflow: hidden;
+  }
+
+  .site-head [hidden] {
+    display: none;
   }
 </style>

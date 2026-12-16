@@ -3,11 +3,6 @@ import Base from '../layouts/Base.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 
-const nav = [
-  { href: '/#about', label: 'About' },
-  { href: '/udant', label: 'Udant' },
-  { href: '/k-research', label: 'K Research' },
-];
 ---
 
 <Base
@@ -15,7 +10,7 @@ const nav = [
   description="That page does not exist."
   noindex
 >
-  <SiteHeader slot="header" links={nav} />
+  <SiteHeader slot="header" />
 
   <section class="hero">
     <div class="hero__field" aria-hidden="true"></div>

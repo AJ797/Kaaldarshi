@@ -8,11 +8,6 @@ import ReadingStrip from '../components/ReadingStrip.astro';
 import RowLinks from '../components/RowLinks.astro';
 import { UDANT_EMAIL } from '../lib/site';
 
-const nav = [
-  { href: '#thesis', label: 'Thesis' },
-  { href: '#capabilities', label: 'Capabilities' },
-];
-
 const rail = [
   { id: 'top', label: 'Udant' },
   { id: 'thesis', label: 'Thesis' },
@@ -99,12 +94,7 @@ const pillars = [
   title="Udant — Intelligence Analysis Platform | Kaaldarshi"
   description="An intelligence analysis platform for analysts, researchers and journalists: a live, structured model of entities, corridors, institutions and events."
 >
-  <SiteHeader
-    slot="header"
-    links={nav}
-    cta={{ href: '#access', label: 'Request access' }}
-    lockup="Udant"
-  />
+  <SiteHeader slot="header" lockup="Udant" />
 
   <ScrollRail items={rail} />
 
@@ -329,9 +319,7 @@ const pillars = [
     </div>
   </section>
 
-  <SiteFooter slot="footer" variant="compact">
-    Udant is an arm of Kaaldarshi, an information company.
-  </SiteFooter>
+  <SiteFooter slot="footer" />
 </Base>
 
 <style>
