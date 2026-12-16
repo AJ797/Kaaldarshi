@@ -11,7 +11,10 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "audit": "npm audit --omit=dev"
+    "audit": "npm audit --omit=dev",
+    "test": "node --test \"tests/unit/*.test.mjs\"",
+    "test:dist": "astro build && node --test \"tests/dist/*.test.mjs\"",
+    "test:release": "node --test \"tests/release/*.test.mjs\""
   },
   "dependencies": {
     "@fontsource-variable/archivo": "5.3.0",
