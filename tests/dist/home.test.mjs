@@ -1,0 +1,54 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { PILLARS } from '../fixtures/solutions.mjs';
+import { h1, page, text } from './helpers.mjs';
+
+const { html } = page('/');
+const main = html.match(/<main[\s\S]*<\/main>/)[0];
+const section = (id) => main.match(new RegExp(`<section[^>]*id="${id}"[\\s\\S]*?</section>`))?.[0] ?? '';
+
+test('the hero keeps the owner’s words', () => {
+  assert.equal(h1(html), 'Our product is information.');
+  assert.ok(text(section('top')).includes('Information that aids decisions.'));
+  assert.ok(text(section('top')).includes('An information company'));
+});
+
+test('the hero counts and names the three arms', () => {
+  const facts = text(section('top').match(/<dl[\s\S]*<\/dl>/)[0]);
+  assert.match(facts, /Arms 03/);
+  assert.match(facts, /Solutions · Udant · K Research/);
+});
+
+test('sections follow the agreed order', () => {
+  const ids = [...main.matchAll(/<section[^>]*id="([^"]+)"/g)].map(([, id]) => id);
+  assert.deepEqual(ids, [
+    'top',
+    'what-we-do',
+    'solutions',
+    'operations',
+    'about',
+    'approach',
+    'research',
+    'contact',
+  ]);
+});
+
+test('Solutions comes first among the arms', () => {
+  const arms = section('what-we-do');
+  assert.ok(arms.indexOf('href="/solutions"') < arms.indexOf('href="/udant"'));
+  assert.ok(arms.indexOf('href="/udant"') < arms.indexOf('href="/k-research"'));
+});
+
+test('every pillar is one click away', () => {
+  for (const { path } of PILLARS) assert.ok(section('solutions').includes(`href="${path}"`), path);
+});
+
+test('the domain list stays flat: four equal items', () => {
+  const list = section('about').match(/<ul[^>]*class="domains[\s\S]*?<\/ul>/)[0];
+  assert.equal([...list.matchAll(/<li[^>]*>/g)].length, 4);
+  assert.equal(new Set([...list.matchAll(/<li([^>]*)>/g)].map(([, attrs]) => attrs)).size, 1);
+});
+
+test('no single client type is headlined', () => {
+  assert.doesNotMatch(text(main), /3PL/i);
+});

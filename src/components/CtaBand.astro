@@ -1,5 +1,6 @@
 ---
 interface Props {
+  id?: string;
   /** A value from NEEDS; pre-selects it on the contact form. */
   need?: string;
   heading?: string;
@@ -7,13 +8,14 @@ interface Props {
 }
 
 const {
+  id,
   need,
   heading = 'Tell us what is not working.',
   body = 'A paragraph is enough. If it looks like something we can help with, the first step is a conversation, not a proposal.',
 } = Astro.props;
 ---
 
-<section class="section">
+<section id={id} class="section">
   <div class="wrap panel cta reveal">
     <div>
       <h2 class="t-h4">{heading}</h2>
