@@ -21,8 +21,16 @@ time), **Udant** (its own intelligence platform) and **K Research**.
 
 Most pages are a Markdown file. Copy a neighbour in the same folder, change the
 fields at the top and write the body. The build checks every field
-(`src/content.config.ts`), and menus, footer, hub pages, related links, the
-sitemap and structured data pick the new page up by themselves.
+(`src/content.config.ts`). A new service or insight then appears in the menus, hub
+pages, sitemap and structured data by itself. Two kinds need a little more:
+
+- **A new area of work (pillar):** draw its icon in `PillarGlyph.astro` and add a
+  matching choice to `src/lib/contact.ts`.
+- **A second industry:** add it to the menu in `SiteHeader.astro` and the footer in
+  `SiteFooter.astro`, and replace the `/industries` redirect in `netlify.toml`.
+
+New solutions pages also go in `tests/fixtures/solutions.mjs`, which pins their
+headings and titles.
 
 `related` and `industries` on a service name other files by their filename.
 `primaryQuery` is the search phrase the page is written for; the copy gate
@@ -164,8 +172,8 @@ npm run test:release
   structured data, menus and forms.
 - `test:release` checks the copy on that same build. Run it after `test:dist`.
 
-To see the build with the real security headers applied, which `astro dev` does
-not do:
+To see the build with the real content security policy applied, which `astro dev`
+does not do (redirects and the other headers only work on Netlify):
 
 ```bash
 node tools/preview-dist.mjs
@@ -220,7 +228,8 @@ Other rules:
 - The capability tablist follows the ARIA tabs pattern with roving tabindex and
   arrow/Home/End keys. **Without JavaScript every panel renders, stacked** —
   nothing is hidden from a no-JS visitor.
-- Visible focus ring on everything, never removed. 48px minimum touch targets.
+- Visible focus ring on everything, never removed. Main buttons and form fields
+  are at least 48px tall, and nothing is under the 24px minimum.
 - `prefers-reduced-motion: reduce` drops every transition to 0ms and turns off
   smooth scrolling.
 - Hit and miss marks differ in lightness as well as hue, so they survive a

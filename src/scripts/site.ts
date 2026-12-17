@@ -4,6 +4,7 @@
 // Custom properties are set through the CSSOM, which CSP does not gate —
 // unlike a style="" attribute, which style-src 'self' would block.
 const root = document.documentElement;
+root.classList.add('js-ready'); // see public/js/boot.js
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
   .matches;
 
@@ -74,6 +75,18 @@ publishScroll();
 markRail();
 window.addEventListener('scroll', onScroll, { passive: true });
 window.addEventListener('resize', onScroll, { passive: true });
+
+/* --- ticker --------------------------------------------------------- */
+const ticker = document.querySelector('[data-ticker]');
+const tickerButton = ticker?.querySelector('button');
+const tickerVerb = ticker?.querySelector('[data-ticker-verb]');
+
+if (ticker && tickerButton && tickerVerb && !reduced) {
+  tickerButton.hidden = false;
+  tickerButton.addEventListener('click', () => {
+    tickerVerb.textContent = ticker.classList.toggle('is-paused') ? 'Play' : 'Pause';
+  });
+}
 
 /* --- entrances ----------------------------------------------------- */
 const revealables = Array.from(

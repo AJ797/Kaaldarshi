@@ -47,14 +47,12 @@ const approach = [
 >
   <SiteHeader slot="header" />
 
-  <ScrollRail items={rail} />
-
   <section id="top" class="hero">
     <div class="hero__field" aria-hidden="true"></div>
 
     <div class="hero__inner wrap">
       <p class="kicker">
-        <span class="kicker__name">Kāladarśī</span>
+        <span class="kicker__name" lang="sa-Latn">Kāladarśī</span>
         <span class="kicker__rule" aria-hidden="true"></span>
         <span class="label">An information company</span>
       </p>
@@ -123,7 +121,7 @@ const approach = [
             </p>
           </div>
           <span class="arm__go">
-            Open Udant <span class="arm__arrow" aria-hidden="true">→</span>
+            See what Udant does <span class="arm__arrow" aria-hidden="true">→</span>
           </span>
         </a>
 
@@ -173,10 +171,10 @@ const approach = [
     <div class="wrap ruled reveal">
       <span class="label operations__label">Built for operations</span>
 
-      <p class="t-statement operations__claim">
+      <h2 class="t-statement operations__claim">
         We build your operational data systems. Our own intelligence platform watches the outside
         world they depend on.
-      </p>
+      </h2>
 
       <div class="views">
         <div class="view">
@@ -203,8 +201,7 @@ const approach = [
           <p class="label label--signal">Together</p>
           <h3 class="view__name">What to do about it this week</h3>
           <p class="view__body">
-            Which orders are exposed. What to move, who to call, and how long there is to decide. It
-            matters most where small delays get expensive quickly, and logistics is the clearest case.
+            Which orders are exposed. What to move, who to call, and how long there is to decide. It matters most where small delays get expensive quickly. Logistics is one example.
           </p>
           <a class="link-ink" href="/industries/logistics">How it works in logistics</a>
         </div>
@@ -250,7 +247,7 @@ const approach = [
         </div>
 
         <p class="t-body about__p">
-          That second step is the same job in every domain we have looked at.
+          That second step is the same job, whatever the subject.
         </p>
 
         <ul class="domains stagger">
@@ -276,9 +273,9 @@ const approach = [
     <div class="wrap ruled reveal standard">
       <span class="label standard__index">Approach</span>
 
-      <p class="t-statement standard__claim">
+      <h2 class="t-statement standard__claim">
         We would rather solve the problem than describe it.
-      </p>
+      </h2>
 
       <div class="standard__cols stagger">
         {approach.map((line) => <p class="t-small">{line}</p>)}
@@ -301,6 +298,8 @@ const approach = [
   </HeadedSection>
 
   <CtaBand id="contact" heading="If it is slow, missing or guessed at, tell us." />
+
+  <ScrollRail items={rail} />
 
   <SiteFooter slot="footer" corporate />
 </Base>
@@ -346,6 +345,11 @@ const approach = [
 
   .arm--paper {
     background: var(--ground);
+  }
+
+  /* Its ink is dark, so the focus ring has to sit on the paper. */
+  .arm--paper:focus-visible {
+    outline-offset: -8px;
   }
 
   .arm__name {

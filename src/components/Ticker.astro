@@ -2,7 +2,8 @@
 /* A live band, because that is the right motif for this company — but it
    carries only true statements. No invented telemetry, no fake counters.
    The track holds two identical runs and travels -50%, so the loop is
-   seamless; the duplicate is hidden from assistive tech. */
+   seamless; the duplicate is hidden from assistive tech. The script shows the
+   button only where the band moves. */
 
 interface TickerItem {
   text: string;
@@ -29,7 +30,7 @@ const {
 } = Astro.props;
 ---
 
-<div class="ticker">
+<div class="ticker" data-ticker>
   <div class="ticker__track">
     <div class="ticker__run">
       {
@@ -60,4 +61,7 @@ const {
       }
     </div>
   </div>
+  <button type="button" class="ticker__toggle" hidden>
+    <span data-ticker-verb>Pause</span><span class="vh"> the moving text</span>
+  </button>
 </div>

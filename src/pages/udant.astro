@@ -96,8 +96,6 @@ const pillars = [
 >
   <SiteHeader slot="header" lockup="Udant" />
 
-  <ScrollRail items={rail} />
-
   <section id="top" class="hero">
     <div class="hero__field" aria-hidden="true"></div>
 
@@ -283,7 +281,7 @@ const pillars = [
         data-netlify="true"
         netlify-honeypot="bot-field"
       >
-        <p class="hp">
+        <p class="hp" aria-hidden="true">
           <label for="bot-field">Leave this field empty</label>
           <input id="bot-field" name="bot-field" type="text" tabindex="-1" />
         </p>
@@ -318,6 +316,8 @@ const pillars = [
       </form>
     </div>
   </section>
+
+  <ScrollRail items={rail} />
 
   <SiteFooter slot="footer" />
 </Base>
@@ -523,7 +523,7 @@ const pillars = [
     width: 100%;
     padding: 14px 16px;
     background: var(--ground);
-    border: 1px solid var(--hairline-bright);
+    border: 1px solid var(--field-border);
     color: var(--ink);
     font-family: var(--font-body);
     font-size: 15px;
@@ -546,6 +546,8 @@ const pillars = [
   }
 
   .access__mail {
+    max-width: 100%;
+    overflow-wrap: anywhere;
     font-family: var(--font-mono);
     font-size: clamp(15px, 1.5vw, 17px);
     color: var(--ink);

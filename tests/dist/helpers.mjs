@@ -41,6 +41,9 @@ export const text = (html) =>
     .replace(/\s+/g, ' ')
     .trim();
 
+/** The page without its header and footer, which link everywhere. */
+export const main = (html) => html.match(/<main[\s\S]*<\/main>/)[0];
+
 /** Attribute `name` of the first tag matching `tagRe`, or null. */
 export function attr(html, tagRe, name) {
   const tag = html.match(tagRe)?.[0];

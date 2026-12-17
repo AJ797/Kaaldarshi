@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { h1, jsonLd, page, pages, text, title } from './helpers.mjs';
+import { h1, jsonLd, main, page, pages, text, title } from './helpers.mjs';
 
 test('/about has its pinned H1 and title', () => {
   assert.equal(h1(page('/about').html), 'About Kaaldarshi');
@@ -22,10 +22,10 @@ test('/about marks up the founder and links them to the organization', () => {
 });
 
 test('Udant and K Research link into the rest of the site', () => {
-  const udant = page('/udant').html;
+  const udant = main(page('/udant').html);
   assert.ok(udant.includes('href="/solutions/operational-intelligence/supply-chain-risk"'));
   assert.ok(udant.includes('href="/industries/logistics"'));
-  assert.ok(page('/k-research').html.includes('href="/insights"'));
+  assert.ok(main(page('/k-research').html).includes('href="/insights"'));
 });
 
 test('owner-written headings are unchanged', () => {

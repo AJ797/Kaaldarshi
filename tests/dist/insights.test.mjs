@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { SITE, h1, jsonLd, page, title } from './helpers.mjs';
+import { SITE, h1, jsonLd, main, page, title } from './helpers.mjs';
 
 const INSIGHTS = {
   '/insights/3pl-analytics': [
@@ -36,6 +36,6 @@ test('/insights lists every article and points to the research', () => {
   const { html } = page('/insights');
   assert.equal(h1(html), 'Insights');
   for (const path of [...Object.keys(INSIGHTS), '/k-research']) {
-    assert.ok(html.includes(`href="${path}"`), path);
+    assert.ok(main(html).includes(`href="${path}"`), path);
   }
 });

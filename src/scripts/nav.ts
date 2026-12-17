@@ -47,10 +47,12 @@ if (solutionsButton && solutionsPanel) {
   document.addEventListener('click', (event) => {
     if (!isInside(event.target)) close();
   });
-  // Tabbing past the last link leaves the panel, so it should not stay open.
-  solutionsPanel.addEventListener('focusout', (event) => {
-    if (event.relatedTarget && !isInside(event.relatedTarget)) close();
-  });
+  // Tabbing out at either end leaves the menu, so it should not stay open.
+  for (const part of [solutionsButton, solutionsPanel]) {
+    part.addEventListener('focusout', (event) => {
+      if (event.relatedTarget && !isInside(event.relatedTarget)) close();
+    });
+  }
 }
 
 /* --- small-screen menu ----------------------------------------------------- */

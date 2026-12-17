@@ -48,7 +48,8 @@ const current = (href: string) => (here === href ? 'page' : isCurrent(href) ? 't
       </a>
       <button
         type="button"
-        class:list={['nav-link nav-solutions-btn', isCurrent('/solutions') && 'is-current']}
+        class="nav-link nav-solutions-btn"
+        aria-current={isCurrent('/solutions') ? 'true' : undefined}
         aria-expanded="false"
         aria-controls="solutions-panel"
       >
@@ -104,7 +105,7 @@ const current = (href: string) => (here === href ? 'page' : isCurrent(href) ? 't
       <button type="button" class="btn btn--sm mobile-menu__close">Close</button>
     </div>
     <nav aria-label="Menu">
-      <a class="mobile-menu__link" href="/solutions">Solutions</a>
+      <a class="mobile-menu__link" href="/solutions" aria-current={current('/solutions')}>Solutions</a>
       <div class="mobile-menu__groups">
         {
           solutions.map(({ pillar, services }) => (
@@ -239,12 +240,10 @@ const current = (href: string) => (here === href ? 'page' : isCurrent(href) ? 't
   }
 
   .nav-solutions-btn:hover,
-  .nav-solutions-btn.is-current,
   .nav-solutions-btn[aria-expanded='true'] {
     color: var(--ink);
   }
 
-  .nav-solutions-btn.is-current::after,
   .nav-solutions-btn[aria-expanded='true']::after {
     transform: scaleX(1);
   }

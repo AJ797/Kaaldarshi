@@ -3,8 +3,7 @@
      npm run test:release -- --test-name-pattern="supply-chain-risk" */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { PILLARS, SERVICES } from '../fixtures/solutions.mjs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { pages, text } from '../dist/helpers.mjs';
 
 /* Promises we do not make, clients we do not claim, and words that say
@@ -23,14 +22,19 @@ const frontmatter = (folder, slug) =>
   readFileSync(new URL(`../../src/content/${folder}/${slug}.md`, import.meta.url), 'utf8').split('---')[1];
 const query = (folder, slug) => frontmatter(folder, slug).match(/primaryQuery: "(.+)"/)[1];
 
-const INSIGHTS = ['3pl-analytics', 'demand-forecasting-in-logistics', 'erp-vs-crm', 'shipping-chokepoints'];
+/* Read from the folders, so a new page is held to the rules from its first build. */
+const slugs = (folder) =>
+  readdirSync(new URL(`../../src/content/${folder}/`, import.meta.url))
+    .filter((name) => name.endsWith('.md'))
+    .map((name) => name.slice(0, -3));
+const pillarOf = (slug) => frontmatter('services', slug).match(/pillar: "?([a-z-]+)/)[1];
 
 /** path → what its body owes the reader */
 const BODIES = new Map([
-  ...SERVICES.map(({ path, slug }) => [path, { words: [600, 1200], query: query('services', slug), faqs: [3, 5] }]),
-  ...PILLARS.map(({ path, slug }) => [path, { words: [900, 1600], query: query('pillars', slug) }]),
-  ...INSIGHTS.map((slug) => [`/insights/${slug}`, { words: [1500, 2600], query: query('insights', slug) }]),
-  ['/industries/logistics', { words: [900, 1600], query: query('industries', 'logistics') }],
+  ...slugs('services').map((slug) => [`/solutions/${pillarOf(slug)}/${slug}`, { words: [600, 1200], query: query('services', slug), faqs: [3, 5] }]),
+  ...slugs('pillars').map((slug) => [`/solutions/${slug}`, { words: [900, 1600], query: query('pillars', slug) }]),
+  ...slugs('insights').map((slug) => [`/insights/${slug}`, { words: [1500, 2600], query: query('insights', slug) }]),
+  ...slugs('industries').map((slug) => [`/industries/${slug}`, { words: [900, 1600], query: query('industries', slug) }]),
   ['/solutions', { words: [350, 900], query: 'data and analytics services' }],
 ]);
 

@@ -31,6 +31,7 @@ const { data } = service;
 const { Content } = await render(service);
 const pillar = await getEntry(data.pillar);
 const related = await getEntries(data.related);
+const industries = await getEntries(data.industries);
 const caseStudies = await getCaseStudies(service.id);
 
 const site = Astro.site!.href;
@@ -66,7 +67,7 @@ const crumbs = [
     </div>
   </section>
 
-  <HeadedSection id="engagement" label="How it runs" heading="Pilot first. Then we build it, and keep running it.">
+  <HeadedSection id="engagement" label="How it runs" heading={pillar.id === 'strategy' ? 'If you go on to build with us.' : 'Pilot first. Then we build it, and keep running it.'}>
     <EngagementSteps />
   </HeadedSection>
 
@@ -85,19 +86,26 @@ const crumbs = [
 
   {
     data.faqs.length > 0 && (
-      <HeadedSection id="questions" label="Questions" heading="What people ask first.">
+      <HeadedSection id="questions" label="Questions" heading="Questions to ask first.">
         <Faq items={data.faqs} />
       </HeadedSection>
     )
   }
 
-  <HeadedSection id="related" label="Related" heading="Often built alongside this.">
+  <HeadedSection id="related" label="Related" heading="Works well with this.">
     <RowLinks
-      rows={related.map((entry) => ({
-        path: servicePath(entry),
-        name: entry.data.name,
-        summary: entry.data.summary,
-      }))}
+      rows={[
+        ...related.map((entry) => ({
+          path: servicePath(entry),
+          name: entry.data.name,
+          summary: entry.data.summary,
+        })),
+        ...industries.map((entry) => ({
+          path: `/industries/${entry.id}`,
+          name: entry.data.name,
+          summary: entry.data.summary,
+        })),
+      ]}
     />
   </HeadedSection>
 

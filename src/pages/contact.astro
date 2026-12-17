@@ -9,7 +9,7 @@ import { CONTACT_EMAIL, UDANT_EMAIL } from '../lib/site';
 
 <Base
   title="Contact Kaaldarshi"
-  description="Tell us about the system you need or the problem you are stuck on. Enquiries about Solutions, Udant and research are read and answered by a person."
+  description="Tell us about the system you need or the problem you are stuck on. Inquiries about Solutions, Udant and research are read and answered by a person."
 >
   <SiteHeader slot="header" />
 
@@ -29,7 +29,7 @@ import { CONTACT_EMAIL, UDANT_EMAIL } from '../lib/site';
         data-netlify="true"
         netlify-honeypot="bot-field"
       >
-        <p class="hp">
+        <p class="hp" aria-hidden="true">
           <label for="contact-bot-field">Leave this field empty</label>
           <input id="contact-bot-field" name="bot-field" type="text" tabindex="-1" autocomplete="off" />
         </p>

@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { DIST, h1, jsonLd, page, title } from './helpers.mjs';
+import { DIST, h1, jsonLd, main, page, pages, title } from './helpers.mjs';
 
 test('/industries/logistics has its pinned H1 and title', () => {
   const { html } = page('/industries/logistics');
@@ -13,8 +13,21 @@ test('/industries/logistics has its pinned H1 and title', () => {
 
 test('/industries/logistics links the services it names', () => {
   const { html } = page('/industries/logistics');
-  const services = new Set(html.match(/href="\/solutions\/[a-z-]+\/[a-z-]+"/g));
+  const services = new Set(main(html).match(/href="\/solutions\/[a-z-]+\/[a-z-]+"/g));
   assert.ok(services.size >= 5, `${services.size} services`);
+});
+
+test('services that serve an industry link to it', () => {
+  const folder = new URL('../../src/content/services/', import.meta.url);
+  const tagged = readdirSync(folder).filter((name) =>
+    /industries:[^\n]*logistics/.test(readFileSync(new URL(name, folder), 'utf8'))
+  );
+  assert.ok(tagged.length >= 5);
+  for (const name of tagged) {
+    const { path, html } = pages().find(({ path }) => path.endsWith(`/${name.replace('.md', '')}`));
+    const related = html.match(/<section[^>]*id="related"[\s\S]*?<\/section>/)[0];
+    assert.ok(related.includes('href="/industries/logistics"'), path);
+  }
 });
 
 test('/industries redirects to the only industry page', () => {
