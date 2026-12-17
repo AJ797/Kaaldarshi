@@ -68,10 +68,10 @@ The last item is the one people leave out. Once you act on predictions, you chan
 
 The pilot takes one decision and lasts a few months. First we run the model against past records and show you where it would have helped and where it would have misled. Then it runs quietly alongside the current way of working. Only after that does anyone act on it.
 
-If the signal is not in the data, the pilot should show it, and you will have learned that from a small project. If it is there, we deploy in your own cloud account and keep operating the model for the length of the contract, rechecking its calibration as the business changes.
+If the signal is not in the data, the pilot should show it, and you will have learned that from a small project. If it is there, we put the model into daily use and keep operating it, rechecking its calibration as the business changes.
 
-## Where it fits
+## When to use it
 
-It suits decisions made often, by people with limited time, where the result is recorded and arrives soon enough to learn from. A finance team choosing which accounts to chase. A field service firm judging which jobs will overrun. A distributor deciding which orders need a second look.
+Use it for decisions made often, by people short of time, where the result is recorded soon enough to learn from. A finance team choosing which accounts to chase. A field service firm judging which jobs will overrun. A distributor deciding which orders need a second look.
 
 It suits one-off decisions badly. There is no useful history for whether to buy a competitor. It is also the wrong tool if nothing would be done differently whatever the model said, or if the outcome was never written down. If the question is how much of something you will need next month, look at [demand forecasting](/solutions/analytics-ai/demand-forecasting). If past records are scattered or contradictory, [data modeling](/solutions/data-engineering/data-modeling) comes first.

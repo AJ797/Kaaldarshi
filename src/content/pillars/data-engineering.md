@@ -8,7 +8,7 @@ order: 1
 summary: "Models, pipelines and integrations that give the business one set of numbers it can work from."
 ---
 
-In many finance teams there is someone who exports four files on the first of the month, pastes them into a workbook, and remembers to delete the row that is counted twice. The board sees the result on the tenth. That person is doing data engineering by hand, and the company finds out how much depended on them when they take a holiday. Our data engineering services replace the workbook with something that runs every day and can be inspected.
+In many finance teams there is someone who exports four files on the first of the month, pastes them into a workbook, and remembers to delete the row that is counted twice. The board sees the result on the tenth. That person is doing data engineering by hand, and the company finds out how much depended on them when they take time off. Our data engineering services replace the workbook with something that runs every day and can be inspected.
 
 ## What data engineering is
 
@@ -59,7 +59,7 @@ From there, the symptom points to the service:
 - If the delay is staff copying records between screens, start with integration.
 - If every attempt to fix the other three runs into the same old database, start with modernization.
 
-Most companies have more than one of these. The order still matters. A small amount of modeling should come first in nearly every case, because moving data quickly before anyone has defined it only distributes the argument faster. Modernization is the largest of the four and is seldom the best opening move, even when the old platform is what everyone complains about. A pipeline that reads from the old system can deliver something useful in the meantime, and it shows what a new platform would need to do.
+Most companies have more than one of these. The order still matters. A small amount of modeling should come first in nearly every case, because moving data quickly before anyone has defined it only means the same disagreement turns up in every new report. Modernization is the largest of the four and is seldom the best opening move, even when the old platform is what everyone complains about. A pipeline that reads from the old system can deliver something useful in the meantime, and it shows what a new platform would need to do.
 
 If you cannot tell which applies, a [data audit](/solutions/strategy/data-audit) looks at what you hold and what condition it is in. It is a smaller commitment than any of the four.
 

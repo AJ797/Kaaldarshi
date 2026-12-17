@@ -48,7 +48,7 @@ The first draft of any operations screen has too much on it, because every depar
 
 Trends come off first. How this month compares with last is a good question for a report, and nobody will act on it at ten past three. Totals that only ever go up come off too. So does the long list of everything that is fine, which can shrink to a single count.
 
-What is left should be short: the items that need a person, in the order they need one, with enough detail to start. A dispatcher in a field service company does not need a map of forty vans on schedule. She needs the two that will not reach their next job, and who is nearby.
+What is left should be short: the items that need a person, in the order they need one, with enough detail to start. A dispatcher in a field service company does not need a map of forty vans on schedule. The useful view is the two that will not reach their next job, and who is nearby.
 
 People do get nervous about hidden information, and they are right to. Everything removed from the first screen stays one step behind it, so anyone who doubts the summary can look.
 

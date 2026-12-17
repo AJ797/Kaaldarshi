@@ -74,7 +74,7 @@ The pilot takes one product family or one trade lane. The first weeks are unexci
 
 Then we take a past disruption that you remember well and run it through. You can compare the list with what your team pieced together at the time. The rest of the pilot runs on live events, over a few months.
 
-In full deployment the map grows to cover more products and suppliers. Your operational system runs in your own cloud account, and we keep operating it for the length of the contract. Supplier records go stale quickly, so keeping the map current is a standing part of the job.
+In full deployment the map grows to cover more products and suppliers. Supplier records go stale quickly, so keeping the map current is a standing part of the job.
 
 ## Where it fits
 

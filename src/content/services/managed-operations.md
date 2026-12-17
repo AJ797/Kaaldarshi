@@ -87,6 +87,6 @@ This goes far better if the writing has been done along the way. A team trying t
 
 It suits companies whose decisions rest on data systems that nobody in-house is employed to look after. A finance team might close the month from a pipeline none of them can open. A retail group might have reports for every store and no one to ask when two of them disagree.
 
-If you have a data team with time for this, let them run it, because that knowledge is worth having inside the company. If your main need is someone to answer questions about the numbers, hire an analyst. And if the system breaks because of how it was made, managed data operations will only make the breakages tidier. [Platform modernization](/solutions/data-engineering/platform-modernization) is the more useful conversation.
+If you have a data team with time for this, let them run it, because that knowledge is worth having inside the company. If your main need is someone to answer questions about the numbers, hire an analyst. And if the system breaks because of how it was made, managed data operations will not fix that. [Platform modernization](/solutions/data-engineering/platform-modernization) is the more useful conversation.
 
 One common mix-up is worth clearing up. This service looks after the data systems. Watching the business itself, meaning its orders, sites and equipment, is [real-time monitoring](/solutions/operational-intelligence/real-time-monitoring). If we build that for you, it becomes one of the things we run.

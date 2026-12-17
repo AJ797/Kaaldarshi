@@ -31,14 +31,14 @@ The first test removes the long foundation phase, where a company pays for a yea
 
 ## An example, worked through
 
-Take an imaginary building-supplies distributor. It wants an AI assistant that answers customers’ questions about stock and delivery. Asked for directly, that is a hard project. Put last, it is a fairly small one.
+Take an imaginary wholesaler of garden products. It wants an AI assistant that answers customers’ questions about stock and delivery. Asked for directly, that is a hard project. Put last, it is a fairly small one.
 
 1. **One product and price list.** Sales and purchasing stop working from different files, so fewer quotes need correcting. *Left behind:* a product record everything else can refer to.
 2. **Live stock across branches.** Counter staff can see what the next branch holds before turning a customer away. *Left behind:* a dependable history of stock movements, building up from this point.
 3. **Forecasts for reordering.** With that history, [demand forecasting](/solutions/analytics-ai/demand-forecasting) can suggest quantities for the lines that sell steadily, and a buyer approves them. *Left behind:* expected arrival dates that somebody is maintaining.
 4. **The assistant.** It now has prices, stock and dates to read from. Without them it would have been a polite way of giving wrong answers.
 
-The distributor could stop after any of these and keep what it had paid for. After the second step it may well decide that counter staff with a good screen answer the question faster than any assistant, and cross off the fourth. That would be the roadmap working.
+The wholesaler could stop after any of these and keep what it had paid for. After the second step it may well decide that counter staff with a good screen answer the question faster than any assistant, and cross off the fourth. That would be the roadmap working.
 
 ## What you get
 

@@ -12,7 +12,7 @@ related: [data-audit, data-pipelines, managed-operations]
 industries: []
 faqs:
   - q: "How long do the old and new systems run together?"
-    a: "Long enough to cover the reporting cycle that matters for each subject, which is often a month-end and sometimes a quarter. We set the period stage by stage, so you are not running two of everything for the whole project."
+    a: "Long enough to cover the reporting cycle that matters for each subject, which is often a month end and sometimes a quarter. We set the period stage by stage, so you are not running two of everything for the whole project."
   - q: "The people who built our system have left. Can you still move it?"
     a: "Yes, though the inventory takes longer. The code, the logs and the people who use the output can usually explain most of it. Where nobody can say why a rule exists, we list it and ask you to decide before it is carried over or dropped."
   - q: "Do we have to move all our history?"
@@ -48,7 +48,7 @@ We move one subject at a time, such as purchasing or receivables, with the repor
 1. **The new version is loaded** with history and then kept current from the same sources as the old one.
 2. **Both run side by side.** The same reports come from each, and the results are compared automatically every day.
 3. **Differences are logged and explained.** Some are faults in the new version, which we fix. Others are old errors that have been reported as fact for years, and you decide how to handle those.
-4. **Users switch over** when the differences are closed and the comparison has covered a month-end, or whatever period matters to that subject.
+4. **Users switch over** when the differences are closed and the comparison has covered a month end, or whatever period matters to that subject.
 5. **The old part stays available** to read for an agreed time, then is archived and shut down.
 
 If a stage goes badly, people go back to the old reports, which are still running. This is the reason for paying to run two systems for a while. The cost is real, and we plan it with you so the overlap has an end date. An old platform that never gets shut down means the project has doubled your bill.
@@ -80,6 +80,6 @@ The pilot covers the inventory and one complete stage, from first load to switch
 
 If the pilot says stop, the inventory is still useful. If it says continue, the remaining stages follow in an agreed order, and we operate the new platform for the length of the contract under [managed operations](/solutions/platform-operations/managed-operations).
 
-## Where it fits
+## Signs it is time
 
-A manufacturer whose planning data sits on a server in a cupboard. A finance group whose warehouse load runs into the working day. A utility with decades of meter history in a format only one program can read. Companies looking for cloud data migration services because a data center lease is ending also belong here, though a fixed date changes the plan. With little time, we would move more as it stands and clean up afterward, and tell you what that postpones.
+The planning data sits on a server in a cupboard. The overnight load runs into the working day. Decades of history are in a format that only one program can read. Companies looking for cloud data migration services because a data center lease is ending also belong here, though a fixed date changes the plan. With little time, we would move more as it stands and clean up afterward, and tell you what that postpones.

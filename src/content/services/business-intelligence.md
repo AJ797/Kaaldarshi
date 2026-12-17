@@ -21,7 +21,7 @@ faqs:
     a: "Yes, on the shared model. They can choose the filters, groupings and charts they like, while the definitions stay fixed. A personal report that others start relying on gets an owner and joins the main set."
 ---
 
-Two managers bring last month’s revenue to the same meeting, and the figures are different. One counted orders, the other counted invoices. One left out credits. Both are right by their own definition, and the first twenty minutes go on working that out. A better-looking dashboard would have shown the disagreement in nicer colors.
+Margin fell in March. Finding out which branch, which product and which customer takes an analyst four days, and by then the meeting has been held. The records to answer it were there all along, in three systems and a folder of workbooks that each define margin a little differently.
 
 Our business intelligence services fix the part underneath. Reports draw on one shared model of the business, so the same question gets the same answer whoever asks it.
 
@@ -66,7 +66,7 @@ BI dashboard development is the quickest item on that list. Most of the time goe
 
 The pilot takes one subject, often sales or margin, and a few months. We collect the existing reports on it, line up the versions that disagree, and trace each difference to its cause. Your finance lead or whoever owns the figure signs off the definition. The new reports run next to the old ones until the differences are explained, and then the old ones are switched off. That last step needs a manager to back it, because people are fond of their workbooks.
 
-Other subjects follow the same way. The system sits in your own cloud account and we operate it for the length of the contract. New questions, changed source systems and the occasional cleanup are a normal part of that, and how much of each is included is agreed with you.
+Other subjects follow the same way. Once it is live, new questions, changed source systems and the occasional cleanup are a normal part of the work, and how much of each is included is agreed with you.
 
 ## BI or a KPI system?
 

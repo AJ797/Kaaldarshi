@@ -12,7 +12,7 @@ Most logistics companies can tell you what they shipped yesterday. Fewer can tel
 
 ## Where the trouble usually is
 
-The details differ from one building to the next. The same few problems turn up across the industry.
+The details differ from one building to the next. These are the usual suspects.
 
 - **Margin by customer is a guess.** Revenue is easy to see. The cost of serving one account is spread across pick rates, storage, returns, special handling and the hour somebody spent on the phone, and nobody has put it in one place.
 - **Labor is planned from last week.** Volume moves, the roster does not, and the gap is paid for in overtime or in idle hands.
@@ -27,7 +27,7 @@ These look like separate problems. Underneath, most of them are one: the events 
 
 We start by making the events agree. A receipt, a putaway, a pick, a pack, a load and a delivery each have a time, a place, a person or machine, and an order they belong to. Once those are joined up, most of the questions above become arithmetic. [Systems integration](/solutions/data-engineering/systems-integration) connects what you already run, including the parts that only export a file once a night. [Data modeling](/solutions/data-engineering/data-modeling) settles what each thing means, so finance and operations stop arguing about whose number is right.
 
-That work is not glamorous, and it is where projects like this succeed or fail. It also pays for itself early. The first honest view of cost by customer tends to start a conversation that has been waiting for years.
+That work is not glamorous, and it is where projects like this succeed or fail. It is also useful before anything is built on top, because a first view of cost by customer can go straight into the next rate review.
 
 ## What we build on top
 
@@ -45,11 +45,11 @@ That work is not glamorous, and it is where projects like this succeed or fail. 
 
 ## The part that happens outside your gates
 
-A logistics operation depends on things it does not control: a canal, a port, a border, a strike vote, a storm, a rule that changes on the first of the month. Those events reach your building days or weeks after they happen. The time between is the most valuable time there is.
+A logistics operation depends on things it does not control: a canal, a port, a border, a strike vote, a storm, a rule that changes on the first of the month. Those events reach your building days or weeks after they happen. That gap is when you can still do something.
 
 Kaaldarshi builds and runs its own intelligence platform, [Udant](/udant), which keeps a live, structured model of corridors, chokepoints, institutions and events. Through our [supply chain risk](/solutions/operational-intelligence/supply-chain-risk) work, that model is set beside your own shipments and suppliers. A closure stops being a headline. It becomes a list: these orders, these customers, this many days, and these are the options.
 
-We are careful about what this can do. It will not tell you what a government will decide next month. It will tell you, early and specifically, what a change means for the freight you have moving.
+We are careful about what this can do. It will not tell you what a government will decide next month. It is built to show which of your shipments a change touches, as far as your records allow.
 
 ## What you get
 
@@ -57,13 +57,13 @@ By the end of a pilot, you should have something running against your own data t
 
 - one agreed model of orders, inventory, labor and cost
 - connections to the systems that hold them, with checks that report when a feed goes quiet
-- one decision improved, such as roster planning, account pricing or late-order handling
+- one decision supported from start to finish, such as roster planning, account pricing or late-order handling
 - a plain account of what the data can and cannot support, and what we would do next
 
 It runs in your own cloud account. Your data, and your customers’ data, lives there. If the pilot leads to a full deployment, we build it out site by site and keep operating it for the length of the contract.
 
 ## Where this fits
 
-It suits operators with more than one site, more than a handful of customers, or a process that packaged software keeps fighting. It suits companies where one or two people hold the whole picture in their heads and cannot take a holiday.
+It suits operators with more than one site, more than a handful of customers, or a process that packaged software keeps fighting.
 
 It is a poor fit if the volume is small enough for one person to see, or if a standard product already does the job. If that is your situation, we will say so.

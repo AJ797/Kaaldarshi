@@ -12,7 +12,7 @@ related: [data-modeling, systems-integration, mlops]
 industries: []
 faqs:
   - q: "Can you take over the pipelines we already have?"
-    a: "Yes, after reading them. We look at what each one feeds, how it fails and whether the logic is written down anywhere. Sound ones stay as they are. We would rather add checks to a working job than rewrite it."
+    a: "Often, once we have read them. We look at what each one feeds, how it fails and whether the logic is written down anywhere. Sound ones stay as they are. We would rather add checks to a working job than rewrite it."
   - q: "Will extracting data slow down our live systems?"
     a: "It can if it is done carelessly. We read changes instead of whole tables where possible, schedule heavy reads for quiet hours, and use a replica if you have one. The load on each source is measured during the pilot."
   - q: "Who is told when something breaks?"
@@ -47,7 +47,7 @@ The two can share a warehouse. It is common for one or two feeds to deserve stre
 - **A warehouse** in your own cloud account, with raw data kept apart from the cleaned version people query
 - **Transformations** written as code, versioned and tested, so the logic behind a number can be read
 - **Checks** at each stage, with a rule for what happens when one fails
-- **Scheduling and recovery**, so a failed step can be run again without counting anything twice
+- **Scheduling and recovery**, designed so that a failed step can be run again without double counting
 - **A status page** that says how fresh each table is, in words a user of the report understands
 
 Data warehouse development goes wrong when everything is loaded in case it is useful one day. We load what a known question needs, and the [data model](/solutions/data-engineering/data-modeling) decides how it is arranged.
@@ -66,12 +66,12 @@ We set an expectation for each feed, covering when it should arrive and roughly 
 
 ## How an engagement runs
 
-The pilot takes one report that somebody currently assembles by hand, and the handful of sources behind it. We build the pipeline end to end and run it beside the manual version for a few months, through at least one month-end, because that is when odd cases appear. The differences get traced, and some will be errors in the spreadsheet.
+The pilot takes one report that somebody currently assembles by hand, and the handful of sources behind it. We build the pipeline end to end and run it beside the manual version for a few months, through at least one month end, because that is when odd cases appear. The differences get traced, and some will be errors in the spreadsheet.
 
-From there we add sources in the order the business needs them. We run the pipelines for the length of the contract. Sources change without notice, so this is work that continues, and [managed operations](/solutions/platform-operations/managed-operations) describes how it is organized.
+From there we add sources in the order the business needs them. Sources change without notice, so this is work that continues, and [managed operations](/solutions/platform-operations/managed-operations) describes how it is organized.
 
 ## Where it fits
 
-It fits when reporting depends on someone exporting files, when figures arrive too late to act on, or when a forecasting project has stalled for lack of history. A retailer combining tills, web orders and stock is a typical case.
+It fits when reporting depends on someone exporting files, when figures arrive too late to act on, or when a forecasting project has stalled for lack of history. A retailer combining store registers, web orders and stock is a typical case.
 
 It is too much if all your data lives in one application with decent built-in reports. It is also the wrong tool if two systems need to pass orders back and forth while people work. That is [systems integration](/solutions/data-engineering/systems-integration), which has different problems.

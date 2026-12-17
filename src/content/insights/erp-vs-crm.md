@@ -45,7 +45,7 @@ For an ERP:
 - The same order is typed into two or three places, and the versions disagree.
 - Month end takes so long that the figures are old by the time anyone reads them.
 - You find out that a job lost money after it has been invoiced.
-- One person knows how purchasing works, and their holidays are planned around it.
+- One person knows how purchasing works, and their time off is planned around it.
 
 For a CRM:
 

@@ -21,7 +21,7 @@ faqs:
     a: "Yes. Migration includes finding duplicates, agreeing which record is correct, and leaving behind what nobody needs. You approve the result before anything is switched over."
 ---
 
-Salespeople do not avoid the CRM because they are lazy. They avoid it because it asks them to do work that helps somebody else. Good custom CRM development starts from the opposite end: what would make this worth opening before a call? Build that, and the reporting management wants appears as a by-product.
+Salespeople avoid the CRM when it asks them to do work that helps somebody else. Good custom CRM development starts from the opposite end: what would make this worth opening before a call? Build that, and the reporting management wants appears as a by-product.
 
 ## What a custom CRM is
 
@@ -46,16 +46,16 @@ We begin with the people who sell and the people who answer the phone. We ask to
 
 If they stop opening it, we have learned something important cheaply. If they keep it open all day, we extend it to the rest of the company.
 
-Deployment includes cleaning and moving your existing records, whether they come from another CRM, an ERP or a decade of contact lists. The system runs in your own cloud account. We keep operating it for the length of the contract, and adjust it as your process changes.
+Deployment includes cleaning and moving your existing records, whether they come from another CRM, an ERP or a decade of contact lists. Duplicates are matched first, and the doubtful ones go to someone on your side who knows the accounts. The system runs in your own cloud account. We adjust it as your process changes.
 
-## Where it fits
+## Who it suits
 
 Companies with long sales cycles and many people involved on both sides. Companies that sell through distributors and cannot see the end customer. Businesses where the sale is simple and the service afterward is the hard part. Firms whose pricing is complicated enough that a standard quote form is a joke the whole team shares.
 
 It also fits companies that already own a CRM and need it to talk to everything else. In that case CRM integration may be the whole job, and a replacement would be a waste of your money. Our [systems integration](/solutions/data-engineering/systems-integration) work covers that.
 
-A packaged CRM is the better choice when your sales process is conventional, your team is small and nothing needs to connect. Plenty of companies are in that position, and there is no shame in it.
+A packaged CRM is the better choice when your sales process is conventional, your team is small and nothing needs to connect. Plenty of companies are in that position.
 
 ## One customer, one record
 
-The decision that matters most is made early and is rarely discussed: what counts as a customer. Is a group with twelve sites one account or twelve? Does a reseller’s client belong to you? If sales, finance and operations answer differently, no CRM will make the numbers agree. We settle this first, in the same [data model](/solutions/data-engineering/data-modeling) that your [ERP](/solutions/business-systems/custom-erp-development) and reporting use, so that the answer is the same everywhere.
+The decision that matters most is made early and is rarely discussed: what counts as a customer. Is a franchise one account, or is each owner? Does a reseller’s client belong to you? If sales, finance and operations answer differently, no CRM will make the numbers agree. We settle this first, in the same [data model](/solutions/data-engineering/data-modeling) that your [ERP](/solutions/business-systems/custom-erp-development) and reporting use, so that the answer is the same everywhere.

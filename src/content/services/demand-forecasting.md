@@ -71,7 +71,7 @@ Each adjustment is stored beside the original forecast with a name and a reason.
 
 The pilot covers one product range, one site or one team for a few months. We begin by replaying the past: standing at an earlier date, forecasting forward with only what was known then, and scoring the result. After that, live forecasts run next to your existing plan for several cycles.
 
-If planners find them worth using, we extend to more of the business. It all runs in your cloud account, and we operate it for the length of the contract. New products, closed sites and changed calendars are part of that work, since they are what makes an untended forecast go stale.
+If planners find them worth using, we extend to more of the business. We keep running it after that. New products, closed sites and changed calendars are part of that work, since they are what makes an untended forecast go stale.
 
 ## Where it fits, and where it does not
 

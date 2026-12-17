@@ -68,7 +68,7 @@ The hours covered, the way problems are reported and what happens next are agree
 
 [Managed analytics services](/solutions/platform-operations/managed-operations) cover the working relationship once things are live, including how you ask for a change, what you are shown, and how it ends.
 
-If the platform you have is the source of the trouble, the first step may be [modernizing it](/solutions/data-engineering/platform-modernization), since careful operation of a failing system mostly produces careful records of its failures.
+If the platform you have is the source of the trouble, the first step may be [modernizing it](/solutions/data-engineering/platform-modernization), since running it carefully will not repair it.
 
 ## How the work runs
 

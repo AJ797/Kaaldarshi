@@ -82,7 +82,7 @@ These numbers are illustrative. They were made up to show the method, and they d
 
 A warehouse has a productive labor hour costing $32, as above. The building costs $90,000 a month and has 10,000 usable positions, so each position costs $9. An error costs $30 to fix. Here are two of its customers over one month:
 
-| | Customer A | Customer B |
+| Over one month | Customer A | Customer B |
 | --- | --- | --- |
 | Billed | $120,000 | $118,000 |
 | Labor hours | 1,450 | 2,500 |
@@ -135,4 +135,4 @@ A weak margin is a question, and there are several possible answers. The rate ma
 
 Be careful with precision, too. The first version will rest on estimates, and a margin of 6.9 percent may really be 4 or 10. That is close enough to separate A from B, and too loose to rank two customers a point apart. Say so on the report.
 
-If you run one site with a handful of customers, a spreadsheet and two patient days each month will cover all of this. The case for something more permanent begins when the two days become ten, or when the person who understands the spreadsheet is about to take a holiday.
+If you run one site with a handful of customers, a spreadsheet and two patient days each month will cover all of this. The case for something more permanent begins when the two days become ten.

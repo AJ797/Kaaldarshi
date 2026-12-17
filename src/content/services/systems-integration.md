@@ -59,7 +59,7 @@ What a file cannot do is tell you about this morning. Other screens that show it
 - **The ownership list**, approved by the departments that have to live with it
 - **Connectors** to each system, by API, database or file
 - **Matching rules** that link the same customer or product across systems that number them differently
-- **Queues and retries**, so a message waits when the receiving system is down and is not entered twice when it returns
+- **Queues and retries**, so a message waits when the receiving system is down, with a check against entering it twice
 - **An exceptions screen** where rejected records go, with the reason and a person responsible for clearing them
 - **A daily reconciliation** that counts both sides and lists what does not match
 
@@ -75,4 +75,4 @@ Over the following months we add records and systems. Everything runs in your ow
 
 It fits a field service company whose scheduling, parts and billing came from three suppliers. It fits a healthcare distributor taking hospital orders in several formats, and a [logistics operator](/industries/logistics) whose customers each send their own. Live connections are also what make [real-time monitoring](/solutions/operational-intelligence/real-time-monitoring) possible.
 
-It is a poor fit when one of the systems is the real trouble. Joining a bad order system to a good warehouse system spreads the bad orders faster. If you would be connecting five applications to imitate one, compare the cost with a [custom ERP](/solutions/business-systems/custom-erp-development) first. And for a few records a week, retyping is fine. Give someone a checklist and spend the money elsewhere.
+It is a poor fit when one of the systems is the real trouble. Joining a bad order system to a good warehouse system puts its errors into both. If you would be connecting five applications to imitate one, compare the cost with a [custom ERP](/solutions/business-systems/custom-erp-development) first. And for a few records a week, retyping is fine. Give someone a checklist and spend the money elsewhere.

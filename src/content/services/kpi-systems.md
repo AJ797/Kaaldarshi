@@ -16,7 +16,7 @@ faqs:
   - q: "We already have a reporting tool. Can you use it?"
     a: "Usually. The definitions and calculations are the part that matters, and they can feed the tool your people already open. We would build a separate dashboard only if yours cannot show what is needed."
   - q: "What happens when we change a definition?"
-    a: "The old version is kept, the change is dated, and history is recalculated under the new one where the records allow it. Both lines can be shown for a while, so a jump caused by the definition is not mistaken for performance."
+    a: "The old version is kept and the change is dated. You decide whether history is recalculated under the new one, where the records allow it. Both lines can be shown for a while, so a jump caused by the definition is not mistaken for performance."
   - q: "Who should own a KPI?"
     a: "One person who can influence the result and explain it. If the only candidate is the analyst who produces the number, the measure has no owner yet."
   - q: "Should front-line staff see the dashboard?"
@@ -70,10 +70,10 @@ Operational KPI design starts with the reports you have. We collect the versions
 
 The pilot takes one area, perhaps one plant or one service team, and a handful of measures. They run for a few months, beside whatever you use today, through at least one month end. That is long enough for somebody to object to a definition with a real case in hand, and those objections are what the pilot is for.
 
-After that we extend to other areas. The whole thing runs in your own cloud account, and we operate it for the length of the contract. Measures get retired as well as added. One that has sat on target for a year has probably done its job.
+After that we extend to other areas. Measures get retired as well as added. One that has sat on target for a year has probably done its job.
 
-## Where it fits
+## When measures are the problem
 
 It suits companies where each department arrives with its own figures. It suits groups comparing sites that have never counted the same way, firms preparing to tie pay or contracts to performance, and [logistics](/industries/logistics) operators who report service levels to customers and would like the customer’s number to match.
 
-It is the wrong tool for open-ended questions. If you want to explore why margin fell in one region, that is [business intelligence](/solutions/analytics-ai/business-intelligence). If you want to know which order to rescue this afternoon, look at [real-time monitoring](/solutions/operational-intelligence/real-time-monitoring). And if the leadership team does not agree on what the company is trying to do this year, a dashboard will display the disagreement in color. Settle that first. It costs nothing in software.
+It is the wrong tool for open-ended questions. If you want to explore why margin fell in one region, that is [business intelligence](/solutions/analytics-ai/business-intelligence). If you want to know which order to rescue this afternoon, look at [real-time monitoring](/solutions/operational-intelligence/real-time-monitoring). And if the leadership team does not agree on what the company is trying to do this year, a dashboard will not settle it. Agree on that first.

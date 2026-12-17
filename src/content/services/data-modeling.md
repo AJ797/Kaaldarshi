@@ -44,8 +44,8 @@ Then there is the technical half of data model design. For reporting we usually 
 ## What you get
 
 - **A glossary** of agreed terms, each with a named owner on your side and its exceptions listed
-- **A conceptual model** on a page or two, readable by people who do not write code
-- **The physical design**: tables, keys and the rules for keeping history, built in your own cloud account
+- **A one- or two-page diagram** of how customers, orders and costs relate, for people who do not write code
+- **The database itself**, built in your own cloud account, with rules for keeping history
 - **A source map** showing where each field comes from, including the fields nobody should trust and why
 - **Tests** that hold the records to the definitions, for example that every account belongs to exactly one legal entity
 - **A way to change it**, so that a new definition is dated, approved and visible to everyone who uses the number
@@ -58,7 +58,7 @@ Over the next few months we build the model for that area and produce the number
 
 After the pilot the model grows one subject at a time, and [data pipelines](/solutions/data-engineering/data-pipelines) keep it filled. We maintain it for the length of the contract, which matters when you acquire a company, add a product line or start billing in a new way.
 
-## Where it fits
+## Where the trouble shows
 
 A manufacturer with two part-numbering schemes, one of them inherited in an acquisition. A healthcare supplier that buys a product by the case, stocks it by the box and sells it by the unit. A services firm where utilization means one thing to delivery and another to finance. It is also the right groundwork for [business intelligence](/solutions/analytics-ai/business-intelligence), and for a [custom ERP](/solutions/business-systems/custom-erp-development), where a vague definition becomes a screen that people have to work around.
 

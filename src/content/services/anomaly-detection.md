@@ -67,7 +67,7 @@ We ask for a list of things that went wrong in the past year or two and roughly 
 
 Next the checks run silently on live data. After that they go to a small group, with the volume kept deliberately low. The pilot covers one kind of problem in one area and takes a few months, partly because a check should live through a few month ends before anyone believes it.
 
-Once deployed in your own cloud account, it needs looking after. We operate it for the length of the contract, reviewing the replies, retiring checks that have gone stale and adjusting the rest as the business shifts.
+Once it is live, it needs looking after. We operate it for the length of the contract, reviewing the replies, retiring checks that have gone stale and adjusting the rest as the business shifts.
 
 ## Where it fits
 

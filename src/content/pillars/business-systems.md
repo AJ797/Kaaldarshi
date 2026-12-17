@@ -28,7 +28,7 @@ Building makes sense when the fit is the problem. The signs are easy to recogniz
 - Staff have learned which screens to avoid and which fields to lie in.
 - The way you work is the reason customers choose you, and the software is slowly standardizing it away.
 
-When several of those are true, the license fee is the small part of the cost. The large part is the work people do around the system, every day, for years.
+When several of those are true, the license fee may be the smaller part of the cost. The larger part is the work people do around the system, every day, for years.
 
 ## What gets built
 
@@ -48,8 +48,8 @@ The risky part of a business system is the changeover. We do not switch a compan
 
 1. **We watch the work.** Before drawing a screen, we sit with the people who enter orders, count stock and chase invoices. What they do and what the process document says are often different, and the difference matters.
 2. **We pilot one part of it.** A single function, a single site or a single product line, with real users and real records, over a few months. It is small enough to change our minds.
-3. **We run old and new side by side.** Both produce the same result from the same inputs until the differences are explained. Some of those differences turn out to be errors in the old system.
-4. **We move in stages.** Each stage is useful on its own, so the company is better off even if priorities change halfway.
+3. **We run old and new side by side.** Both work from the same inputs, and we compare the results until every difference is explained. Some of those differences turn out to be errors in the old system.
+4. **We move in stages.** Each stage is useful on its own, so there is something in use even if priorities change halfway.
 
 Data comes with you. Moving it is its own piece of work, and includes deciding what is worth keeping, merging the customer who exists four times, and agreeing which version of history is the official one.
 
@@ -57,7 +57,7 @@ Data comes with you. Moving it is its own piece of work, and includes deciding w
 
 A business system is never finished, because the business is not. Tax rules change, a customer asks for something new, you open a second site. The usual arrangement is that the builders leave and a support desk takes over, and the people who understood the decisions are gone by the time they are questioned.
 
-We stay. The team that built the system keeps running and changing it for the length of the contract, which can be one year or more than five. It is deployed in your own cloud account, so the records remain in your environment. We build nearly all of it ourselves, so there is no stack of vendors to renew, and no outside roadmap deciding what you can have next.
+We stay. The team that built the system keeps running and changing it for the length of the contract, which can be one year or more than five. It is deployed in your own cloud account, so the records remain in your environment. We build nearly all of it ourselves, so there are few outside vendors to renew, and no outside roadmap deciding what you can have next.
 
 How support works, how quickly changes are made and who is on call are agreed with each client and written into the contract.
 

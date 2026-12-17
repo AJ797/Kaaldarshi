@@ -46,11 +46,11 @@ Small tools do not need large projects. The pilot is often the tool itself: one 
 
 After that the pattern is steady. The first tool shows where the next delay is, and the second is quicker to build because the foundations are there: sign-in, permissions, data, deployment. Over a year or two, a company can replace a dozen fragile workarounds this way without a single large cutover.
 
-Everything runs in your own cloud account, and we keep it running for the length of the contract. Changes go out through the same tested path each time, so a fix to one tool does not break another.
+Everything runs in your own cloud account, and we keep it running for the length of the contract. Changes go out through the same tested path each time, which makes it easier to catch a fix to one tool that would disturb another.
 
-## Where it fits
+## Tools worth building
 
-A field service company whose dispatcher holds the whole day in her head. A manufacturer who quotes from a workbook with forty tabs. A finance team that spends the first week of each month chasing the same nine approvals. An operations group that needs one screen showing what [real-time monitoring](/solutions/operational-intelligence/real-time-monitoring) sees and what to do about it.
+A field service company whose dispatcher keeps the whole day in memory. A manufacturer who quotes from a workbook with forty tabs. A finance team that spends the first week of each month chasing the same nine approvals. An operations group that needs one screen showing what [real-time monitoring](/solutions/operational-intelligence/real-time-monitoring) sees and what to do about it.
 
 If you find that you are describing inventory, orders and invoicing together, the conversation is probably about a [custom ERP](/solutions/business-systems/custom-erp-development). It is worth knowing that at the start, because five separate tools are a poor substitute for one system.
 

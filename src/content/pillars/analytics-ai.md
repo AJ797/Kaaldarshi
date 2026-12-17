@@ -51,11 +51,11 @@ This is [machine learning](/solutions/analytics-ai/machine-learning) in its own 
 
 ### When it is none of these
 
-Some questions belong elsewhere. “Tell me the moment something looks odd” is [anomaly detection](/solutions/operational-intelligence/anomaly-detection). “Are we on target this week?” is a [KPI system](/solutions/operational-intelligence/kpi-systems). “Why does it take four days to find out?” is most likely a [data engineering](/solutions/data-engineering) problem, and a model would only make the delay more elaborate.
+Some questions belong elsewhere. “Tell me the moment something looks odd” is [anomaly detection](/solutions/operational-intelligence/anomaly-detection). “Are we on target this week?” is a [KPI system](/solutions/operational-intelligence/kpi-systems). “Why does it take four days to find out?” is most likely a [data engineering](/solutions/data-engineering) problem, and a model will not shorten the delay.
 
 ## A worked example
 
-Imagine a distributor of building supplies that keeps running out of some lines while others gather dust. Someone proposes an AI project.
+Imagine a distributor of catering equipment that keeps running out of some lines while others gather dust. Someone proposes an AI project.
 
 The first question is whether anyone can see which lines, at which depots, and since when. If not, a single report on stockouts and slow stock comes before anything else. Suppose it shows that most of the trouble is in seasonal products. That is a forecasting problem. Suppose it shows instead that the shortages follow late deliveries from suppliers. Then better sales forecasts will not help much, and an estimate of which purchase orders will slip would. If it turns out that half the “shortages” are the same product listed under two codes, the useful model is one that matches duplicate items.
 
@@ -67,14 +67,14 @@ We begin with a question and a person who owns it. Then we look at whether the r
 
 A pilot takes on that one question over a few months, on your own data. The aim is to have something in use by the people it was made for, and a plain view of whether it was worth doing. If it was not, stop there.
 
-What goes forward is deployed in your own cloud account. We write nearly all of it ourselves, and it connects to the systems your staff already use, so an estimate appears on the order screen and a report opens where people look for reports. The team that built it then operates it for the length of the contract, which may be one year or more than five. Models do need that attention. They are trained on a past that keeps getting older, and the work of keeping them current is covered under [MLOps](/solutions/platform-operations/mlops) and, for language models, [LLMOps](/solutions/platform-operations/llmops).
+We write nearly all of it ourselves, and it connects to the systems your staff already use, so an estimate appears on the order screen and a report opens where people look for reports. The team that built it then operates it for the length of the contract, which may be one year or more than five. Models do need that attention. They are trained on a past that keeps getting older, and the work of keeping them current is covered under [MLOps](/solutions/platform-operations/mlops) and, for language models, [LLMOps](/solutions/platform-operations/llmops).
 
 Support, response times and ownership are agreed with each client and set down in the contract.
 
 ## Who this is for
 
-Mid-sized companies, mostly, with a few years of records and a decision they make over and over. A wholesaler placing hundreds of purchase orders a week. A field service firm scheduling engineers. A finance team that closes the books by hand and has no time left to read them.
+This suits a company that makes the same decision over and over and keeps a record of how it turned out. A wholesaler placing hundreds of purchase orders a week. A field service firm scheduling engineers. A finance team that closes the books by hand and has no time left to read them.
 
 You do not need a data science department, and you do not need perfect data. You do need someone who wants the answer enough to change what they do when it arrives.
 
-It is too early if your main systems are about to be replaced, since the history will change shape underneath the work. It is also too early if nobody can name the decision. A [data audit](/solutions/strategy/data-audit) is a better first step in both cases. It will show what your records can support, and it may show that a good report is all you need for now.
+It is too early if your main systems are about to be replaced, since the history will change shape underneath the work. It is also too early if nobody can name the decision. A [data audit](/solutions/strategy/data-audit) is a better first step in both cases. It will show what your records can support today.

@@ -33,7 +33,7 @@ The table shows average ship transits per day. We calculated the averages from t
 | Panama Canal | 30 | 31 | 28 |
 | Cape of Good Hope | 49 | 89 | 74 |
 
-PortWatch counts ships from the position signals they broadcast. A ship that switches its signal off is missed, which matters a great deal for one row here, as explained below.
+PortWatch counts ships from the position signals they broadcast. A ship that switches its signal off is missed, which matters a great deal for one row here, as explained below. The canal authorities’ own totals, quoted further down, run higher than these counts. Compare each source with its own past, and not with the other.
 
 **Malacca** is the main link between the Indian and Pacific oceans. The US Energy Information Administration (EIA) puts it first in the world for oil, at [23.2 million barrels a day in the first half of 2025](https://www.eia.gov/international/content/analysis/special_topics/World_Oil_Transit_Chokepoints), or 29 percent of oil moved by sea. Other straits through Indonesia offer a way around it, at the price of a longer trip.
 
@@ -95,7 +95,7 @@ A short list, read every week, is worth more than a feed of everything.
 
 ## What to prepare
 
-Start with an exposure list. For every inbound lane, record the passages it uses, the suppliers and products on it, the days of stock you hold, and whether there is another source or route. Most companies have all of this, spread across a forwarder’s emails, a purchasing system and somebody’s memory. A first version in a spreadsheet is fine.
+Start with an exposure list. For every inbound lane, record the passages it uses, the suppliers and products on it, the days of stock you hold, and whether there is another source or route. You may have most of this already, in purchase orders and in your forwarder’s booking confirmations. A first version in a spreadsheet is fine.
 
 Then settle a few things while it is quiet:
 

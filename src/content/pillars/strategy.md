@@ -32,7 +32,7 @@ In each case more software would be premature. Somebody has to establish the fac
 
 We split those jobs because they call for different things. The first needs evidence. The second needs judgment, and it is much easier to argue about sensibly once the evidence is on the table.
 
-A [data audit](/solutions/strategy/data-audit) looks at what is. It covers the data you hold, where it lives, how far it can be trusted, what it costs you, and what it could support today. The scope is fixed at the start and the result is a written set of findings. It does not tell you what to do next.
+A [data audit](/solutions/strategy/data-audit) looks at what is. It covers the data you hold, where it lives, how far it can be trusted, what it costs you, and what it could support today. The scope is fixed at the start and the result is a written set of findings. It says what is wrong and what would fix it. It does not rank the fixes or turn them into a plan.
 
 A [data and AI roadmap](/solutions/strategy/data-roadmap) decides what comes next. It puts projects in an order where each is useful alone and each makes a later one cheaper, with marked places to stop. It starts from audited facts, whether the audit was ours or somebody else’s.
 
@@ -57,7 +57,7 @@ It is a small team and a lot of listening. We work remotely by default and come 
 3. **Put the findings in front of the people they concern.** If we have misread something, the person who runs that process should get to say so before the directors read it.
 4. **Decide, with the right people in the room.** Sequencing involves trade-offs between departments. We can set out the options and say which we would pick. Choosing is your job, and it goes better when the person holding the budget is present.
 
-If you then want us to build, the first project runs as a pilot for a few months, followed by deployment in your own cloud account and operation for the length of the contract. If you would rather use somebody else, the documents are written to survive that.
+If you then want us to build, the first project runs as a pilot for a few months in your own cloud account, followed by deployment and operation. If you would rather use somebody else, the documents are written to survive that.
 
 ## When you need no strategy at all
 
@@ -73,6 +73,6 @@ One modest project, chosen by common sense and finished, will often teach a comp
 
 ## Who it is for
 
-Mid-sized companies, mostly, where the stakes are large enough to think first and there is no department of analysts to do the thinking. A manufacturer weighing a new [ERP](/solutions/business-systems/custom-erp-development) against repairs to the old one. A healthcare supplier with good records in four places and no way to see them together. A retailer whose stores, website and finance team each count a sale at a different moment. A utility with years of meter and maintenance data and a vague sense that it ought to be useful.
+This is for companies where the stakes are large enough to think first and there is no department of analysts to do it. A manufacturer weighing a new [ERP](/solutions/business-systems/custom-erp-development) against repairs to the old one. A healthcare supplier with good records in four places and no way to see them together. A retailer whose stores, website and finance team each count a sale at a different moment. A utility with years of meter and maintenance data and a vague sense that it ought to be useful.
 
 Bring the question that is bothering you, even if it is badly formed. Working out whether it needs a strategy, a project or an afternoon with a spreadsheet is a fair use of a first conversation.

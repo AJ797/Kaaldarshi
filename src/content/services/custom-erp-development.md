@@ -40,7 +40,7 @@ The scope depends on where the pressure is. Most systems include some of these:
 - **Production or job control**: what is being worked on, what it has used, and what it has cost so far
 - **Finance**: invoicing, receivables, payables and the ledger, or a clean connection to the accounting system you want to keep
 - **Roles and approvals** that match how decisions are made, with a record of who changed what
-- **Reporting** straight from live records, with no export and no overnight copy
+- **Operational reporting** from current records, with no export. Heavier analysis can run on a copy, so it does not slow the system down
 
 Underneath is a [data model](/solutions/data-engineering/data-modeling) designed for your business. It is the part nobody sees and the part that decides whether the system is still useful in five years.
 
@@ -56,7 +56,7 @@ The finished system runs in your own cloud account, and we operate it for the le
 
 ## Where it fits
 
-A distributor with negotiated prices for every customer, held in a file only one person understands. A manufacturer whose jobs change halfway through and whose costs appear weeks later. A warehouse operator whose clients each bring their own billing rules, which is common in [logistics](/industries/logistics). A company that has bought two others and now runs three systems that disagree.
+A distributor with negotiated prices for every customer and no system that can hold them. A manufacturer whose jobs change halfway through and whose costs appear weeks later. A warehouse operator whose clients each bring their own billing rules, which is common in [logistics](/industries/logistics). A company that has bought two others and now runs three systems that disagree.
 
 It is the wrong choice if your process is close to standard. A packaged ERP will cost less and arrive sooner, and we would tell you that at the first meeting.
 
