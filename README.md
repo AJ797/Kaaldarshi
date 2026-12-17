@@ -1,33 +1,49 @@
 # Kaaldarshi — public site
 
-Public site for **Kaaldarshi (OPC) Private Limited** (referred to as *Kaaldarshi*
-everywhere in copy). Incorporation pending; name reserved.
+Public site for **Kaaldarshi**, an information company with three arms:
+**Solutions** (data systems and business software, built for one company at a
+time), **Udant** (its own intelligence platform) and **K Research**.
 
-Kaaldarshi (कालदर्शी, "one who sees time") is an information company. The site's
-job is to say that — systems that **infer rather than report** — and to present
-the two arms as current instances of that question, not as the boundary of the
-company.
+| Route | What it is | Where the words live |
+| --- | --- | --- |
+| `/` | The company and its three arms | `src/pages/index.astro` |
+| `/solutions` | Solutions hub | `src/pages/solutions/index.astro` |
+| `/solutions/<pillar>` | Six areas of work | `src/content/pillars/*.md` |
+| `/solutions/<pillar>/<service>` | Twenty services | `src/content/services/*.md` |
+| `/industries/logistics` | Logistics | `src/content/industries/*.md` |
+| `/insights`, `/insights/<slug>` | Articles, on a paper ground | `src/content/insights/*.md` |
+| `/udant` | The platform, and its access form | `src/pages/udant.astro` |
+| `/k-research` | Published papers, on a paper ground | `src/lib/papers.ts` |
+| `/about`, `/contact`, `/privacy` | | `src/pages/` |
+| `/thanks`, `/404` | Not indexed | `src/pages/` |
 
-| Route          | What it is                                   |
-| -------------- | -------------------------------------------- |
-| `/`            | Kaaldarshi: about, the arms, the approach    |
-| `/udant`       | Arm 01 — institutional intelligence tooling  |
-| `/k-research`  | Arm 02 — the research arm, on a paper ground |
-| `/thanks`      | Access-request confirmation                  |
-| `/404`         | Not found                                    |
+## Adding or changing a page
 
-## Positioning rules that are load-bearing
+Most pages are a Markdown file. Copy a neighbour in the same folder, change the
+fields at the top and write the body. The build checks every field
+(`src/content.config.ts`), and menus, footer, hub pages, related links, the
+sitemap and structured data pick the new page up by themselves.
 
-Two things on the home page are easy to break during a redesign:
+`related` and `industries` on a service name other files by their filename.
+`primaryQuery` is the search phrase the page is written for; the copy gate
+checks that it appears in the body.
 
-1. **The domain list stays flat.** Corridor, codebase, market, terrain — four
-   items, identical type size, identical treatment, no icons, numbered 01–04.
-   Geopolitics sits third of four and carries no more weight than a codebase. If
-   one item ever gets featured, the positioning collapses into "intelligence
-   plus some other stuff."
-2. **Arms, not verticals.** The arms section is headed in the present tense
-   ("where the question is being asked right now"). Nothing should imply the
-   list of two is the full extent of the company.
+Client work goes in `src/content/case-studies/`. The folder does not exist yet,
+so nothing about case studies shows until there is a real one to publish (the
+build prints one harmless warning about it).
+
+## Copy rules
+
+`npm run test:release` enforces most of these.
+
+- Nothing invented: no client names, figures, testimonials or track record
+  until they are real. A figure about the world carries its source.
+- Practice is described, never promised. No service levels, no guarantees.
+- No third-party product or cloud provider named on Solutions or industry pages.
+- No single client type headlined. Logistics is an example.
+- The founder is named once, on `/about`. Papers carry no byline, by choice.
+- The home page domain list stays flat: four items, identical treatment. If one
+  is ever featured, it reads as "intelligence plus some other stuff".
 
 ## Design
 
@@ -37,7 +53,7 @@ structure, a single signal colour reserved for state, and no decorative
 project's Design canvas.
 
 - **Ground is fixed by brand, not by `prefers-color-scheme`.** Ink everywhere,
-  except K Research, which inverts to paper because it is a journal. Pages opt
+  except K Research and Insights, which invert to paper because they are for reading. Pages opt
   in with `ground="paper"`, which re-points the same token names.
 - **Signal `#CC4A2B` means state** — live, open, crossed, falsified, active.
   Never decoration, never a second brand colour. At 4.3:1 it is for marks and
@@ -71,9 +87,8 @@ bezel keeps turning and the lower half of a long page is never left bare.
   surface with a material.
 - **Scale contrast carries the hierarchy**: display type runs to 124px against
   10px mono labels, roughly a 12x ratio.
-- **Section indices run vertically** down the gutter with a hairline dropping
-  from them, and the Standard section drops the rail entirely. Without that
-  variation every section reads as the same slide.
+- **Section headings alternate** between a vertical rail, a label beside the
+  heading and a plain statement, so long pages do not read as one repeated slide.
 - **Motion is transform and opacity only**, nothing travels more than 18px,
   and `prefers-reduced-motion: reduce` zeroes every duration and delay and
   stops the ticker.
@@ -93,7 +108,8 @@ scrolling. Do not reintroduce snap without re-measuring.
 
 ## Stack
 
-- **Astro**, static output, zero client JS except one small bundled module
+- **Astro**, static output, with three small scripts: page motion, menus and the
+  contact form. Every page works without them.
 - **Netlify** hosting; build config and headers in `netlify.toml`
 - No analytics, no embedded widgets, no trackers, no third-party requests
 
@@ -128,8 +144,31 @@ npm install
 npm run dev
 ```
 
+## Checks before a release
+
 ```bash
-npm run build
+npm test
+```
+
+```bash
+npm run test:dist
+```
+
+```bash
+npm run test:release
+```
+
+- `test` covers the small functions in `src/lib`.
+- `test:dist` builds the site for the live domain, then checks every page: the
+  content security policy, titles, descriptions, links, canonical URLs, sitemap,
+  structured data, menus and forms.
+- `test:release` checks the copy on that same build. Run it after `test:dist`.
+
+To see the build with the real security headers applied, which `astro dev` does
+not do:
+
+```bash
+node tools/preview-dist.mjs
 ```
 
 ## Security baseline
@@ -159,28 +198,16 @@ The build is written to satisfy that CSP rather than the other way round:
   themselves without an inline-script hash and without ever hiding content from
   a no-JS visitor.
 
-Verify after a build — both counts must be zero:
-
-```bash
-grep -o 'style="[^"]*"' dist/*.html | wc -l
-```
-
-```bash
-grep -h -c '<style' dist/*.html
-```
-
-```bash
-grep -o 'data:' dist/*.html dist/_astro/*.css | wc -l
-```
+`npm run test:dist` fails if any page breaks this.
 
 Other rules:
 
 - No secrets in the repository. `.env*` is gitignored except `.env.example`.
-- The Udant access form uses **Netlify Forms** with a honeypot field
-  (`netlify-honeypot="bot-field"`) and posts to `/thanks` on the same origin, so
-  `form-action 'self'` holds. No custom function, no third-party endpoint. It
-  collects an email and an optional free-text note, nothing else. Netlify Forms
-  must be enabled on the site for submissions to be captured.
+- The Udant access form and the contact form use **Netlify Forms** with a
+  honeypot field and post to `/thanks` on the same origin, so `form-action
+  'self'` holds. **Form detection must be switched on in Netlify (Forms), and the
+  site redeployed after that, or submissions are lost.** To check, view the
+  source of the live `/contact`: a working form has a hidden `form-name` input.
 - No domain is hardcoded. `astro.config.mjs` reads `SITE_URL`, then Netlify's
   build-time `URL`, falling back to localhost — so canonical URLs, `og:url`,
   `robots.txt` and `sitemap.xml` are correct without anyone guessing a domain.
@@ -199,20 +226,6 @@ Other rules:
 - Hit and miss marks differ in lightness as well as hue, so they survive a
   greyscale print and most colour-vision differences.
 
-## Published work (K Research index)
-
-| # | Title | Venue | Date |
-| - | ----- | ----- | ---- |
-| 01 | When Routing Doesn't Move the Loss: Genre-Associated Routing Specialisation in a 125M-Parameter Hybrid Language Model | TMLR | Sep 2026 |
-| 02 | Usable Information Theory: A Framework for Meaning, Utility, and Intelligence in Bounded Agents | Preprint · Zenodo | Jun 2026 |
-| 03 | Aham: A Metacognitive Architecture for Latent-Steered Theory-of-Mind in Large Language Models | Preprint · Zenodo | Jan 2026 |
-
-- 01 — <https://openreview.net/forum?id=uZuaQlxfwG>
-- 02 — <https://zenodo.org/records/21063048> — doi 10.5281/zenodo.21063048
-- 03 — <https://zenodo.org/records/18154827> — doi 10.5281/zenodo.18154827
-
-No author byline is shown on the index, by choice.
-
 ## Addresses
 
 Both live in `src/lib/site.ts` so a change lands everywhere at once:
@@ -225,14 +238,3 @@ Both live in `src/lib/site.ts` so a change lands everywhere at once:
 Company status, CIN and registered-office lines were deliberately pulled from
 the site. The only corporate line that remains is the home-page footer:
 `© Kaaldarshi Pvt Ltd · Est. 2026`. Do not scatter it back through the pages.
-
-## Still needed before launch
-
-- Enable Netlify Forms on the site, and point a domain at it
-
-## Content
-
-All site copy is supplied by the company and used verbatim. No metrics,
-customer names or track-record figures appear anywhere until they are real —
-live readings render as em-dashes with an "illustrative" caption, and the
-forecast card is a schema with bracketed fields, not an invented example.

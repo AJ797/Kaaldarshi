@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Public site for Kaaldarshi (OPC) Private Limited",
+  "description": "Public site for Kaaldarshi",
   "engines": {
     "node": ">=22"
   },
