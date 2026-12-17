@@ -5,6 +5,7 @@ import EngagementSteps from '../../components/EngagementSteps.astro';
 import HeadedSection from '../../components/HeadedSection.astro';
 import PageHero from '../../components/PageHero.astro';
 import PillarGlyph from '../../components/PillarGlyph.astro';
+import Prose from '../../components/Prose.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import { breadcrumbSchema } from '../../lib/schema';
@@ -54,6 +55,87 @@ const crumbs = [
           </article>
         ))
       }
+    </div>
+  </section>
+
+  <section id="about-solutions" class="section">
+    <div class="wrap reveal">
+      <Prose>
+        <p>
+          Solutions is the part of Kaaldarshi that works for other companies. Our data and analytics
+          services cover the whole distance between a record being typed in and a decision being made
+          with it, because that is where most of the trouble sits: in the gaps between one supplier’s
+          work and the next one’s.
+        </p>
+
+        <h2>Where to start</h2>
+        <p>
+          Start from what is going wrong, and the list above gets short quickly.
+        </p>
+        <ul>
+          <li>
+            <strong>Two reports disagree and nobody can say which is right.</strong> That is usually
+            a question about definitions before it is one about software. Begin with
+            <a href="/solutions/data-engineering/data-modeling">data modeling</a>.
+          </li>
+          <li>
+            <strong>People retype the same order into three screens.</strong> Either the systems need
+            <a href="/solutions/data-engineering/systems-integration">joining up</a>, or one of them
+            needs <a href="/solutions/business-systems">replacing with something that fits</a>.
+          </li>
+          <li>
+            <strong>You find out on Friday what went wrong on Tuesday.</strong> Look at
+            <a href="/solutions/operational-intelligence">operational intelligence</a>.
+          </li>
+          <li>
+            <strong>Stock, staffing or cash is planned on instinct.</strong> Sometimes the instinct is
+            good. <a href="/solutions/analytics-ai/demand-forecasting">Demand forecasting</a> shows
+            you how good, and by how much it can be improved.
+          </li>
+          <li>
+            <strong>A model or a pipeline exists, and no one dares touch it.</strong> That belongs
+            with <a href="/solutions/platform-operations">platform and operations</a>.
+          </li>
+          <li>
+            <strong>You are not sure which of these it is.</strong> A
+            <a href="/solutions/strategy/data-audit">data audit</a> is the cheapest way to find out.
+          </li>
+        </ul>
+
+        <h2>One team, start to finish</h2>
+        <p>
+          The people who design a system here also build it and then run it. We write nearly all of it
+          ourselves, so there is little or nothing from third parties to license, renew or wait for. It
+          is deployed in your own cloud account, where your data already belongs.
+        </p>
+        <p>
+          That arrangement changes how things get built. A team that will be answering for a pipeline
+          in three years makes different choices from one that leaves at the end of the quarter.
+        </p>
+
+        <h2>Who we build for</h2>
+        <p>
+          Mid-sized companies, for the most part: large enough to feel the cost of a bad system every
+          day, and without a department to fix it. Distributors, manufacturers, service businesses and
+          operators of every kind have versions of the same problem. We have written up
+          <a href="/industries/logistics">how it looks in logistics</a>, where the timings are tight and
+          the effects show up fast.
+        </p>
+        <p>
+          We are a poor choice if a packaged product would do the job, or if you want extra hands to
+          work through somebody else’s plan. Both are reasonable things to need, and others do them
+          well.
+        </p>
+
+        <h2>What sits behind it</h2>
+        <p>
+          Two other parts of Kaaldarshi feed into the work. <a href="/udant">Udant</a>, our own
+          intelligence platform, keeps a live model of the routes, institutions and events outside a
+          company’s walls, and can be used in client work. And
+          <a href="/k-research">K Research</a> publishes the theory we build on, so you can read how we
+          think before you speak to us.
+        </p>
+      </Prose>
     </div>
   </section>
 

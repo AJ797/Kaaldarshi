@@ -42,7 +42,7 @@ Each one reads and writes the same data as the rest of the business. A tool with
 
 ## How an engagement runs
 
-Small tools do not need large projects. The pilot is often the tool itself: one team, one job, in use within the first few months. We sit with the people who do the work, because they know why the strange column in the spreadsheet exists, and it usually exists for a good reason.
+Small tools do not need large projects. The pilot is often the tool itself: one team, one job, in use within the first few months. We sit with the people who do the work, because they know why the strange column in the spreadsheet exists, and it usually exists for a good reason. Then we write one page saying what the tool has to get right and what it will leave alone. Your team corrects that page before we build from it.
 
 After that the pattern is steady. The first tool shows where the next delay is, and the second is quicker to build because the foundations are there: sign-in, permissions, data, deployment. Over a year or two, a company can replace a dozen fragile workarounds this way without a single large cutover.
 

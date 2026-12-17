@@ -48,7 +48,7 @@ Underneath is a [data model](/solutions/data-engineering/data-modeling) designed
 
 Most of the horror stories about ERP implementation services have the same shape: a long build, a single switchover date, and a very bad month. We work in stages to avoid that.
 
-The pilot takes one function, often purchasing or inventory, and puts it in front of the people who will use it. They use it on real work for a few months. We learn where the process on paper was wrong, and you learn what working with us is like. Then we extend it, module by module, running beside the old system until both give the same answer.
+The pilot takes one function, often purchasing or inventory, and puts it in front of the people who will use it. They use it on real work for a few months. We learn where the process on paper was wrong, and you learn what working with us is like. Name one person on your side who can accept or reject each stage. Choose somebody who does the work, because they will spot the missing case that a tidy demonstration hides. Then we extend it, module by module, running beside the old system until both give the same answer.
 
 Existing systems do not have to disappear. Part of most projects is [integration](/solutions/data-engineering/systems-integration) with software you are keeping, such as payroll, a bank feed, a machine on the shop floor or a customer’s ordering system.
 
