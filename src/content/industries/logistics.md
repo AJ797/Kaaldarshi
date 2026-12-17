@@ -60,7 +60,7 @@ By the end of a pilot, you should have something running against your own data t
 - one decision improved, such as roster planning, account pricing or late-order handling
 - a plain account of what the data can and cannot support, and what we would do next
 
-It runs in your own cloud account. Your data, and your customers’ data, stays there. If the pilot leads to a full deployment, we build it out site by site and keep operating it for the length of the contract.
+It runs in your own cloud account. Your data, and your customers’ data, lives there. If the pilot leads to a full deployment, we build it out site by site and keep operating it for the length of the contract.
 
 ## Where this fits
 
