@@ -1,24 +1,27 @@
 ---
 import Base from '../layouts/Base.astro';
-import SiteHeader from '../components/SiteHeader.astro';
-import SiteFooter from '../components/SiteFooter.astro';
+import CtaBand from '../components/CtaBand.astro';
+import HeadedSection from '../components/HeadedSection.astro';
+import PillarGlyph from '../components/PillarGlyph.astro';
+import RowLinks from '../components/RowLinks.astro';
 import ScrollRail from '../components/ScrollRail.astro';
 import SectionRail from '../components/SectionRail.astro';
-import ReadingStrip from '../components/ReadingStrip.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
 import Ticker from '../components/Ticker.astro';
-import { CONTACT_EMAIL } from '../lib/site';
+import { paperMonth, papers } from '../lib/papers';
+import { getPillars, pillarPath } from '../lib/solutions';
 
-const nav = [
-  { href: '/#about', label: 'About' },
-  { href: '/udant', label: 'Udant' },
-  { href: '/k-research', label: 'K Research' },
-];
+const pillars = await getPillars();
 
 const rail = [
-  { id: 'top', label: 'Our business is information' },
+  { id: 'top', label: 'Our product is information' },
+  { id: 'what-we-do', label: 'What we do' },
+  { id: 'solutions', label: 'Solutions' },
+  { id: 'operations', label: 'Operations' },
   { id: 'about', label: 'About' },
-  { id: 'arms', label: 'Arms' },
   { id: 'approach', label: 'Approach' },
+  { id: 'research', label: 'Research' },
 ];
 
 /* Deliberately flat: four items, identical treatment, no featured entry.
@@ -31,21 +34,6 @@ const domains = [
   'A terrain that has not been surveyed',
 ];
 
-const udantPillars = [
-  'Interrogate the model, with the evidence chain attached',
-  'Standing monitors on entities, corridors, thresholds',
-  'Seed a scenario, trace the cascade across domains',
-  'Structured analysis, with the reasoning path exposed',
-];
-
-const researchAreas = [
-  'Information theory',
-  'Learning architectures',
-  'Cognitive and metacognitive systems',
-  'Multi-agent behaviour',
-  'Applied mathematics and physics',
-];
-
 const approach = [
   'Answers carry their evidence and their limits. You should be able to check the work, and to see where it stops.',
   'We build for the person who has to act on the result, not file it.',
@@ -54,23 +42,17 @@ const approach = [
 ---
 
 <Base
-  title="Kaaldarshi — our product is information"
-  description="Kaaldarshi is a problem-solving company. We build systems that work out what follows from what is already known: intelligence tooling, open research, and the software underneath both."
+  title="Kaaldarshi — Data Systems, Analytics and Intelligence"
+  description="Kaaldarshi builds and runs data systems for businesses: custom ERP and CRM, data engineering, forecasting and live operations, backed by open research."
 >
-  <SiteHeader
-    slot="header"
-    links={nav}
-    cta={{ href: '/#contact', label: 'Contact' }}
-  />
-
-  <ScrollRail items={rail} />
+  <SiteHeader slot="header" />
 
   <section id="top" class="hero">
     <div class="hero__field" aria-hidden="true"></div>
 
     <div class="hero__inner wrap">
       <p class="kicker">
-        <span class="kicker__name">Kāladarśī</span>
+        <span class="kicker__name" lang="sa-Latn">Kāladarśī</span>
         <span class="kicker__rule" aria-hidden="true"></span>
         <span class="label">An information company</span>
       </p>
@@ -85,15 +67,15 @@ const approach = [
       <dl class="facts stagger">
         <div>
           <dt class="label">Arms</dt>
-          <dd>02</dd>
-        </div>
-        <div>
-          <dt class="label">Published work</dt>
           <dd>03</dd>
         </div>
         <div>
-          <dt class="label">Building in</dt>
-          <dd class="facts__wide">Research · Intelligence · Software</dd>
+          <dt class="label">They are</dt>
+          <dd class="facts__wide">Solutions · Udant · K Research</dd>
+        </div>
+        <div>
+          <dt class="label">Papers published</dt>
+          <dd>{String(papers.length).padStart(2, '0')}</dd>
         </div>
       </dl>
     </div>
@@ -101,21 +83,143 @@ const approach = [
 
   <Ticker />
 
+  <section id="what-we-do" class="section">
+    <div class="wrap reveal">
+      <div class="heads">
+        <span class="label">What we do</span>
+        <h2 class="t-h2">We build it, we run it, and we study why it works.</h2>
+      </div>
+
+      <div class="arms">
+        <a class="panel arm arm--lead" href="/solutions">
+          <div>
+            <h3 class="arm__name arm__name--lead">Solutions</h3>
+            <p class="arm__line">
+              Data systems and business software, built for one company at a time.
+            </p>
+            <p class="arm__body">
+              ERP and CRM that fit the way you already work. The data underneath them, put in order.
+              Forecasts and live views on top. All of it runs in your own cloud account, and the team
+              that built it keeps it running.
+            </p>
+            <span class="arm__go">
+              See what we build <span class="arm__arrow" aria-hidden="true">→</span>
+            </span>
+          </div>
+          <div class="arm__glyphs" aria-hidden="true">
+            {pillars.map((pillar) => <PillarGlyph pillar={pillar.id} />)}
+          </div>
+        </a>
+
+        <a class="panel arm" href="/udant">
+          <div>
+            <h3 class="arm__name">Udant</h3>
+            <p class="arm__line">Institutional intelligence tooling, built for analysts.</p>
+            <p class="arm__body">
+              Our own platform: a live, structured model of the entities, corridors, institutions and
+              events that move the world, open to your questions.
+            </p>
+          </div>
+          <span class="arm__go">
+            See what Udant does <span class="arm__arrow" aria-hidden="true">→</span>
+          </span>
+        </a>
+
+        <a class="panel arm arm--paper ground-paper" href="/k-research">
+          <div>
+            <h3 class="arm__name">K Research</h3>
+            <p class="arm__line">The research arm of Kaaldarshi.</p>
+            <p class="arm__body">
+              The theory behind our systems, worked out in public where the work allows it:
+              information, learning, cognition and the mathematics under them.
+            </p>
+          </div>
+          <span class="arm__go">
+            Read the research <span class="arm__arrow" aria-hidden="true">→</span>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="solutions" class="section">
+    <div class="wrap ruled reveal">
+      <div class="heads">
+        <span class="label">Solutions</span>
+        <h2 class="t-h2">Start with the part that hurts.</h2>
+      </div>
+
+      <ul class="pillars stagger">
+        {
+          pillars.map((pillar) => (
+            <li>
+              <a href={pillarPath(pillar)}>
+                <span class="pillars__glyph">
+                  <PillarGlyph pillar={pillar.id} />
+                </span>
+                <h3 class="pillars__name">{pillar.data.name}</h3>
+                <p class="pillars__summary">{pillar.data.summary}</p>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section id="operations" class="section">
+    <div class="wrap ruled reveal">
+      <span class="label operations__label">Built for operations</span>
+
+      <h2 class="t-statement operations__claim">
+        We build your operational data systems. Our own intelligence platform watches the outside
+        world they depend on.
+      </h2>
+
+      <div class="views">
+        <div class="view">
+          <p class="label">Inside</p>
+          <h3 class="view__name">What your own systems know</h3>
+          <ul class="view__list">
+            <li>Orders, stock and what is on hand</li>
+            <li>Labor, equipment and capacity</li>
+            <li>What each customer really costs</li>
+            <li>What went wrong, and how often</li>
+          </ul>
+        </div>
+        <div class="view">
+          <p class="label">Outside</p>
+          <h3 class="view__name">What they cannot see</h3>
+          <ul class="view__list">
+            <li>Routes, ports and chokepoints</li>
+            <li>Suppliers and where they sit</li>
+            <li>Rules about to change</li>
+            <li>Prices already moving</li>
+          </ul>
+        </div>
+        <div class="view view--joined">
+          <p class="label label--signal">Together</p>
+          <h3 class="view__name">What to do about it this week</h3>
+          <p class="view__body">
+            Which orders are exposed. What to move, who to call, and how long there is to decide. It matters most where small delays get expensive quickly. Logistics is one example.
+          </p>
+          <a class="link-ink" href="/industries/logistics">How it works in logistics</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="about" class="section about">
     <div class="wrap ruled railed reveal">
-      <SectionRail index="02" label="About" />
+      <SectionRail index="05" label="About" />
 
       <div class="railed-body">
-        <p class="t-body--ink">
-          Kaaldarshi is a problem-solving company. Information is the material
-          we work in.
-        </p>
+        <h2 class="t-h2 about__title">A problem-solving company. Information is the material.</h2>
 
         <p class="t-body about__p">
-          Most systems stop at reporting. They tell you what is there —
-          accurately, in order, on time — and hand the hard part back to you.
-          The hard part is what follows from it: what this state of affairs
-          implies, what it rules out, and what is worth doing next.
+          Most systems stop at reporting. They tell you what is there, accurately and on time, and
+          hand the hard part back to you. The hard part is what follows from it: what this state of
+          affairs implies, what it rules out, and what is worth doing next.
         </p>
 
         <div class="terms">
@@ -143,16 +247,14 @@ const approach = [
         </div>
 
         <p class="t-body about__p">
-          That second step is the same job in every domain we have looked at.
+          That second step is the same job, whatever the subject.
         </p>
 
         <ul class="domains stagger">
           {
             domains.map((domain, i) => (
               <li>
-                <span class="mono domains__num">
-                  {String(i + 1).padStart(2, '0')}
-                </span>
+                <span class="mono domains__num">{String(i + 1).padStart(2, '0')}</span>
                 <span class="domains__text">{domain}</span>
               </li>
             ))
@@ -160,112 +262,20 @@ const approach = [
         </ul>
 
         <p class="t-body about__p">
-          One question wearing different clothes: what does the present state
-          of this system tell you about its next one? The material changes. The
-          machinery underneath barely does.
+          One question wearing different clothes: what does the present state of this system tell you
+          about its next one? <a class="link-ink" href="/about">More about the company</a>
         </p>
-
-        <p class="t-body about__p--tight">
-          So we build wherever that question is worth asking. Udant is the
-          first of those — intelligence tooling for analysts. K Research is
-          where the theory underneath gets worked out, published openly
-          wherever the work allows it. Financial systems come next, then
-          broader software. The list is not meant to be finished.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <section id="arms" class="section">
-    <div class="wrap ruled reveal">
-      <div class="heads">
-        <span class="label">03 — Arms</span>
-        <h2 class="t-h2">Where the question is being asked right now.</h2>
-      </div>
-
-      <div class="arms">
-        <article class="panel arm">
-          <div class="arm__head">
-            <span class="label">Arm 01</span>
-            <span class="label label--signal">Platform</span>
-          </div>
-
-          <h3 class="t-h3">Udant</h3>
-          <p class="arm__line">
-            Institutional intelligence tooling, built for analysts.
-          </p>
-          <p class="arm__body">
-            A live structured model of entities, corridors, institutions and
-            events — open to interrogation. You bring the questions. You decide
-            what matters.
-          </p>
-
-          <ul class="rows arm__rows">
-            {
-              udantPillars.map((pillar, i) => (
-                <li class="row-ab">
-                  <span class="mono">{String.fromCharCode(65 + i)}</span>
-                  <span>{pillar}</span>
-                </li>
-              ))
-            }
-          </ul>
-
-          <div class="arm__strip">
-            <ReadingStrip
-              label="Chokepoint reading vs. own baseline"
-              fill={58}
-              base={44}
-              note="Illustrative surface — no live data on this page"
-            />
-          </div>
-
-          <p class="arm__cta">
-            <a class="btn" href="/udant">
-              Open Udant <span class="btn__arrow" aria-hidden="true">→</span>
-            </a>
-          </p>
-        </article>
-
-        <article class="panel arm arm--paper ground-paper">
-          <div class="arm__head">
-            <span class="label">Arm 02</span>
-            <span class="label">Research</span>
-          </div>
-
-          <h3 class="t-h3">K Research</h3>
-          <p class="arm__line">The research arm of Kaaldarshi.</p>
-          <p class="arm__body">
-            Where the theory behind our systems gets worked out. Published
-            openly wherever the work allows it. Not everything will be, but the
-            default is open.
-          </p>
-
-          <ul class="rows arm__rows">
-            {researchAreas.map((area) => <li class="arm__area">{area}</li>)}
-          </ul>
-
-          <div class="arm__foot">
-            <span class="label">03 papers out · TMLR and preprint</span>
-            <p class="arm__cta">
-              <a class="btn" href="/k-research">
-                Open K Research
-                <span class="btn__arrow" aria-hidden="true">→</span>
-              </a>
-            </p>
-          </div>
-        </article>
       </div>
     </div>
   </section>
 
   <section id="approach" class="section">
     <div class="wrap ruled reveal standard">
-      <span class="label standard__index">04 — Approach</span>
+      <span class="label standard__index">Approach</span>
 
-      <p class="t-statement standard__claim">
+      <h2 class="t-statement standard__claim">
         We would rather solve the problem than describe it.
-      </p>
+      </h2>
 
       <div class="standard__cols stagger">
         {approach.map((line) => <p class="t-small">{line}</p>)}
@@ -273,28 +283,25 @@ const approach = [
     </div>
   </section>
 
-  <section id="contact" class="section">
-    <div class="wrap panel contact reveal">
-      <div class="contact__body">
-        <h2 class="t-h4">
-          If the question is being asked in your domain, we want to hear it.
-        </h2>
-        <p class="contact__note">
-          For Udant access, <a class="link-ink" href="/udant">go here</a>. For
-          research, collaboration or anything else, write to us directly.
-        </p>
-      </div>
+  <HeadedSection id="research" label="Research" heading="The theory underneath, published.">
+    <RowLinks
+      rows={[
+        ...papers.map((paper) => ({
+          path: paper.href,
+          name: paper.title.split(':')[0],
+          summary: paper.title.split(': ').slice(1).join(': '),
+          note: `${paper.venue} · ${paperMonth(paper)}`,
+        })),
+      ]}
+    />
+    <p class="research__all"><a class="link-ink" href="/k-research">All of K Research</a></p>
+  </HeadedSection>
 
-      <div class="contact__direct">
-        <span class="label">Direct</span>
-        <a class="contact__email" href={`mailto:${CONTACT_EMAIL}`}>
-          {CONTACT_EMAIL}
-        </a>
-      </div>
-    </div>
-  </section>
+  <CtaBand id="contact" heading="If it is slow, missing or guessed at, tell us." />
 
-  <SiteFooter slot="footer" />
+  <ScrollRail items={rail} />
+
+  <SiteFooter slot="footer" corporate />
 </Base>
 
 <style>
@@ -311,16 +318,275 @@ const approach = [
     font-size: 14px;
   }
 
-  .about__p {
-    margin-block-start: 28px;
+  #what-we-do {
+    padding-block-start: var(--section-gap);
   }
 
-  .about__p--tight {
-    margin-block-start: 22px;
-    font-size: 16px;
-    line-height: 1.75;
+  /* --- three arms --------------------------------------------------------- */
+
+  .arms {
+    display: grid;
+    gap: 20px;
+  }
+
+  .arm {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    justify-content: space-between;
+    color: var(--ink);
+    text-decoration: none;
+    transition: border-color var(--t-200) ease-out;
+  }
+
+  .arm:hover {
+    border-color: var(--tick);
+  }
+
+  .arm--paper {
+    background: var(--ground);
+  }
+
+  /* Its ink is dark, so the focus ring has to sit on the paper. */
+  .arm--paper:focus-visible {
+    outline-offset: -8px;
+  }
+
+  .arm__name {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(32px, 3.2vw, 46px);
+    line-height: 1;
+    letter-spacing: -0.032em;
+  }
+
+  .arm__name--lead {
+    font-size: clamp(44px, 6.4vw, 92px);
+    letter-spacing: -0.045em;
+  }
+
+  .arm__line {
+    margin: 22px 0 0;
+    max-width: 34ch;
+    font-size: clamp(18px, 1.5vw, 21px);
+    line-height: 1.45;
+    color: var(--ink);
+  }
+
+  .arm__body {
+    margin: 18px 0 0;
+    max-width: 52ch;
+    font-size: 15px;
+    line-height: 1.7;
     color: var(--ink-2);
-    max-width: 68ch;
+  }
+
+  .arm__go {
+    display: inline-flex;
+    gap: 12px;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  .arm--lead .arm__go {
+    margin-block-start: 36px;
+  }
+
+  .arm__arrow {
+    transition: transform var(--t-200) var(--ease);
+  }
+
+  .arm:hover .arm__arrow {
+    transform: translateX(6px);
+    color: var(--signal-ink);
+  }
+
+  .arm__glyphs {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 16px;
+    align-self: stretch;
+  }
+
+  @media (min-width: 860px) {
+    .arms {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .arm--lead {
+      grid-column: 1 / -1;
+      flex-direction: row;
+      align-items: center;
+      gap: 64px;
+    }
+
+    .arm__glyphs {
+      flex: 0 0 36%;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 40px 36px;
+      align-self: center;
+    }
+  }
+
+  /* --- pillars ------------------------------------------------------------ */
+
+  .pillars {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pillars li {
+    border-top: 1px solid var(--hairline);
+  }
+
+  .pillars a {
+    position: relative;
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 10px 20px;
+    height: 100%;
+    padding-block: 28px;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .pillars a::before {
+    content: '';
+    position: absolute;
+    inset: -1px 0 auto;
+    height: 1px;
+    background: var(--signal);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--enter) var(--ease);
+  }
+
+  .pillars a:hover::before,
+  .pillars a:focus-visible::before {
+    transform: scaleX(1);
+  }
+
+  .pillars__glyph {
+    grid-row: span 2;
+  }
+
+  .pillars__name {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(21px, 1.9vw, 26px);
+    line-height: 1.15;
+    letter-spacing: -0.022em;
+    color: var(--ink);
+  }
+
+  .pillars__summary {
+    margin: 0;
+    max-width: 38ch;
+    font-size: 15px;
+    line-height: 1.62;
+    color: var(--ink-2);
+  }
+
+  @media (min-width: 860px) {
+    .pillars {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: 40px;
+    }
+
+    .pillars a {
+      grid-template-columns: 1fr;
+      align-content: start;
+      gap: 14px;
+      padding-block: 36px 56px;
+    }
+
+    .pillars__glyph {
+      grid-row: auto;
+      width: 64px;
+      margin-block-end: 18px;
+    }
+  }
+
+  /* --- inside / outside --------------------------------------------------- */
+
+  .operations__label {
+    display: block;
+    margin-block-end: 40px;
+  }
+
+  .operations__claim {
+    max-width: 25ch;
+  }
+
+  .views {
+    display: grid;
+    gap: 1px;
+    margin-block-start: clamp(48px, 6vw, 80px);
+    border: 1px solid var(--hairline);
+    background: var(--hairline);
+  }
+
+  .view {
+    padding: clamp(26px, 3vw, 40px);
+    background: var(--ground);
+  }
+
+  .view--joined {
+    background: var(--surface-raised);
+  }
+
+  .view__name {
+    margin: 18px 0 22px;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(21px, 1.9vw, 26px);
+    line-height: 1.15;
+    letter-spacing: -0.022em;
+    color: var(--ink);
+  }
+
+  .view__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 15px;
+    color: var(--ink-2);
+  }
+
+  .view__list li {
+    padding-block: 11px;
+    border-top: 1px solid var(--hairline);
+  }
+
+  .view__body {
+    margin: 0 0 24px;
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--ink-2);
+  }
+
+  @media (min-width: 860px) {
+    .views {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  /* --- about --------------------------------------------------------------- */
+
+  .about__title {
+    max-width: 22ch;
+  }
+
+  .about__p {
+    margin-block-start: 28px;
   }
 
   /* --- reported / inferred ------------------------------------------------
@@ -449,88 +715,6 @@ const approach = [
     color: var(--ink);
   }
 
-  /* --- arms --------------------------------------------------------------- */
-
-  .arms {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 24px;
-  }
-
-  .arm {
-    flex: 1 1 460px;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    transition: border-color var(--t-200) ease-out;
-  }
-
-  .arm:hover {
-    border-color: var(--hairline-bright);
-  }
-
-  .arm--paper {
-    flex: 1 1 380px;
-    background: var(--ground);
-    border-color: var(--hairline);
-    color: var(--ink);
-  }
-
-  .arm__head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    margin-block-end: 48px;
-  }
-
-  .arm__line {
-    margin-block-start: 20px;
-    max-width: 34ch;
-    font-size: 18px;
-    line-height: 1.55;
-    color: var(--ink);
-  }
-
-  .arm__body {
-    margin-block-start: 20px;
-    max-width: 48ch;
-    font-size: 15px;
-    line-height: 1.68;
-    color: var(--ink-2);
-  }
-
-  .arm__rows {
-    margin-block-start: 40px;
-  }
-
-  .arm__area {
-    padding-block: 13px;
-    font-size: 14px;
-    color: var(--ink);
-  }
-
-  .arm__strip {
-    margin-block-start: 36px;
-  }
-
-  .arm__cta {
-    margin-block-start: 40px;
-  }
-
-  .arm__foot {
-    margin-block-start: auto;
-    padding-block-start: 40px;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    align-items: flex-start;
-  }
-
-  .arm__foot .arm__cta {
-    margin-block-start: 0;
-  }
-
   /* --- approach: no rail, the claim carries the section ------------------- */
 
   .standard__index {
@@ -555,51 +739,7 @@ const approach = [
     color: var(--ink-2);
   }
 
-  /* --- contact ------------------------------------------------------------ */
-
-  .contact {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 48px;
-    align-items: flex-end;
-    padding: clamp(32px, 4vw, 64px);
-  }
-
-  .contact__body {
-    flex: 999 1 420px;
-    min-width: 0;
-  }
-
-  .contact__body h2 {
-    max-width: 24ch;
-  }
-
-  .contact__note {
-    margin-block-start: 18px;
-    max-width: 52ch;
-    color: var(--ink-2);
-  }
-
-  .contact__direct {
-    flex: 1 1 300px;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .contact__email {
-    align-self: flex-start;
-    font-family: var(--font-mono);
-    font-size: clamp(15px, 1.5vw, 18px);
-    color: var(--ink);
-    text-decoration: none;
-    border-bottom: 1px solid var(--hairline-bright);
-    padding-block: 6px 4px;
-    transition: border-color var(--quick) ease-out;
-  }
-
-  .contact__email:hover {
-    border-color: var(--signal);
+  .research__all {
+    margin-block: 32px 0;
   }
 </style>

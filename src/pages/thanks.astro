@@ -3,32 +3,27 @@ import Base from '../layouts/Base.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 
-const nav = [
-  { href: '/#about', label: 'About' },
-  { href: '/udant', label: 'Udant' },
-  { href: '/k-research', label: 'K Research' },
-];
 ---
 
 <Base
-  title="Request received — Kaaldarshi"
-  description="Your Udant access request has been received."
+  title="Message received | Kaaldarshi"
+  description="Your message has been received."
+  noindex
 >
-  <SiteHeader slot="header" links={nav} />
+  <SiteHeader slot="header" />
 
   <section class="hero">
     <div class="hero__field" aria-hidden="true"></div>
     <div class="hero__inner wrap">
       <p class="kicker">
         <span class="dot" aria-hidden="true"></span>
-        <span class="label">Udant · access request</span>
+        <span class="label">Message sent</span>
       </p>
 
       <h1 class="t-display-2 narrow">Received.</h1>
 
       <p class="t-lede spaced">
-        We read every one. If it is a fit, you will hear from a person, not an
-        autoresponder.
+        A person reads every message, and will reply to the address you gave.
       </p>
 
       <p class="btn-row">

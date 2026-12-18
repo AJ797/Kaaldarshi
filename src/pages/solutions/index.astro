@@ -1,0 +1,235 @@
+---
+import Base from '../../layouts/Base.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import EngagementSteps from '../../components/EngagementSteps.astro';
+import HeadedSection from '../../components/HeadedSection.astro';
+import PageHero from '../../components/PageHero.astro';
+import PillarGlyph from '../../components/PillarGlyph.astro';
+import Prose from '../../components/Prose.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import { breadcrumbSchema } from '../../lib/schema';
+import { getSolutions, pillarPath, servicePath } from '../../lib/solutions';
+
+const solutions = await getSolutions();
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Solutions', path: '/solutions' },
+];
+---
+
+<Base
+  title="Data and Analytics Services | Kaaldarshi"
+  description="Data and analytics services for mid-sized companies: custom ERP and CRM, data engineering, forecasting, live operations and the running of it all."
+  schema={[breadcrumbSchema(crumbs, Astro.site!.href)]}
+>
+  <SiteHeader slot="header" />
+
+  <PageHero
+    title="Data and analytics services"
+    lede="We design, build and run the systems a company works from: the data underneath, the software on top, and the analysis that tells people what to do next."
+    crumbs={crumbs}
+  />
+
+  <section id="pillars" class="section">
+    <div class="wrap pillars">
+      {
+        solutions.map(({ pillar, services }) => (
+          <article class="pillar reveal">
+            <div class="pillar__glyph">
+              <PillarGlyph pillar={pillar.id} />
+            </div>
+            <div>
+              <h2 class="pillar__name">
+                <a href={pillarPath(pillar)}>{pillar.data.name}</a>
+              </h2>
+              <p class="pillar__summary">{pillar.data.summary}</p>
+            </div>
+            <ul class="pillar__services">
+              {services.map((service) => (
+                <li>
+                  <a href={servicePath(service)}>{service.data.name}</a>
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section id="about-solutions" class="section">
+    <div class="wrap reveal">
+      <Prose>
+        <p>
+          Solutions is the part of Kaaldarshi that works for other companies. Our data and analytics
+          services cover the whole distance between a record being typed in and a decision being made
+          with it, because that is where most of the trouble sits: in the gaps between one supplier’s
+          work and the next one’s.
+        </p>
+
+        <h2>Where to start</h2>
+        <p>
+          Start from what is going wrong, and the list above gets short quickly.
+        </p>
+        <ul>
+          <li>
+            <strong>Two reports disagree and nobody can say which is right.</strong> That is usually
+            a question about definitions before it is one about software. Begin with
+            <a href="/solutions/data-engineering/data-modeling">data modeling</a>.
+          </li>
+          <li>
+            <strong>People retype the same order into three screens.</strong> Either the systems need
+            <a href="/solutions/data-engineering/systems-integration">joining up</a>, or one of them
+            needs <a href="/solutions/business-systems">replacing with something that fits</a>.
+          </li>
+          <li>
+            <strong>You find out on Friday what went wrong on Tuesday.</strong> Look at
+            <a href="/solutions/operational-intelligence">operational intelligence</a>.
+          </li>
+          <li>
+            <strong>Stock, staffing or cash is planned on instinct.</strong> Sometimes the instinct is
+            good. <a href="/solutions/analytics-ai/demand-forecasting">Demand forecasting</a> shows
+            you how good, and by how much it can be improved.
+          </li>
+          <li>
+            <strong>A model or a pipeline exists, and no one dares touch it.</strong> That belongs with
+            <a href="/solutions/platform-operations">platform and operations</a>, where the first step is
+            reading it to see whether we should take it on.
+          </li>
+          <li>
+            <strong>You are not sure which of these it is.</strong> Tell us
+            what you are seeing. If a conversation does not settle it, a
+            <a href="/solutions/strategy/data-audit">data audit</a> looks at the records themselves.
+          </li>
+        </ul>
+
+        <h2>One team, start to finish</h2>
+        <p>
+          The people who design a system here also build it and then run it. We write nearly all of it
+          ourselves, so there is little or nothing from third parties to license, renew or wait for. It
+          is deployed in your own cloud account, where your data already belongs.
+        </p>
+        <p>
+          That arrangement changes how things get built, because the shortcuts come back to the people who
+          took them.
+        </p>
+
+        <h2>Who we build for</h2>
+        <p>
+          Mid-sized companies, for the most part: large enough to feel the cost of a bad system every
+          day, and without a department to fix it. Distributors, manufacturers, service businesses and
+          operators of every kind have versions of the same problem. We have written up
+          <a href="/industries/logistics">how it looks in logistics</a>, where the timings are tight and
+          the effects show up fast.
+        </p>
+        <p>
+          We are a poor choice if a packaged product would do the job, or if you want extra hands to
+          work through somebody else’s plan. Both are reasonable things to need, and others do them
+          well.
+        </p>
+
+        <h2>What sits behind it</h2>
+        <p>
+          Two other parts of Kaaldarshi feed into the work. <a href="/udant">Udant</a>, our own
+          intelligence platform, keeps a live model of the routes, institutions and events outside a
+          company’s walls, and can be used in client work. And
+          <a href="/k-research">K Research</a> publishes the theory we build on, so you can read how we
+          think before you speak to us.
+        </p>
+      </Prose>
+    </div>
+  </section>
+
+  <HeadedSection id="engagement" label="How it runs" heading="Pilot first. Then we build it, and keep running it.">
+    <EngagementSteps />
+  </HeadedSection>
+
+  <CtaBand />
+
+  <SiteFooter slot="footer" />
+</Base>
+
+<style>
+  .pillar {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr);
+    gap: 24px 32px;
+    padding-block: 44px;
+    border-top: 1px solid var(--hairline);
+  }
+
+  .pillar:last-child {
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .pillar__name {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(26px, 2.8vw, 38px);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+  }
+
+  .pillar__name a {
+    color: var(--ink);
+    text-decoration: none;
+    transition: color var(--quick) ease-out;
+  }
+
+  .pillar__name a:hover {
+    color: var(--signal-ink);
+  }
+
+  .pillar__summary {
+    margin: 16px 0 0;
+    max-width: 46ch;
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--ink-2);
+  }
+
+  .pillar__services {
+    grid-column: 1 / -1;
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pillar__services a {
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+    font-size: 15px;
+    color: var(--ink-2);
+    text-decoration: none;
+    transition: color var(--quick) ease-out;
+  }
+
+  .pillar__services a:hover {
+    color: var(--ink);
+  }
+
+  @media (min-width: 620px) {
+    .pillar__services {
+      grid-column: 2;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 24px;
+    }
+  }
+
+  @media (min-width: 980px) {
+    .pillar {
+      grid-template-columns: 112px minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: 56px;
+      padding-block: 56px;
+    }
+
+    .pillar__services {
+      grid-column: 3;
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

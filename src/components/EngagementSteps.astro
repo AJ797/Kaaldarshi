@@ -1,0 +1,97 @@
+---
+/* How every engagement runs (spec section 3a). Facts only: terms are set per
+   contract, and the closing line says so. */
+const steps = [
+  {
+    when: 'First few months',
+    name: 'Pilot',
+    body: 'One real problem, in your own cloud account, with your data and the people who will use the result. It shows whether the approach holds before either side commits to more.',
+  },
+  {
+    when: 'Then',
+    name: 'Deployment',
+    body: 'The system is extended to the rest of the scope, in stages. Your data lives in your environment, and there is little or nothing from third parties to depend on.',
+  },
+  {
+    when: 'One to five years or more',
+    name: 'Operation',
+    body: 'The team that built the system keeps running and improving it for the length of the contract. Remote by default, on site when the work needs it.',
+  },
+];
+---
+
+<ol class="steps stagger">
+  {
+    steps.map(({ when, name, body }) => (
+      <li>
+        <p class="steps__when label">{when}</p>
+        <h3 class="steps__name">{name}</h3>
+        <p class="steps__body">{body}</p>
+      </li>
+    ))
+  }
+</ol>
+<p class="steps__terms t-small">
+  Every deployment is shaped to the client. Scope, support and operating terms are agreed in the
+  contract.
+</p>
+
+<style>
+  .steps {
+    display: grid;
+    gap: 40px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    position: relative;
+    padding-block-start: 28px;
+    border-top: 1px solid var(--hairline-bright);
+  }
+
+  li::before {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: 0;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--signal);
+  }
+
+  .steps__name {
+    margin: 14px 0 12px;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(22px, 2vw, 28px);
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .steps__body {
+    margin: 0;
+    max-width: 44ch;
+    font-size: 15px;
+    line-height: 1.68;
+    color: var(--ink-2);
+  }
+
+  .steps__terms {
+    margin-block: 36px 0;
+    max-width: 64ch;
+  }
+
+  @media (min-width: 860px) {
+    .steps {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+    }
+
+    li {
+      padding-inline-end: 48px;
+    }
+  }
+</style>

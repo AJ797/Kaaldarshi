@@ -1,0 +1,115 @@
+---
+import { getEntries, getEntry, render, type CollectionEntry } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import CtaBand from '../../../components/CtaBand.astro';
+import EngagementSteps from '../../../components/EngagementSteps.astro';
+import Faq from '../../../components/Faq.astro';
+import HeadedSection from '../../../components/HeadedSection.astro';
+import PageHero from '../../../components/PageHero.astro';
+import PillarGlyph from '../../../components/PillarGlyph.astro';
+import Prose from '../../../components/Prose.astro';
+import RowLinks from '../../../components/RowLinks.astro';
+import SiteFooter from '../../../components/SiteFooter.astro';
+import SiteHeader from '../../../components/SiteHeader.astro';
+import { breadcrumbSchema, serviceSchema } from '../../../lib/schema';
+import { getCaseStudies, getServices, pillarPath, servicePath } from '../../../lib/solutions';
+
+export async function getStaticPaths() {
+  const services = await getServices();
+  return services.map((service) => ({
+    params: { pillar: service.data.pillar.id, service: service.id },
+    props: { service },
+  }));
+}
+
+interface Props {
+  service: CollectionEntry<'services'>;
+}
+
+const { service } = Astro.props;
+const { data } = service;
+const { Content } = await render(service);
+const pillar = await getEntry(data.pillar);
+const related = await getEntries(data.related);
+const industries = await getEntries(data.industries);
+const caseStudies = await getCaseStudies(service.id);
+
+const site = Astro.site!.href;
+const path = servicePath(service);
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Solutions', path: '/solutions' },
+  { name: pillar.data.name, path: pillarPath(pillar) },
+  { name: data.name, path },
+];
+---
+
+<Base
+  title={data.seoTitle}
+  description={data.description}
+  schema={[
+    breadcrumbSchema(crumbs, site),
+    serviceSchema(
+      { name: data.title, description: data.description, path, serviceType: data.title },
+      site
+    ),
+  ]}
+>
+  <SiteHeader slot="header" />
+
+  <PageHero title={data.title} lede={data.summary} crumbs={crumbs}>
+    <PillarGlyph slot="figure" pillar={pillar.id} />
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap">
+      <Prose><Content /></Prose>
+    </div>
+  </section>
+
+  <HeadedSection id="engagement" label="How it runs" heading={pillar.id === 'strategy' ? 'If you go on to build with us.' : 'Pilot first. Then we build it, and keep running it.'}>
+    <EngagementSteps />
+  </HeadedSection>
+
+  {
+    caseStudies.length > 0 && (
+      <HeadedSection id="work" label="Work" heading="Where this has been done.">
+        {caseStudies.map((study) => (
+          <article class="panel">
+            <h3 class="t-h4">{study.data.title}</h3>
+            <p class="t-body">{study.data.summary}</p>
+          </article>
+        ))}
+      </HeadedSection>
+    )
+  }
+
+  {
+    data.faqs.length > 0 && (
+      <HeadedSection id="questions" label="Questions" heading="Questions to ask first.">
+        <Faq items={data.faqs} />
+      </HeadedSection>
+    )
+  }
+
+  <HeadedSection id="related" label="Related" heading="Works well with this.">
+    <RowLinks
+      rows={[
+        ...related.map((entry) => ({
+          path: servicePath(entry),
+          name: entry.data.name,
+          summary: entry.data.summary,
+        })),
+        ...industries.map((entry) => ({
+          path: `/industries/${entry.id}`,
+          name: entry.data.name,
+          summary: entry.data.summary,
+        })),
+      ]}
+    />
+  </HeadedSection>
+
+  <CtaBand need={`solutions-${pillar.id}`} />
+
+  <SiteFooter slot="footer" />
+</Base>

@@ -134,6 +134,7 @@
   --hairline-dim: #1a1c20;
   --hairline: #22252a;
   --hairline-bright: #2e3238;
+  --field-border: #666b74; /* 3:1 or better against the field and the panel */
   --tick: #4a4f57;
 
   --ink: #e9e8e4;
@@ -191,6 +192,7 @@
   --hairline-dim: #e6e2d9;
   --hairline: #dad6cc;
   --hairline-bright: #c8c2b4;
+  --field-border: #857f71;
   --tick: #c8c2b4;
 
   --ink: #16171a;
@@ -277,7 +279,7 @@ button {
 }
 
 :focus-visible {
-  outline: 1px solid var(--ink);
+  outline: 2px solid var(--ink);
   outline-offset: 3px;
 }
 
@@ -309,7 +311,9 @@ button {
 }
 
 /* Everything real sits above the material. */
-body > *:not(.grain):not(.vignette):not(.page-mark) {
+/* :where() keeps this at zero weight, so the fixed and absolute layers below
+   (skip link, progress line, header) keep their own positioning. */
+body > :where(*:not(.grain, .vignette, .page-mark)) {
   position: relative;
   z-index: 1;
 }
@@ -361,6 +365,7 @@ body > *:not(.grain):not(.vignette):not(.page-mark) {
 /* --- type ------------------------------------------------------------------ */
 
 .t-display {
+  overflow-wrap: break-word;
   font-family: var(--font-display);
   font-weight: 600;
   font-size: clamp(48px, 8.4vw, 124px);
@@ -369,6 +374,7 @@ body > *:not(.grain):not(.vignette):not(.page-mark) {
 }
 
 .t-display-2 {
+  overflow-wrap: break-word;
   font-family: var(--font-display);
   font-weight: 600;
   font-size: clamp(42px, 6vw, 86px);
@@ -377,6 +383,7 @@ body > *:not(.grain):not(.vignette):not(.page-mark) {
 }
 
 .t-h2 {
+  text-wrap: balance;
   font-family: var(--font-display);
   font-weight: 500;
   font-size: clamp(26px, 2.9vw, 42px);
@@ -393,6 +400,7 @@ body > *:not(.grain):not(.vignette):not(.page-mark) {
 }
 
 .t-h4 {
+  text-wrap: balance;
   font-family: var(--font-display);
   font-weight: 600;
   font-size: clamp(26px, 2.7vw, 38px);
@@ -401,6 +409,7 @@ body > *:not(.grain):not(.vignette):not(.page-mark) {
 }
 
 .t-statement {
+  text-wrap: balance;
   font-family: var(--font-display);
   font-weight: 500;
   font-size: clamp(30px, 3.7vw, 54px);
@@ -706,11 +715,11 @@ em {
   flex: none;
 }
 
-/* Two infinite loops exist here and both carry meaning rather than
-   decoration: this dot, which marks a live/open state, and the ticker, which
-   is a feed. Both stop under prefers-reduced-motion. Nothing else loops. */
+/* Marks a live or open state: one pulse on arrival, then still. The ticker is
+   the only thing that loops, and it has a pause button. Both stop under
+   prefers-reduced-motion. */
 .dot--live {
-  animation: pulse 3.4s ease-in-out infinite;
+  animation: pulse 3.4s ease-in-out;
 }
 
 @keyframes pulse {
@@ -769,9 +778,40 @@ em {
   animation: ticker 64s linear infinite;
 }
 
-.ticker:hover .ticker__track,
-.ticker:focus-within .ticker__track {
+.ticker:hover .ticker__track {
   animation-play-state: paused;
+}
+
+.ticker.is-paused .ticker__track {
+  animation-play-state: paused;
+}
+
+.ticker__toggle {
+  position: absolute;
+  inset: 0 0 0 auto;
+  min-width: 76px;
+  padding-inline: 18px;
+  border: 0;
+  border-inline-start: 1px solid var(--hairline);
+  background: var(--ground-deep);
+  color: var(--ink-2);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.ticker__toggle[hidden] {
+  display: none;
+}
+
+.ticker__toggle:hover {
+  color: var(--ink);
+}
+
+.ticker__toggle:focus-visible {
+  outline-offset: -4px;
 }
 
 .ticker__run {
@@ -863,6 +903,8 @@ em {
     background var(--quick) ease-out;
 }
 
+.scroll-rail a:focus-visible .scroll-rail__num,
+.scroll-rail a:hover .scroll-rail__num,
 .scroll-rail a[aria-current='true'] .scroll-rail__num {
   opacity: 1;
   translate: 0 0;
@@ -968,18 +1010,20 @@ em {
 }
 
 .field input,
+.field select,
 .field textarea {
   width: 100%;
   padding: 14px 16px;
   background: var(--ground);
-  border: 1px solid var(--hairline-bright);
+  border: 1px solid var(--field-border);
   color: var(--ink);
   font-family: var(--font-body);
   font-size: 15px;
   transition: border-color var(--quick) ease-out;
 }
 
-.field input {
+.field input,
+.field select {
   min-height: 48px;
 }
 
@@ -994,8 +1038,32 @@ em {
 }
 
 .field input:focus-visible,
+.field select:focus-visible,
 .field textarea:focus-visible {
   border-color: var(--ink-3);
+}
+
+/* The native arrow is replaced so the control matches the inputs. */
+.select {
+  position: relative;
+}
+
+.select select {
+  appearance: none;
+  padding-inline-end: 40px;
+}
+
+.select::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 18px;
+  width: 7px;
+  height: 7px;
+  border-right: 1px solid var(--ink-2);
+  border-bottom: 1px solid var(--ink-2);
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
 }
 
 /* honeypot: present for bots, gone for people and screen readers */
@@ -1217,7 +1285,7 @@ em {
 .link-ink {
   color: var(--ink);
   text-decoration: none;
-  border-bottom: 1px solid var(--hairline-bright);
+  border-bottom: 1px solid var(--ink-3);
   transition: border-color var(--quick) ease-out;
 }
 
@@ -1247,12 +1315,12 @@ em {
 }
 
 .nav-link:hover,
-.nav-link[aria-current='page'] {
+.nav-link[aria-current] {
   color: var(--ink);
 }
 
 .nav-link:hover::after,
-.nav-link[aria-current='page']::after {
+.nav-link[aria-current]::after {
   transform: scaleX(1);
 }
 
@@ -1328,5 +1396,47 @@ em {
     animation-duration: 0ms !important;
     animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
+  }
+}
+
+/* --- print ----------------------------------------------------------------- */
+
+/* Paper gets dark text on white, with everything shown: content that has not
+   been scrolled to yet would otherwise print blank. */
+@media print {
+  :root,
+  .ground-paper {
+    --ground: #fff;
+    --ground-deep: #fff;
+    --surface: #fff;
+    --surface-raised: #fff;
+    --hairline-dim: #ddd;
+    --hairline: #ccc;
+    --hairline-bright: #aaa;
+    --ink: #000;
+    --ink-2: #333;
+    --ink-3: #444;
+    --ink-label: #444;
+    --signal-ink: #a8371c;
+  }
+
+  .js .reveal,
+  .js .stagger > *,
+  .js .hero * {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .page-mark,
+  .grain,
+  .vignette,
+  .progress,
+  .scroll-rail,
+  .ticker,
+  .hero__field,
+  .site-nav,
+  .site-head .btn,
+  .site-foot__nav {
+    display: none !important;
   }
 }

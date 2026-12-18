@@ -1,0 +1,75 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import EngagementSteps from '../../components/EngagementSteps.astro';
+import HeadedSection from '../../components/HeadedSection.astro';
+import PageHero from '../../components/PageHero.astro';
+import PillarGlyph from '../../components/PillarGlyph.astro';
+import Prose from '../../components/Prose.astro';
+import RowLinks from '../../components/RowLinks.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import { breadcrumbSchema } from '../../lib/schema';
+import { getPillars, getServices, pillarPath, servicePath } from '../../lib/solutions';
+
+export async function getStaticPaths() {
+  const pillars = await getPillars();
+  return pillars.map((pillar) => ({ params: { pillar: pillar.id }, props: { pillar } }));
+}
+
+interface Props {
+  pillar: CollectionEntry<'pillars'>;
+}
+
+const { pillar } = Astro.props;
+const { data } = pillar;
+const { Content } = await render(pillar);
+const services = await getServices(pillar.id);
+
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Solutions', path: '/solutions' },
+  { name: data.name, path: pillarPath(pillar) },
+];
+---
+
+<Base
+  title={data.seoTitle}
+  description={data.description}
+  schema={[breadcrumbSchema(crumbs, Astro.site!.href)]}
+>
+  <SiteHeader slot="header" />
+
+  <PageHero title={data.title} lede={data.summary} crumbs={crumbs}>
+    <PillarGlyph slot="figure" pillar={pillar.id} />
+  </PageHero>
+
+  <section id="services" class="section">
+    <div class="wrap">
+      <h2 class="vh">Services</h2>
+      <RowLinks
+        numbered
+        rows={services.map((service) => ({
+          path: servicePath(service),
+          name: service.data.name,
+          summary: service.data.summary,
+        }))}
+      />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <Prose><Content /></Prose>
+    </div>
+  </section>
+
+  <HeadedSection id="engagement" label="How it runs" heading={pillar.id === 'strategy' ? 'If you go on to build with us.' : 'Pilot first. Then we build it, and keep running it.'}>
+    <EngagementSteps />
+  </HeadedSection>
+
+  <CtaBand need={`solutions-${pillar.id}`} />
+
+  <SiteFooter slot="footer" />
+</Base>

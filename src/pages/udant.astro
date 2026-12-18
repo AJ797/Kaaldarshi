@@ -5,17 +5,14 @@ import SiteFooter from '../components/SiteFooter.astro';
 import ScrollRail from '../components/ScrollRail.astro';
 import SectionRail from '../components/SectionRail.astro';
 import ReadingStrip from '../components/ReadingStrip.astro';
+import RowLinks from '../components/RowLinks.astro';
 import { UDANT_EMAIL } from '../lib/site';
-
-const nav = [
-  { href: '#thesis', label: 'Thesis' },
-  { href: '#capabilities', label: 'Capabilities' },
-];
 
 const rail = [
   { id: 'top', label: 'Udant' },
   { id: 'thesis', label: 'Thesis' },
   { id: 'capabilities', label: 'Capabilities' },
+  { id: 'in-use', label: 'In use' },
   { id: 'access', label: 'Access' },
 ];
 
@@ -94,17 +91,10 @@ const pillars = [
 ---
 
 <Base
-  title="Udant — institutional intelligence tooling, built for analysts"
-  description="Udant is an intelligence platform for people who analyse the world for a living. It maintains a live structured model of global entities, corridors, institutions and events, and gives you direct access to it."
+  title="Udant — Intelligence Analysis Platform | Kaaldarshi"
+  description="An intelligence analysis platform for analysts, researchers and journalists: a live, structured model of entities, corridors, institutions and events."
 >
-  <SiteHeader
-    slot="header"
-    links={nav}
-    cta={{ href: '#access', label: 'Request access' }}
-    lockup="Udant"
-  />
-
-  <ScrollRail items={rail} />
+  <SiteHeader slot="header" lockup="Udant" />
 
   <section id="top" class="hero">
     <div class="hero__field" aria-hidden="true"></div>
@@ -112,7 +102,7 @@ const pillars = [
     <div class="hero__inner wrap">
       <p class="kicker">
         <span class="dot dot--live" aria-hidden="true"></span>
-        <span class="label">Kaaldarshi · arm 01 · closed access</span>
+        <span class="label">An arm of Kaaldarshi · closed access</span>
       </p>
 
       <h1 class="t-display-2 hero__title">
@@ -241,11 +231,36 @@ const pillars = [
     </div>
   </section>
 
+  <section id="in-use" class="section">
+    <div class="wrap ruled reveal">
+      <div class="heads">
+        <span class="label">04 — In use</span>
+        <h2 class="t-h2">On its own, or inside a system we build for you.</h2>
+      </div>
+      <RowLinks
+        rows={[
+          {
+            path: '/solutions/operational-intelligence/supply-chain-risk',
+            name: 'Supply chain risk',
+            summary:
+              'Udant’s view of routes, ports and events, set beside a company’s own shipments and suppliers.',
+          },
+          {
+            path: '/industries/logistics',
+            name: 'Logistics',
+            summary:
+              'Where the outside world meets the dock schedule: disruption, and what it does to the week’s plan.',
+          },
+        ]}
+      />
+    </div>
+  </section>
+
   <section id="access" class="section">
     <div class="wrap panel access reveal">
       <div class="access__body">
         <h2 class="t-h4">
-          Closed access while the model is being built out.
+          Udant is in closed access.
         </h2>
         <p class="access__note">
           Tell us what you analyse and who you brief. We read every one.
@@ -266,7 +281,7 @@ const pillars = [
         data-netlify="true"
         netlify-honeypot="bot-field"
       >
-        <p class="hp">
+        <p class="hp" aria-hidden="true">
           <label for="bot-field">Leave this field empty</label>
           <input id="bot-field" name="bot-field" type="text" tabindex="-1" />
         </p>
@@ -293,13 +308,18 @@ const pillars = [
         <button class="btn btn--primary access__submit" type="submit">
           Request access
         </button>
+
+        <p class="t-small">
+          Used to reply to you, and nothing else.
+          <a class="link-ink" href="/privacy">Privacy</a>
+        </p>
       </form>
     </div>
   </section>
 
-  <SiteFooter slot="footer" variant="compact">
-    Udant is an arm of Kaaldarshi, an information company.
-  </SiteFooter>
+  <ScrollRail items={rail} />
+
+  <SiteFooter slot="footer" />
 </Base>
 
 <style>
@@ -503,7 +523,7 @@ const pillars = [
     width: 100%;
     padding: 14px 16px;
     background: var(--ground);
-    border: 1px solid var(--hairline-bright);
+    border: 1px solid var(--field-border);
     color: var(--ink);
     font-family: var(--font-body);
     font-size: 15px;
@@ -526,6 +546,8 @@ const pillars = [
   }
 
   .access__mail {
+    max-width: 100%;
+    overflow-wrap: anywhere;
     font-family: var(--font-mono);
     font-size: clamp(15px, 1.5vw, 17px);
     color: var(--ink);
