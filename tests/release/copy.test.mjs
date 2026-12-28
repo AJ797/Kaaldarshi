@@ -33,7 +33,10 @@ const pillarOf = (slug) => frontmatter('services', slug).match(/pillar: "?([a-z-
 const BODIES = new Map([
   ...slugs('services').map((slug) => [`/solutions/${pillarOf(slug)}/${slug}`, { words: [600, 1200], query: query('services', slug), faqs: [3, 5] }]),
   ...slugs('pillars').map((slug) => [`/solutions/${slug}`, { words: [900, 1600], query: query('pillars', slug) }]),
-  ...slugs('insights').map((slug) => [`/insights/${slug}`, { words: [1500, 2600], query: query('insights', slug) }]),
+  ...slugs('insights').map((slug) => [
+    `/insights/${slug}`,
+    { words: [1500, 2600], query: query('insights', slug), ...(/\nfaqs:\n/.test(frontmatter('insights', slug)) && { faqs: [3, 5] }) },
+  ]),
   ...slugs('industries').map((slug) => [`/industries/${slug}`, { words: [900, 1600], query: query('industries', slug) }]),
   ['/solutions', { words: [350, 900], query: 'data and analytics services' }],
 ]);

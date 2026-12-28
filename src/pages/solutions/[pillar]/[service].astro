@@ -1,5 +1,5 @@
 ---
-import { getEntries, getEntry, render, type CollectionEntry } from 'astro:content';
+import { getCollection, getEntries, getEntry, render, type CollectionEntry } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import CtaBand from '../../../components/CtaBand.astro';
 import EngagementSteps from '../../../components/EngagementSteps.astro';
@@ -33,6 +33,10 @@ const pillar = await getEntry(data.pillar);
 const related = await getEntries(data.related);
 const industries = await getEntries(data.industries);
 const caseStudies = await getCaseStudies(service.id);
+/* Guides that name this service link back to it, so the link runs both ways. */
+const reading = (await getCollection('insights'))
+  .filter((insight) => insight.data.relatedServices.some(({ id }) => id === service.id))
+  .sort((a, b) => b.data.published.valueOf() - a.data.published.valueOf());
 
 const site = Astro.site!.href;
 const path = servicePath(service);
@@ -88,6 +92,20 @@ const crumbs = [
     data.faqs.length > 0 && (
       <HeadedSection id="questions" label="Questions" heading="Questions to ask first.">
         <Faq items={data.faqs} />
+      </HeadedSection>
+    )
+  }
+
+  {
+    reading.length > 0 && (
+      <HeadedSection id="reading" label="Reading" heading="Guides on this subject.">
+        <RowLinks
+          rows={reading.map((insight) => ({
+            path: `/insights/${insight.id}`,
+            name: insight.data.title,
+            summary: insight.data.description,
+          }))}
+        />
       </HeadedSection>
     )
   }

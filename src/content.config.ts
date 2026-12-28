@@ -58,6 +58,7 @@ const insights = defineCollection({
     ...page,
     published: z.coerce.date(),
     relatedServices: z.array(reference('services')).default([]),
+    faqs: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
   }),
 });
 

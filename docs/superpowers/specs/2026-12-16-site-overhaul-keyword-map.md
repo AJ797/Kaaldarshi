@@ -130,6 +130,11 @@ pages are built in wave 1 and earn rank as the pages beneath them accumulate.
 | `/insights/demand-forecasting-in-logistics` | demand forecasting in logistics | Guides + academic sources rank; a research-grounded guide fits. | N |
 | `/insights/erp-vs-crm` | ERP vs CRM | Comparison intent a service page cannot serve without diluting itself. | N |
 | `/insights/shipping-chokepoints` | shipping chokepoints | Evergreen explainer that bridges Udant to logistics buyers. | N |
+| `/insights/what-is-mlops` | what is mlops | Head term. Google Cloud, AWS, IBM, NVIDIA and Red Hat glossaries own it (SERP checked 2026-12-28); a deeper practical guide is the long route in. | **L** (leadership) |
+| `/insights/llmops-vs-mlops` | llmops vs mlops | Comparison guides from mid-sized specialists rank (IBM, Oracle, Atlan, ZenML); winnable with a clearer page. Also carries "what is LLMOps". | N |
+| `/insights/ml-model-monitoring` | ml model monitoring | Vendor guides rank (Evidently, Datadog, Snowflake, AWS ML lens). Carries model drift, data drift, concept drift. | N |
+| `/insights/llm-evaluation` | llm evaluation | Practitioner guides and preprints rank; application evaluation (not model leaderboards) is the gap. | N |
+| `/insights/etl-vs-elt` | etl vs elt | Broad informational demand; feeds the data pipelines service. | N |
 
 ## 6. Cannibalization decisions
 
@@ -141,6 +146,8 @@ pages are built in wave 1 and earn rank as the pages beneath them accumulate.
 | "predictive analytics": pillar `analytics-ai` vs service | The **service** page owns "predictive analytics services". The pillar owns the umbrella "advanced analytics and AI services". |
 | "supply chain risk": OI service vs Udant vs chokepoints guide | Service owns "supply chain risk monitoring" (buying intent); Udant owns "geopolitical risk monitoring" (platform intent); guide owns "shipping chokepoints" (learning intent). |
 | Machine learning vs MLOps | `analytics-ai/machine-learning` owns building models ("machine learning development services"); `platform-operations/mlops` owns running them in production ("MLOps services"). |
+| MLOps: service vs guides | `platform-operations/mlops` owns "MLOps services" (buying intent); `/insights/what-is-mlops` owns the definition and lifecycle; `/insights/ml-model-monitoring` owns drift and monitoring. The service keeps only a short definition and links to both. |
+| LLMOps: service vs guides | `platform-operations/llmops` owns "LLMOps services"; `/insights/llmops-vs-mlops` owns the comparison and "what is LLMOps"; `/insights/llm-evaluation` owns evaluation. |
 | Platform pillar vs managed operations | The pillar owns the umbrella "data platform services" and the BYOC definition; `managed-operations` owns "managed analytics services". |
 | "ERP implementation" vs "custom ERP development" | One page. Kaaldarshi builds in-house, so `custom-erp-development` owns "custom ERP development" and carries "ERP implementation" as supporting language. Same for CRM. |
 
