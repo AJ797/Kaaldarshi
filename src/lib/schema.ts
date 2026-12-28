@@ -8,7 +8,8 @@ import type { Paper } from './papers.ts';
 type Schema = Record<string, unknown>;
 
 const CONTEXT = 'https://schema.org';
-const AREA_SERVED = ['India', 'United States', 'European Union'];
+/* Where the work is focused so far. Not a limit, and the pages say so. */
+const AREA_SERVED = ['India', 'Middle East', 'United States', 'European Union'];
 
 const organizationRef = (site: string) => ({ '@id': absoluteUrl('/#organization', site) });
 

@@ -28,6 +28,12 @@ test('Udant and K Research link into the rest of the site', () => {
   assert.ok(main(page('/k-research').html).includes('href="/insights"'));
 });
 
+test('/about names the markets as current focus, not a limit', () => {
+  const copy = text(page('/about').html);
+  assert.match(copy, /India, the Middle East, the United States and Europe/);
+  assert.match(copy, /none of them is a limit/);
+});
+
 test('owner-written headings are unchanged', () => {
   assert.equal(h1(page('/').html), 'Our product is information.');
   assert.equal(h1(page('/udant').html), 'Institutional intelligence tooling, built for analysts.');

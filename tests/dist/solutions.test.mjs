@@ -24,7 +24,7 @@ for (const { path, pillar, h1: heading } of SERVICES) {
     const service = blocks.find((block) => block['@type'] === 'Service');
     assert.equal(service.serviceType, heading);
     assert.equal(service.description, attr(html, /<meta[^>]*name="description"[^>]*>/, 'content'));
-    assert.deepEqual(service.areaServed, ['India', 'United States', 'European Union']);
+    assert.deepEqual(service.areaServed, ['India', 'Middle East', 'United States', 'European Union']);
     const list = blocks.find((block) => block['@type'] === 'BreadcrumbList');
     assert.equal(list.itemListElement.length, 4);
   });

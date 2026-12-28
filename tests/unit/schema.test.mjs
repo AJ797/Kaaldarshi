@@ -68,7 +68,7 @@ test('serviceSchema names the provider and the markets served', () => {
   );
   assert.equal(service['@type'], 'Service');
   assert.equal(service.url, `${SITE}/solutions/platform-operations/mlops`);
-  assert.deepEqual(service.areaServed, ['India', 'United States', 'European Union']);
+  assert.deepEqual(service.areaServed, ['India', 'Middle East', 'United States', 'European Union']);
   assert.deepEqual(service.provider, ORG);
 });
 
