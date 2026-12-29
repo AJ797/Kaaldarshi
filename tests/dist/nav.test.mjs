@@ -18,6 +18,14 @@ for (const { path, html } of pages()) {
     }
   });
 
+  test(`${path} header puts Solutions, Udant, Logistics, Research in that order`, () => {
+    const header = between(html, /<header[^>]*class="site-head"/, '</header>');
+    const at = ['/solutions', '/udant', '/industries/logistics', '/k-research'].map((href) =>
+      header.indexOf(`href="${href}"`),
+    );
+    assert.ok(at.every((i, n) => i >= 0 && (n === 0 || i > at[n - 1])), `order was ${at.join(', ')}`);
+  });
+
   test(`${path} menus are buttons with a link to fall back on`, () => {
     for (const [button, panel] of [
       ['nav-solutions-btn', 'solutions-panel'],
