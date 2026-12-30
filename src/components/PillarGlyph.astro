@@ -1,0 +1,112 @@
+---
+/* One small schematic per pillar, drawn from the same parts as the mark: a
+   ring, ticks, a triangle, a dot. Static, and never a chart: nothing here
+   stands for data. The single signal element marks where the work happens. */
+interface Props {
+  pillar: string;
+  class?: string;
+}
+
+const { pillar, class: className } = Astro.props;
+
+const ticks = Array.from({ length: 24 }, (_, i) => {
+  const angle = (i / 24) * Math.PI * 2;
+  const inner = i % 6 === 0 ? 44 : 49;
+  return [60 + Math.cos(angle) * inner, 60 + Math.sin(angle) * inner, 60 + Math.cos(angle) * 54, 60 + Math.sin(angle) * 54]
+    .map((n) => Number(n.toFixed(2)));
+});
+---
+
+<svg class:list={['glyph', className]} viewBox="0 0 120 120" fill="none" aria-hidden="true" focusable="false">
+  {
+    pillar === 'data-engineering' && (
+      <>
+        <path d="M6 20H34L60 60M6 46H40L60 60M6 74H40L60 60M6 100H34L60 60" />
+        <path d="M66 60H114" />
+        <path d="M86 52V68M100 52V68" />
+        <circle class="glyph__dot" cx="60" cy="60" r="5" />
+      </>
+    )
+  }
+  {
+    pillar === 'business-systems' && (
+      <>
+        <path d="M14 14H54V54H14zM66 14H106V54H66zM14 66H54V106H14z" />
+        <path d="M54 34H66M34 54V66M86 54V66M54 86H66" />
+        <rect class="glyph__line" x="66" y="66" width="40" height="40" />
+        <circle class="glyph__dot" cx="86" cy="86" r="4" />
+      </>
+    )
+  }
+  {
+    pillar === 'analytics-ai' && (
+      <>
+        <path d="M8 8V112H112" />
+        <path d="M8 92C28 90 30 62 48 64S64 78 72 60" />
+        <path class="glyph__dash" d="M72 60C82 40 94 32 112 22M72 60C84 56 96 56 112 56" />
+        <path d="M72 14V112" />
+        <circle class="glyph__dot" cx="72" cy="60" r="5" />
+      </>
+    )
+  }
+  {
+    pillar === 'operational-intelligence' && (
+      <>
+        <circle cx="60" cy="60" r="54" />
+        {ticks.map(([x1, y1, x2, y2]) => <line x1={x1} y1={y1} x2={x2} y2={y2} />)}
+        <circle cx="60" cy="60" r="26" />
+        <path class="glyph__line" d="M60 60L93 27" />
+        <circle class="glyph__dot" cx="60" cy="60" r="5" />
+      </>
+    )
+  }
+  {
+    pillar === 'platform-operations' && (
+      <>
+        <path d="M60 8L112 36L60 64L8 36z" />
+        <path d="M8 60L60 88L112 60M8 84L60 112L112 84" />
+        <path class="glyph__line" d="M60 64V88" />
+        <circle class="glyph__dot" cx="60" cy="36" r="5" />
+      </>
+    )
+  }
+  {
+    pillar === 'strategy' && (
+      <>
+        <path d="M60 8L108 92H12z" />
+        <path d="M36 50H84M24 71H96" />
+        <path class="glyph__line" d="M60 92V64L48 50L60 30" />
+        <path d="M6 112H114" />
+        <circle class="glyph__dot" cx="60" cy="30" r="5" />
+      </>
+    )
+  }
+</svg>
+
+<style>
+  .glyph {
+    display: block;
+    width: 100%;
+    height: auto;
+    stroke: var(--tick);
+    stroke-width: 1;
+    overflow: visible;
+  }
+
+  .glyph :global(*) {
+    vector-effect: non-scaling-stroke;
+  }
+
+  .glyph__dash {
+    stroke-dasharray: 3 4;
+  }
+
+  .glyph__line {
+    stroke: var(--signal);
+  }
+
+  .glyph__dot {
+    fill: var(--signal);
+    stroke: none;
+  }
+</style>

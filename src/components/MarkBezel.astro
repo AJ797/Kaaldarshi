@@ -88,6 +88,12 @@ const ticks = Array.from({ length: COUNT }, (_, i) => {
     will-change: rotate;
   }
 
+  @media (prefers-reduced-motion: reduce) {
+    .markset__ring {
+      rotate: none;
+    }
+  }
+
   .markset :global(.markset__mark) {
     width: 84%;
     height: auto;

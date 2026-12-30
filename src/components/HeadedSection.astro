@@ -1,0 +1,20 @@
+---
+/* The site's standard ruled section: mono label, heading, content. */
+interface Props {
+  id?: string;
+  label: string;
+  heading: string;
+}
+
+const { id, label, heading } = Astro.props;
+---
+
+<section id={id} class="section">
+  <div class="wrap ruled reveal">
+    <div class="heads">
+      <span class="label">{label}</span>
+      <h2 class="t-h2">{heading}</h2>
+    </div>
+    <slot />
+  </div>
+</section>

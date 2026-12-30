@@ -1,0 +1,66 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import HeadedSection from '../../components/HeadedSection.astro';
+import PageHero from '../../components/PageHero.astro';
+import RowLinks from '../../components/RowLinks.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import { longDate } from '../../lib/dates';
+import { paperMonth, papers } from '../../lib/papers';
+import { breadcrumbSchema } from '../../lib/schema';
+
+const insights = (await getCollection('insights')).sort(
+  (a, b) =>
+    b.data.published.getTime() - a.data.published.getTime() ||
+    a.data.name.localeCompare(b.data.name)
+);
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Insights', path: '/insights' },
+];
+---
+
+<Base
+  ground="paper"
+  title="Insights | Kaaldarshi"
+  description="Working notes on data, forecasting, business systems and supply chains, written for the people who have to run the result."
+  schema={[breadcrumbSchema(crumbs, Astro.site!.href)]}
+>
+  <SiteHeader slot="header" />
+
+  <PageHero
+    title="Insights"
+    lede="Working notes on practical problems in operations and data, written for the people who have to run the result."
+    crumbs={crumbs}
+  />
+
+  <section class="section">
+    <div class="wrap">
+      <RowLinks
+        headingLevel="h2"
+        rows={insights.map(({ id, data }) => ({
+          path: `/insights/${id}`,
+          name: data.title,
+          summary: data.description,
+          note: longDate(data.published),
+        }))}
+      />
+    </div>
+  </section>
+
+  <HeadedSection id="research" label="Research" heading="The theory underneath is published too.">
+    <RowLinks
+      rows={[
+        {
+          path: '/k-research',
+          name: 'K Research',
+          summary: `${papers.length} papers so far, on information theory, learning architectures and cognitive systems.`,
+          note: `Latest: ${paperMonth(papers[0])}`,
+        },
+      ]}
+    />
+  </HeadedSection>
+
+  <SiteFooter slot="footer" />
+</Base>

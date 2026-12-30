@@ -2,7 +2,8 @@
 /* A live band, because that is the right motif for this company — but it
    carries only true statements. No invented telemetry, no fake counters.
    The track holds two identical runs and travels -50%, so the loop is
-   seamless; the duplicate is hidden from assistive tech. */
+   seamless; the duplicate is hidden from assistive tech. The script shows the
+   button only where the band moves. */
 
 interface TickerItem {
   text: string;
@@ -18,15 +19,18 @@ const {
   items = [
     { text: 'Kāladarśī', translit: true },
     { text: 'An information company' },
-    { text: 'Information you can act on' },
-    { text: 'Arm 01 · Udant' },
-    { text: 'Arm 02 · K Research' },
-    { text: 'Research, intelligence, software' },
+    { text: 'Custom ERP and CRM' },
+    { text: 'Data engineering' },
+    { text: 'Forecasting and machine learning' },
+    { text: 'Live operations' },
+    { text: 'Runs in your own cloud' },
+    { text: 'Udant' },
+    { text: 'K Research' },
   ],
 } = Astro.props;
 ---
 
-<div class="ticker">
+<div class="ticker" data-ticker>
   <div class="ticker__track">
     <div class="ticker__run">
       {
@@ -57,4 +61,7 @@ const {
       }
     </div>
   </div>
+  <button type="button" class="ticker__toggle" hidden>
+    <span data-ticker-verb>Pause</span><span class="vh"> the moving text</span>
+  </button>
 </div>

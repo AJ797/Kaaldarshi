@@ -1,0 +1,242 @@
+---
+import Base from '../../layouts/Base.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import EngagementSteps from '../../components/EngagementSteps.astro';
+import HeadedSection from '../../components/HeadedSection.astro';
+import PageHero from '../../components/PageHero.astro';
+import PillarGlyph from '../../components/PillarGlyph.astro';
+import Prose from '../../components/Prose.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import { breadcrumbSchema } from '../../lib/schema';
+import { getSolutions, pillarPath, servicePath } from '../../lib/solutions';
+
+const solutions = await getSolutions();
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Solutions', path: '/solutions' },
+];
+---
+
+<Base
+  title="Data and Analytics Services | Kaaldarshi"
+  description="Data and analytics services for engineering teams and operators: MLOps, LLMOps, data engineering, forecasting, live monitoring and custom systems."
+  schema={[breadcrumbSchema(crumbs, Astro.site!.href)]}
+>
+  <SiteHeader slot="header" />
+
+  <PageHero
+    title="Data and analytics services"
+    lede="We design, build and run the systems a company works from: the data underneath, the software on top, and the analysis that tells people what to do next."
+    crumbs={crumbs}
+  />
+
+  <section id="pillars" class="section">
+    <div class="wrap pillars">
+      {
+        solutions.map(({ pillar, services }) => (
+          <article class="pillar reveal">
+            <div class="pillar__glyph">
+              <PillarGlyph pillar={pillar.id} />
+            </div>
+            <div>
+              <h2 class="pillar__name">
+                <a href={pillarPath(pillar)}>{pillar.data.name}</a>
+              </h2>
+              <p class="pillar__summary">{pillar.data.summary}</p>
+            </div>
+            <ul class="pillar__services">
+              {services.map((service) => (
+                <li>
+                  <a href={servicePath(service)}>{service.data.name}</a>
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section id="about-solutions" class="section">
+    <div class="wrap reveal">
+      <Prose>
+        <p>
+          Solutions is the engineering practice inside Kaaldarshi. Our data and analytics services
+          cover the full path from raw records and live model outputs to production decisions, built
+          to run inside your own cloud account with clean documentation and handoff.
+        </p>
+
+        <h2>Two kinds of teams we build for</h2>
+        <ul>
+          <li>
+            <strong>Engineering and AI teams.</strong> Series A to C SaaS, fintech, vertical-AI and
+            enterprise engineering groups that already have models, LLM workflows or cloud data
+            stacks in production, and need surgical help hardening
+            <a href="/solutions/platform-operations">MLOps and LLMOps</a>, evaluation harnesses,
+            event pipelines or data architecture without pulling product engineers off the roadmap.
+          </li>
+          <li>
+            <strong>Mid-market operators.</strong> Distributors, manufacturers, service businesses
+            and <a href="/industries/logistics">logistics</a> operators replacing fragmented
+            spreadsheets, disconnected <a href="/solutions/business-systems">ERP and CRM</a> tools,
+            and delayed reporting with unified data models, forecasting and live exception views.
+          </li>
+        </ul>
+
+        <h2>Where to start</h2>
+        <p>
+          Start from what is breaking, and the scope gets clear quickly.
+        </p>
+        <ul>
+          <li>
+            <strong>An LLM workflow or ML model is in production, and costs, latency or silent
+            regressions are climbing.</strong> Begin with
+            <a href="/solutions/platform-operations">platform and operations</a> for a fixed-scope
+            audit or hardening sprint.
+          </li>
+          <li>
+            <strong>Two reports disagree and nobody can say which is right.</strong> That is usually
+            a question about definitions before it is one about software. Begin with
+            <a href="/solutions/data-engineering/data-modeling">data modeling</a>.
+          </li>
+          <li>
+            <strong>People retype the same order into three screens.</strong> Either the systems need
+            <a href="/solutions/data-engineering/systems-integration">joining up</a>, or one of them
+            needs <a href="/solutions/business-systems">replacing with something that fits</a>.
+          </li>
+          <li>
+            <strong>You find out on Friday what went wrong on Tuesday.</strong> Look at
+            <a href="/solutions/operational-intelligence">operational intelligence</a>.
+          </li>
+          <li>
+            <strong>Stock, staffing, credit or pricing is planned on instinct.</strong>
+            <a href="/solutions/analytics-ai/demand-forecasting">Demand forecasting</a> and
+            <a href="/solutions/analytics-ai/predictive-analytics">predictive analytics</a> test that
+            instinct against a measurable baseline.
+          </li>
+          <li>
+            <strong>You are not sure which of these it is.</strong> Start with a two-week
+            <a href="/solutions/strategy/data-audit">data or AI readiness audit</a> before committing
+            to a build.
+          </li>
+        </ul>
+
+        <h2>Standard tooling, clean handoff</h2>
+        <p>
+          Everything runs in your own cloud account, where your data and infrastructure belong. For
+          data platforms, pipelines, MLOps and LLMOps, we build on standard, inspectable open-source
+          and cloud-native tooling so your own engineers can read, own and extend the stack with zero
+          proprietary lock-in. Where off-the-shelf operational software fails to fit, our
+          <a href="/solutions/business-systems">business systems</a> practice builds custom internal
+          software tailored to the workflow.
+        </p>
+        <p>
+          Engagements are modular: a two-week fixed-scope audit, a four-to-eight week production
+          build and handoff sprint, and an optional ongoing operations retainer if you want the
+          engineers who built the system to keep running it.
+        </p>
+
+        <h2>What sits behind it</h2>
+        <p>
+          Two other parts of Kaaldarshi sit beside this practice. <a href="/udant">Udant</a> is our
+          live global intelligence and forecasting platform for analysts, and
+          <a href="/k-research">K Research</a> publishes the underlying theory on information,
+          learning architectures and cognitive systems openly where the work allows.
+        </p>
+      </Prose>
+    </div>
+  </section>
+
+  <HeadedSection id="engagement" label="How it runs" heading="Start small. Build to hand off, or stay on to run it.">
+    <EngagementSteps />
+  </HeadedSection>
+
+  <CtaBand />
+
+  <SiteFooter slot="footer" />
+</Base>
+
+<style>
+  .pillar {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr);
+    gap: 24px 32px;
+    padding-block: 44px;
+    border-top: 1px solid var(--hairline);
+  }
+
+  .pillar:last-child {
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .pillar__name {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(26px, 2.8vw, 38px);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+  }
+
+  .pillar__name a {
+    color: var(--ink);
+    text-decoration: none;
+    transition: color var(--quick) ease-out;
+  }
+
+  .pillar__name a:hover {
+    color: var(--signal-ink);
+  }
+
+  .pillar__summary {
+    margin: 16px 0 0;
+    max-width: 46ch;
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--ink-2);
+  }
+
+  .pillar__services {
+    grid-column: 1 / -1;
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pillar__services a {
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+    font-size: 15px;
+    color: var(--ink-2);
+    text-decoration: none;
+    transition: color var(--quick) ease-out;
+  }
+
+  .pillar__services a:hover {
+    color: var(--ink);
+  }
+
+  @media (min-width: 620px) {
+    .pillar__services {
+      grid-column: 2;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 24px;
+    }
+  }
+
+  @media (min-width: 980px) {
+    .pillar {
+      grid-template-columns: 112px minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: 56px;
+      padding-block: 56px;
+    }
+
+    .pillar__services {
+      grid-column: 3;
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
