@@ -1,6 +1,6 @@
 ---
 import Mark from './Mark.astro';
-import { CONTACT_EMAIL } from '../lib/site';
+import { CONTACT_EMAIL, LEGAL_NAME } from '../lib/site';
 import { getPillars, pillarPath } from '../lib/solutions';
 
 interface Props {
@@ -46,7 +46,9 @@ const groups = [
         knows into what it should do next, backed by open research into information and inference.
       </p>
       <a class="foot-mail" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
-      {corporate && <p class="legal">© Kaaldarshi Pvt Ltd · Est. 2026</p>}
+      <p class="legal">
+        © Kaaldarshi Systems{corporate && ` · ${LEGAL_NAME}`}
+      </p>
     </div>
 
     <nav id="site-footer-nav" class="site-foot__nav" aria-label="Footer">

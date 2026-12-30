@@ -13,10 +13,12 @@ test('the hero keeps the owner’s words', () => {
   assert.ok(text(section('top')).includes('An information company'));
 });
 
-test('the hero counts and names the three arms', () => {
-  const facts = text(section('top').match(/<dl[\s\S]*<\/dl>/)[0]);
-  assert.match(facts, /Arms 03/);
-  assert.match(facts, /Solutions · Udant · K Research/);
+test('the hero links the three arms without vanity counters', () => {
+  const index = text(section('top').match(/<nav[^>]*class="pillar-index"[\s\S]*?<\/nav>/)[0]);
+  assert.match(index, /Systems & AI Engineering/);
+  assert.match(index, /Udant/);
+  assert.match(index, /K Research/);
+  assert.doesNotMatch(section('top'), /<dl/);
 });
 
 test('sections follow the agreed order', () => {
@@ -25,8 +27,7 @@ test('sections follow the agreed order', () => {
     'top',
     'what-we-do',
     'solutions',
-    'operations',
-    'about',
+    'tracks',
     'approach',
     'research',
     'contact',
@@ -43,10 +44,10 @@ test('every pillar is one click away', () => {
   for (const { path } of PILLARS) assert.ok(section('solutions').includes(`href="${path}"`), path);
 });
 
-test('the domain list stays flat: four equal items', () => {
-  const list = section('about').match(/<ul[^>]*class="domains[\s\S]*?<\/ul>/)[0];
-  assert.equal([...list.matchAll(/<li[^>]*>/g)].length, 4);
-  assert.equal(new Set([...list.matchAll(/<li([^>]*)>/g)].map(([, attrs]) => attrs)).size, 1);
+test('two tracks sit side by side without a marquee', () => {
+  assert.doesNotMatch(main, /data-ticker/);
+  assert.ok(text(section('tracks')).includes('Production AI & Data Infrastructure'));
+  assert.ok(text(section('tracks')).includes('Operational & Supply-Chain Systems'));
 });
 
 test('no single client type is headlined', () => {

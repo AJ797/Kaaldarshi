@@ -18,9 +18,9 @@ for (const { path, html } of pages()) {
     }
   });
 
-  test(`${path} header puts Solutions, Udant, Logistics, Research in that order`, () => {
+  test(`${path} header puts Solutions, Udant, Research, Insights, About, Contact in order`, () => {
     const header = between(html, /<header[^>]*class="site-head"/, '</header>');
-    const at = ['/solutions', '/udant', '/industries/logistics', '/k-research'].map((href) =>
+    const at = ['/solutions', '/udant', '/k-research', '/insights', '/about', '/contact'].map((href) =>
       header.indexOf(`href="${href}"`),
     );
     assert.ok(at.every((i, n) => i >= 0 && (n === 0 || i > at[n - 1])), `order was ${at.join(', ')}`);
@@ -47,9 +47,10 @@ for (const { path, html } of pages()) {
     }
   });
 
-  test(`${path} ${path === '/' ? 'carries' : 'leaves out'} the corporate line`, () => {
-    const line = '© Kaaldarshi Pvt Ltd · Est. 2026';
-    assert.equal(text(html).includes(line), path === '/');
-    assert.equal(/Est\. 2026|Pvt Ltd/.test(text(html)), path === '/');
+  test(`${path} carries the brand copyright and accurate OPC legal name where required`, () => {
+    const copy = text(html);
+    assert.ok(copy.includes('© Kaaldarshi Systems'));
+    assert.doesNotMatch(copy, /Kaaldarshi Pvt Ltd/);
+    assert.equal(copy.includes('Kaaldarshi (OPC) Private Limited'), path === '/' || path === '/privacy');
   });
 }

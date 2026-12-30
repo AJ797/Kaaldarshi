@@ -63,11 +63,11 @@ Documents can also carry instructions of their own. An incoming email that tells
 
 Where the model runs, and whether any text leaves your environment to reach it, is decided with you before private records are involved. Traces contain private text as well, so they need the same care and an agreed date for deletion.
 
-## What it costs
+## What it costs and how fast it runs
 
-Most models are priced by the amount of text they read and write. A long document sent in full, with a long conversation behind it, gets expensive in a way that is invisible on the screen.
+Most models are priced by the amount of text they read and write, and multi-agent or RAG workflows multiply both cost and latency quickly. A long document sent in full, with unpruned retrieval chunks and silent retries across chained tool calls, drives up inference bills and tail latency in ways that stay invisible until the monthly invoice arrives.
 
-We measure cost by task, because “what does it cost to read one invoice” can be compared with something. The remedies are mostly plain. Send less text, use a smaller model for the easy steps, and write ordinary code for anything ordinary code can do. Spending limits and alerts sit on top of that.
+We measure cost and latency by task and by step, because “what does it cost to classify one support ticket or extract one contract” can be compared against a budget. The remedies are plain engineering: tighten retrieval, route easy steps to smaller models, cache deterministic lookups, bound agent retry loops and write ordinary code for anything ordinary code can do. Spending limits, rate caps and latency alerts sit on top of that.
 
 ## Where a person decides
 
@@ -87,6 +87,8 @@ Often the best design gives the language model one small job. It reads the messy
 
 ## How an engagement runs
 
-The pilot takes one task and one team. The evaluation set is written before the assistant is, and the two are then worked on together for a few months with the people who will use the result. The pilot may show that the task is a poor fit, and that is a legitimate way for it to end.
+LLMOps is most often bought as a standalone engagement by Series A to C SaaS, fintech and vertical-AI teams that already have a RAG pipeline, copilot or agent workflow in production and need it hardened without pulling product engineers off the roadmap.
 
-If it goes further, it is rolled out to more people, frequently inside a piece of [custom software](/solutions/business-systems/custom-software) your staff already have open. LLM deployment and monitoring then become part of operating it for the contract term: reading traces, adding hard cases to the evaluation set, and testing proposed changes. What is reviewed, by whom and how it is reported to you are set out in the contract.
+- **2-Week LLMOps Audit.** We trace your live prompts, retrieval paths, tool calls, permission boundaries and inference bills in your own cloud account. You get a written breakdown of where accuracy drops, where latency and token spend concentrate, and what to fix first.
+- **4–6 Week Hardening & Eval Sprint.** We implement versioned evaluation harnesses, end-to-end tracing, prompt-injection and access controls, cost caps and CI/CD release gates using standard, inspectable open-source and cloud-native tooling, with clean handoff to your engineering team.
+- **Optional Fractional Ops Retainer.** Ongoing trace review, evaluation expansion, model-swap testing and LLM deployment and monitoring for teams that want specialist support without a full-time hire.

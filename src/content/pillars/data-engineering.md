@@ -2,7 +2,7 @@
 name: "Data Engineering"
 title: "Data engineering services"
 seoTitle: "Data Engineering Services | Kaaldarshi"
-description: "Data engineering services: data models, pipelines, integrations and platform modernization, built in-house and run in your own cloud account."
+description: "Data engineering services: data models, event pipelines, integrations and platform modernization on standard cloud-native tooling in your own cloud."
 primaryQuery: "data engineering services"
 order: 1
 summary: "Models, pipelines and integrations that give the business one set of numbers it can work from."
@@ -38,7 +38,7 @@ They have different causes. The first is a disagreement about meaning, the secon
 
 ### Moving data and checking it
 
-[Data pipelines](/solutions/data-engineering/data-pipelines) bring records from your systems into one place, on a schedule or as events happen. They test what they carry, hold back what looks wrong, and tell someone when an expected feed does not arrive. Anything that depends on history, from a weekly report to a machine learning model, is fed this way.
+[Data pipelines](/solutions/data-engineering/data-pipelines) bring records from your applications, product events and operational systems into one place, on a schedule or as real-time streams. They test what they carry, hold back what looks wrong, and alert someone when an expected feed drops or a schema shifts. Anything that depends on reliable history, from multi-tenant SaaS analytics and usage billing reconciliation to ML feature stores and weekly financial reports, is fed this way.
 
 ### Joining the systems you are keeping
 
@@ -67,22 +67,24 @@ We would be wary of any plan that begins by gathering all the company’s data i
 
 ## How the work runs
 
-A pilot comes first and lasts a few months. It covers one decision and the systems behind it, using your real records. At the end there is something working that people can check against what they had before, along with a frank account of the state of your data. Some of it may be worse than you hoped, and it is better to know.
+We structure data engineering around concrete deliverables and clean handoff, rather than open-ended multi-year lock-in.
 
-If you go on to a full deployment, we extend the work in stages, each with its own use. Contracts run from one year to five or more, and the team that built the system keeps running it throughout. Sources change, suppliers alter file formats, and somebody has to be watching. Support arrangements and response times are agreed with you and written into the contract.
+- **2-Week Architecture & Data Audit.** We inspect your live pipelines, warehouse schemas, event streams and cloud spend in your own environment. You receive a written diagnostic and a prioritized engineering plan.
+- **4–8 Week Production Build & Handoff.** We implement the highest-impact slice first: a shared data model, an event-streaming pipeline, a feature store or a staged platform migration, running against your real records. Every transformation, schema check and infrastructure definition is written as versioned code on standard, inspectable open-source and cloud-native tooling in your own cloud account.
+- **Optional Ongoing Operations Retainer.** When your team wants to own the stack after handoff, we hand over clean documentation and runbooks and step back. When you prefer ongoing monitoring, schema upkeep and pipeline extensions, we stay on retainer.
 
-We build almost everything in-house, and it is deployed in your own cloud account. Your records stay in your environment, and few outside products sit between you and them. The transformations and checks are written as code and versioned, so when someone asks how a figure was reached, there is an answer to read.
-
-We work remotely by default and come on site when the job needs it, for instance to connect equipment on a factory floor.
+Your records stay in your VPC, and no proprietary middleware sits between your engineers and the stack. We work remotely by default and come on site when the architecture calls for it.
 
 ## What it makes possible
 
-Once the records agree, other work becomes shorter. [Business intelligence](/solutions/analytics-ai/business-intelligence) can be built on definitions that already exist. [Demand forecasting](/solutions/analytics-ai/demand-forecasting) has a history it can learn from. If you later replace an operational system, the new one starts with a clean list of customers and products.
+Once the records agree, other work becomes shorter. [Business intelligence](/solutions/analytics-ai/business-intelligence) can be built on definitions that already exist. [Demand forecasting](/solutions/analytics-ai/demand-forecasting) and ML feature stores have clean, versioned history to learn from. Usage billing reconciles against product telemetry without manual fixes.
 
-You do not need to commit to any of that now. Good data engineering should be worth paying for on the strength of the first decision it improves.
+You do not need to commit to any of that now. Good data engineering should be worth paying for on the strength of the first decision or bottleneck it removes.
 
 ## Who it is for
 
-Mid-sized companies with several systems and no large data team. A manufacturer with separate software for planning, purchasing and quality. A retailer whose stores and website keep different stock figures. A utility whose field readings arrive in one format and whose billing expects another. A distributor grown by acquisition, with a different way of recording a sale in each part.
+First, lean engineering teams at Series A to C SaaS, fintech and vertical-AI companies facing high-stakes data architecture work: event streaming, multi-tenant customer analytics, billing and usage reconciliation, ML feature stores or warehouse migrations that product engineers should not be pulled away to build from scratch. We augment your team, ship production infrastructure on standard tooling and hand it over cleanly.
 
-If one application runs your whole business and its reports answer your questions, you do not need this yet. If you already have a capable data team that is short of hands, hiring may serve you better than a contract with us. We are a better fit when you want someone to build the system and then stay to run it.
+Second, mid-sized operators with several disconnected systems and no large data team: a distributor grown by acquisition, a retailer whose stores and website keep different stock figures, or a manufacturer with separate software for planning, purchasing and quality.
+
+If one application runs your whole business and its built-in reports answer your questions, you do not need this yet. If you have a specific architecture bottleneck and want it solved cleanly in your own cloud account, start with a two-week audit or a focused build sprint.

@@ -4,7 +4,7 @@ import PageHero from '../components/PageHero.astro';
 import Prose from '../components/Prose.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import SiteHeader from '../components/SiteHeader.astro';
-import { CONTACT_EMAIL } from '../lib/site';
+import { CONTACT_EMAIL, LEGAL_NAME } from '../lib/site';
 ---
 
 <Base
@@ -14,7 +14,7 @@ import { CONTACT_EMAIL } from '../lib/site';
   <SiteHeader slot="header" />
 
   <PageHero
-    kicker="Last updated 16 December 2026"
+    kicker="Last updated 30 December 2026"
     title="Privacy"
     lede="This site collects what you type into its forms, and uses it to reply to you. This page covers the details."
   />
@@ -23,7 +23,7 @@ import { CONTACT_EMAIL } from '../lib/site';
     <div class="wrap">
       <Prose>
         <p>
-          Kaaldarshi decides how the information you send is used, and is responsible for it. This
+          {LEGAL_NAME} decides how the information you send is used, and is responsible for it. This
           page applies to kaaldarshi.systems. Work done for clients is covered by the contract for
           that work.
         </p>

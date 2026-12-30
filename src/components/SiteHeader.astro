@@ -14,7 +14,6 @@ const solutions = await getSolutions();
 
 const links = [
   { href: '/udant', label: 'Udant' },
-  { href: '/industries/logistics', label: 'Logistics' },
   { href: '/k-research', label: 'Research' },
   { href: '/insights', label: 'Insights' },
   { href: '/about', label: 'About' },
@@ -78,9 +77,15 @@ const current = (href: string) => (here === href ? 'page' : isCurrent(href) ? 't
               </div>
             ))
           }
-          <a class="solutions-panel__all" href="/solutions">
-            All solutions <span aria-hidden="true">→</span>
-          </a>
+          <div class="solutions-panel__foot">
+            <a class="solutions-panel__all" href="/solutions">
+              All solutions <span aria-hidden="true">→</span>
+            </a>
+            <div class="solutions-panel__industries">
+              <span class="label label--sm">Industries</span>
+              <a href="/industries/logistics">Logistics</a>
+            </div>
+          </div>
         </div>
       </div>
       {
@@ -127,6 +132,17 @@ const current = (href: string) => (here === href ? 'page' : isCurrent(href) ? 't
             </details>
           ))
         }
+        <details>
+          <summary>
+            Industries
+            <span class="chevron" aria-hidden="true" />
+          </summary>
+          <ul>
+            <li>
+              <a href="/industries/logistics">Logistics</a>
+            </li>
+          </ul>
+        </details>
       </div>
       {
         links.map(({ href, label }) => (
@@ -333,12 +349,40 @@ const current = (href: string) => (here === href ? 'page' : isCurrent(href) ? 't
     color: var(--ink);
   }
 
-  .solutions-panel__all {
+  .solutions-panel__foot {
     grid-column: 1 / -1;
-    gap: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 32px;
     padding-block-start: 22px;
     border-top: 1px solid var(--hairline);
+  }
+
+  .solutions-panel__all {
+    gap: 10px;
     color: var(--ink);
+  }
+
+  .solutions-panel__industries {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .solutions-panel__industries a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 30px;
+    font-size: 14px;
+    color: var(--ink-2);
+    text-decoration: none;
+    transition: color var(--quick) ease-out;
+  }
+
+  .solutions-panel__industries a:hover {
+    color: var(--signal-ink);
   }
 
   /* --- small-screen menu --- */

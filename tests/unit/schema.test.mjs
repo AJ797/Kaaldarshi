@@ -28,7 +28,7 @@ test('organizationSchema identifies the company', () => {
   assert.equal(org.name, 'Kaaldarshi');
   assert.equal(org.url, `${SITE}/`);
   assert.equal(org.logo, `${SITE}/logo.png`);
-  assert.equal(org.email, 'ariet@kaaldarshi.systems');
+  assert.equal(org.email, 'contact@kaaldarshi.systems');
 });
 
 test('websiteSchema is published by the organization', () => {

@@ -9,13 +9,6 @@ const css = readdirSync(DIST, { recursive: true })
   .map((name) => readFileSync(join(DIST, String(name)), 'utf8'))
   .join('\n');
 
-test('the moving band on the home page can be paused', () => {
-  const ticker = page('/').html.match(/<div class="ticker"[\s\S]*?<\/button>/)?.[0] ?? '';
-  assert.match(ticker, /<button[^>]*type="button"[^>]*class="ticker__toggle"[^>]*\shidden/);
-  assert.match(text(ticker), /Pause/);
-  assert.match(css, /\.ticker\.is-paused \.ticker__track\s*\{[^}]*animation-play-state:\s*paused/);
-});
-
 test('printing shows content that has not been scrolled to', () => {
   const print = css.slice(css.indexOf('@media print'));
   assert.ok(css.includes('@media print'));
@@ -56,7 +49,7 @@ test('/contact loads the script that pre-selects a need', () => {
 
 test('the home page sections have headings', () => {
   const { html } = page('/');
-  for (const id of ['operations', 'approach']) {
+  for (const id of ['tracks', 'approach']) {
     assert.match(html, new RegExp(`<section[^>]*id="${id}"(?:(?!</section>)[\\s\\S])*<h2`), id);
   }
 });

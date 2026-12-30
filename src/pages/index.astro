@@ -5,10 +5,8 @@ import HeadedSection from '../components/HeadedSection.astro';
 import PillarGlyph from '../components/PillarGlyph.astro';
 import RowLinks from '../components/RowLinks.astro';
 import ScrollRail from '../components/ScrollRail.astro';
-import SectionRail from '../components/SectionRail.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import SiteHeader from '../components/SiteHeader.astro';
-import Ticker from '../components/Ticker.astro';
 import { paperMonth, papers } from '../lib/papers';
 import { getPillars, pillarPath } from '../lib/solutions';
 
@@ -18,32 +16,21 @@ const rail = [
   { id: 'top', label: 'Our product is information' },
   { id: 'what-we-do', label: 'What we do' },
   { id: 'solutions', label: 'Solutions' },
-  { id: 'operations', label: 'Operations' },
-  { id: 'about', label: 'About' },
+  { id: 'tracks', label: 'Two tracks' },
   { id: 'approach', label: 'Approach' },
   { id: 'research', label: 'Research' },
 ];
 
-/* Deliberately flat: four items, identical treatment, no featured entry.
-   A reader should absorb "they do this everywhere", not "intelligence plus
-   some other stuff". Do not turn this into a hero item plus three others. */
-const domains = [
-  'A corridor under pressure',
-  'A codebase carrying a flaw nobody has found yet',
-  'A market quietly repricing risk',
-  'A terrain that has not been surveyed',
-];
-
 const approach = [
   'Answers carry their evidence and their limits. You should be able to check the work, and to see where it stops.',
-  'We build for the person who has to act on the result, not file it.',
+  'We build on standard, inspectable open-source and cloud-native tooling in your own cloud account, with clean handoff.',
   'The theory underneath is open by default. Where something is withheld, we say that it is withheld.',
 ];
 ---
 
 <Base
   title="Kaaldarshi — Data Systems, Analytics and Intelligence"
-  description="Kaaldarshi builds and runs data systems for businesses: custom ERP and CRM, data engineering, forecasting and live operations, backed by open research."
+  description="Kaaldarshi builds production data, AI infrastructure and operational software, alongside Udant and open research in information and inference."
 >
   <SiteHeader slot="header" />
 
@@ -60,34 +47,26 @@ const approach = [
       <h1 class="t-display hero__title">Our product is information.</h1>
 
       <p class="t-lede hero__lede">
-        Information that aids decisions. We build systems that work out what a
-        problem is telling you, and what to do about it.
+        Information that aids decisions. We build production data, AI
+        infrastructure and operational systems that work out what a problem is
+        telling you, and what to do about it.
       </p>
 
-      <dl class="facts stagger">
-        <div>
-          <dt class="label">Arms</dt>
-          <dd>03</dd>
-        </div>
-        <div>
-          <dt class="label">They are</dt>
-          <dd class="facts__wide">Solutions · Udant · K Research</dd>
-        </div>
-        <div>
-          <dt class="label">Papers published</dt>
-          <dd>{String(papers.length).padStart(2, '0')}</dd>
-        </div>
-      </dl>
+      <nav class="pillar-index" aria-label="Three arms">
+        <a href="/solutions">Systems &amp; AI Engineering</a>
+        <span class="pillar-index__sep" aria-hidden="true">·</span>
+        <a href="/udant">Udant</a>
+        <span class="pillar-index__sep" aria-hidden="true">·</span>
+        <a href="/k-research">K Research</a>
+      </nav>
     </div>
   </section>
 
-  <Ticker />
-
   <section id="what-we-do" class="section">
-    <div class="wrap reveal">
+    <div class="wrap ruled reveal">
       <div class="heads">
         <span class="label">What we do</span>
-        <h2 class="t-h2">We build it, we run it, and we study why it works.</h2>
+        <h2 class="t-h2">We build it, we harden it, and we study why it works.</h2>
       </div>
 
       <div class="arms">
@@ -95,12 +74,12 @@ const approach = [
           <div>
             <h3 class="arm__name arm__name--lead">Solutions</h3>
             <p class="arm__line">
-              Data systems and business software, built for one company at a time.
+              Production data, AI infrastructure and operational software, deployed in your own cloud.
             </p>
             <p class="arm__body">
-              ERP and CRM that fit the way you already work. The data underneath them, put in order.
-              Forecasts and live views on top. All of it runs in your own cloud account, and the team
-              that built it keeps it running.
+              MLOps and LLMOps hardening, data pipelines and modeling, forecasting, live monitoring,
+              and custom operational software where off-the-shelf tools break down. Built on standard,
+              inspectable tooling with clean handoff, or operated on retainer.
             </p>
             <span class="arm__go">
               See what we build <span class="arm__arrow" aria-hidden="true">→</span>
@@ -114,7 +93,7 @@ const approach = [
         <a class="panel arm" href="/udant">
           <div>
             <h3 class="arm__name">Udant</h3>
-            <p class="arm__line">Institutional intelligence tooling, built for analysts.</p>
+            <p class="arm__line">Live global intelligence and calibrated forecasting, built for analysts.</p>
             <p class="arm__body">
               Our own platform: a live, structured model of the entities, corridors, institutions and
               events that move the world, open to your questions.
@@ -167,104 +146,46 @@ const approach = [
     </div>
   </section>
 
-  <section id="operations" class="section">
+  <section id="tracks" class="section">
     <div class="wrap ruled reveal">
-      <span class="label operations__label">Built for operations</span>
+      <span class="label tracks__label">Where we work</span>
 
-      <h2 class="t-statement operations__claim">
-        We build your operational data systems. Our own intelligence platform watches the outside
-        world they depend on.
+      <h2 class="t-statement tracks__claim">
+        Two tracks. One engineering standard.
       </h2>
 
-      <div class="views">
-        <div class="view">
-          <p class="label">Inside</p>
-          <h3 class="view__name">What your own systems know</h3>
-          <ul class="view__list">
-            <li>Orders, stock and what is on hand</li>
-            <li>Labor, equipment and capacity</li>
-            <li>What each customer really costs</li>
-            <li>What went wrong, and how often</li>
-          </ul>
-        </div>
-        <div class="view">
-          <p class="label">Outside</p>
-          <h3 class="view__name">What they cannot see</h3>
-          <ul class="view__list">
-            <li>Routes, ports and chokepoints</li>
-            <li>Suppliers and where they sit</li>
-            <li>Rules about to change</li>
-            <li>Prices already moving</li>
-          </ul>
-        </div>
-        <div class="view view--joined">
-          <p class="label label--signal">Together</p>
-          <h3 class="view__name">What to do about it this week</h3>
-          <p class="view__body">
-            Which orders are exposed. What to move, who to call, and how long there is to decide. It matters most where small delays get expensive quickly. Logistics is one example.
+      <div class="tracks">
+        <div class="track">
+          <p class="label label--signal">Track 01</p>
+          <h3 class="track__name">Production AI &amp; Data Infrastructure</h3>
+          <p class="track__body">
+            For engineering and AI teams hardening fragile LLM workflows, ML pipelines and cloud
+            data platforms without burning product-engineering cycles.
           </p>
+          <ul class="track__list">
+            <li>LLMOps evaluation harnesses, tracing and inference cost control</li>
+            <li>MLOps versioning, shadow releases and drift monitoring</li>
+            <li>Event streaming, feature stores and cloud data migrations</li>
+            <li>Fixed-scope 2-week audits and 4–6 week hardening sprints</li>
+          </ul>
+          <a class="link-ink" href="/solutions/platform-operations">Explore Platform &amp; Operations</a>
+        </div>
+
+        <div class="track track--raised">
+          <p class="label">Track 02</p>
+          <h3 class="track__name">Operational &amp; Supply-Chain Systems</h3>
+          <p class="track__body">
+            For mid-market operators replacing fragmented spreadsheets, disconnected ERPs and
+            delayed reporting with systems built for live decisions.
+          </p>
+          <ul class="track__list">
+            <li>Unified operational data models, BI and demand forecasting</li>
+            <li>Live exception monitoring, KPI systems and anomaly detection</li>
+            <li>External corridor, port and geopolitical risk feeds joined to open orders</li>
+            <li>Custom ERP, CRM and internal operational software</li>
+          </ul>
           <a class="link-ink" href="/industries/logistics">How it works in logistics</a>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="about" class="section about">
-    <div class="wrap ruled railed reveal">
-      <SectionRail index="05" label="About" />
-
-      <div class="railed-body">
-        <h2 class="t-h2 about__title">A problem-solving company. Information is the material.</h2>
-
-        <p class="t-body about__p">
-          Most systems stop at reporting. They tell you what is there, accurately and on time, and
-          hand the hard part back to you. The hard part is what follows from it: what this state of
-          affairs implies, what it rules out, and what is worth doing next.
-        </p>
-
-        <div class="terms">
-          <div class="term">
-            <span class="term__name">Reported</span>
-            <span class="label term__gloss-label">
-              <span class="translit" lang="sa-Latn">pratyakṣa</span>
-            </span>
-            <p class="term__gloss">What a system can observe directly.</p>
-            <p class="term__foot">Where most tools stop</p>
-          </div>
-
-          <span class="terms__arrow" aria-hidden="true">
-            <span class="terms__line"></span>
-          </span>
-
-          <div class="term term--signal">
-            <span class="term__name">Inferred</span>
-            <span class="label label--signal term__gloss-label">
-              <span class="translit" lang="sa-Latn">anumāna</span>
-            </span>
-            <p class="term__gloss">What validly follows from it.</p>
-            <p class="term__foot term__foot--signal">Where we work</p>
-          </div>
-        </div>
-
-        <p class="t-body about__p">
-          That second step is the same job, whatever the subject.
-        </p>
-
-        <ul class="domains stagger">
-          {
-            domains.map((domain, i) => (
-              <li>
-                <span class="mono domains__num">{String(i + 1).padStart(2, '0')}</span>
-                <span class="domains__text">{domain}</span>
-              </li>
-            ))
-          }
-        </ul>
-
-        <p class="t-body about__p">
-          One question wearing different clothes: what does the present state of this system tell you
-          about its next one? <a class="link-ink" href="/about">More about the company</a>
-        </p>
       </div>
     </div>
   </section>
@@ -280,10 +201,14 @@ const approach = [
       <div class="standard__cols stagger">
         {approach.map((line) => <p class="t-small">{line}</p>)}
       </div>
+
+      <p class="approach__more">
+        <a class="link-ink" href="/about">More about the company</a>
+      </p>
     </div>
   </section>
 
-  <HeadedSection id="research" label="Research" heading="The theory underneath, published.">
+  <HeadedSection id="research" label="Research" heading="Published work & preprints.">
     <RowLinks
       rows={[
         ...papers.map((paper) => ({
@@ -311,15 +236,36 @@ const approach = [
 
   .hero__lede {
     margin-block-start: 36px;
-    max-width: 50ch;
+    max-width: 52ch;
   }
 
-  .facts__wide {
-    font-size: 14px;
+  .pillar-index {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 18px;
+    margin-block-start: clamp(44px, 6vw, 72px);
+    padding-block-start: 24px;
+    border-top: 1px solid var(--hairline);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
   }
 
-  #what-we-do {
-    padding-block-start: var(--section-gap);
+  .pillar-index a {
+    color: var(--ink-2);
+    text-decoration: none;
+    padding-block: 6px;
+    transition: color var(--quick) ease-out;
+  }
+
+  .pillar-index a:hover {
+    color: var(--signal-ink);
+  }
+
+  .pillar-index__sep {
+    color: var(--ink-label);
   }
 
   /* --- three arms --------------------------------------------------------- */
@@ -515,18 +461,18 @@ const approach = [
     }
   }
 
-  /* --- inside / outside --------------------------------------------------- */
+  /* --- two tracks --------------------------------------------------------- */
 
-  .operations__label {
+  .tracks__label {
     display: block;
     margin-block-end: 40px;
   }
 
-  .operations__claim {
-    max-width: 25ch;
+  .tracks__claim {
+    max-width: 24ch;
   }
 
-  .views {
+  .tracks {
     display: grid;
     gap: 1px;
     margin-block-start: clamp(48px, 6vw, 80px);
@@ -534,185 +480,57 @@ const approach = [
     background: var(--hairline);
   }
 
-  .view {
-    padding: clamp(26px, 3vw, 40px);
+  .track {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(28px, 3.2vw, 44px);
     background: var(--ground);
   }
 
-  .view--joined {
+  .track--raised {
     background: var(--surface-raised);
   }
 
-  .view__name {
-    margin: 18px 0 22px;
+  .track__name {
+    margin: 18px 0 16px;
     font-family: var(--font-display);
     font-weight: 500;
-    font-size: clamp(21px, 1.9vw, 26px);
+    font-size: clamp(22px, 2.1vw, 28px);
     line-height: 1.15;
     letter-spacing: -0.022em;
     color: var(--ink);
   }
 
-  .view__list {
-    margin: 0;
+  .track__body {
+    margin: 0 0 24px;
+    max-width: 48ch;
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--ink-2);
+  }
+
+  .track__list {
+    margin: 0 0 28px;
     padding: 0;
     list-style: none;
     font-size: 15px;
     color: var(--ink-2);
   }
 
-  .view__list li {
+  .track__list li {
     padding-block: 11px;
     border-top: 1px solid var(--hairline);
   }
 
-  .view__body {
-    margin: 0 0 24px;
-    font-size: 15px;
-    line-height: 1.7;
-    color: var(--ink-2);
+  .track .link-ink {
+    margin-block-start: auto;
+    align-self: flex-start;
   }
 
   @media (min-width: 860px) {
-    .views {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+    .tracks {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-  }
-
-  /* --- about --------------------------------------------------------------- */
-
-  .about__title {
-    max-width: 22ch;
-  }
-
-  .about__p {
-    margin-block-start: 28px;
-  }
-
-  /* --- reported / inferred ------------------------------------------------
-     English carries the idea; the Sanskrit sits underneath as provenance,
-     not as the headline. Reversing those two makes the section read as being
-     about the name rather than about the work. */
-
-  .terms {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: stretch;
-    gap: 16px;
-    margin-block-start: 44px;
-  }
-
-  .term {
-    flex: 1 1 260px;
-    min-width: 0;
-    background: var(--surface);
-    border: 1px solid var(--hairline);
-    padding: 26px;
-    transition: border-color var(--quick) ease-out;
-  }
-
-  .term--signal {
-    background: var(--surface-raised);
-    border-left: 1px solid var(--signal);
-  }
-
-  .term__name {
-    display: block;
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: clamp(26px, 2.6vw, 34px);
-    line-height: 1.1;
-    letter-spacing: -0.028em;
-    color: var(--ink-3);
-  }
-
-  .term--signal .term__name {
-    color: var(--ink);
-  }
-
-  .term__gloss-label {
-    margin-block-start: 10px;
-  }
-
-  .term__gloss {
-    margin-block-start: 16px;
-    font-size: 15px;
-    line-height: 1.6;
-    color: var(--ink);
-  }
-
-  .term__foot {
-    margin-block-start: 20px;
-    padding-block-start: 14px;
-    border-top: 1px solid var(--hairline);
-    font-family: var(--font-mono);
-    font-size: 11px;
-    line-height: 1.6;
-    letter-spacing: 0.04em;
-    color: var(--ink-label);
-  }
-
-  .term__foot--signal {
-    color: var(--signal-ink);
-  }
-
-  .terms__arrow {
-    flex: 0 0 28px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .terms__line {
-    width: 100%;
-    height: 1px;
-    background: var(--hairline-bright);
-    transform-origin: left;
-  }
-
-  :global(.js) .reveal .terms__line {
-    transform: scaleX(0);
-    transition: transform var(--enter) var(--ease) 200ms;
-  }
-
-  :global(.js) .reveal.is-in .terms__line {
-    transform: scaleX(1);
-  }
-
-  @media (max-width: 620px) {
-    .terms__arrow {
-      flex: 1 1 100%;
-      height: 12px;
-    }
-  }
-
-  /* --- the flat domain list ----------------------------------------------- */
-
-  .domains {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 24px;
-    margin-block-start: 28px;
-  }
-
-  .domains li {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    border-top: 1px solid var(--hairline);
-    padding-block-start: 16px;
-  }
-
-  .domains__num {
-    font-size: 10px;
-    letter-spacing: 0.18em;
-    color: var(--ink-label);
-  }
-
-  .domains__text {
-    font-size: 15px;
-    line-height: 1.5;
-    color: var(--ink);
   }
 
   /* --- approach: no rail, the claim carries the section ------------------- */
@@ -737,6 +555,10 @@ const approach = [
   .standard__cols p {
     line-height: 1.7;
     color: var(--ink-2);
+  }
+
+  .approach__more {
+    margin-block: 36px 0;
   }
 
   .research__all {

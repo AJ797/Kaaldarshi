@@ -53,28 +53,26 @@ This is [machine learning](/solutions/analytics-ai/machine-learning) in its own 
 
 Some questions belong elsewhere. “Tell me the moment something looks odd” is [anomaly detection](/solutions/operational-intelligence/anomaly-detection). “Are we on target this week?” is a [KPI system](/solutions/operational-intelligence/kpi-systems). “Why does it take four days to find out?” is most likely a [data engineering](/solutions/data-engineering) problem, and a model will not shorten the delay.
 
-## A worked example
+## Two worked examples
 
-Imagine a distributor of catering equipment that keeps running out of some lines while others gather dust. Someone proposes an AI project.
+**Physical operations.** Imagine a distributor of catering equipment that keeps running out of some lines while others gather dust. Someone proposes an AI project. The first question is whether anyone can see which lines, at which depots, and since when. If not, a single report on stockouts and slow stock comes before anything else. If the trouble is seasonal demand, that is a forecasting problem. If shortages follow late supplier deliveries, an estimate of which purchase orders will slip helps more. If half the shortages are duplicate SKU codes, the useful model is one that resolves item records.
 
-The first question is whether anyone can see which lines, at which depots, and since when. If not, a single report on stockouts and slow stock comes before anything else. Suppose it shows that most of the trouble is in seasonal products. That is a forecasting problem. Suppose it shows instead that the shortages follow late deliveries from suppliers. Then better sales forecasts will not help much, and an estimate of which purchase orders will slip would. If it turns out that half the “shortages” are the same product listed under two codes, the useful model is one that matches duplicate items.
+**Digital and financial systems.** Imagine a fintech or SaaS platform seeing rising payment chargebacks and manual review backlogs, or a compliance team classifying thousands of incoming filings a week. Before training a complex model, we establish a simple rule-based baseline and backtest it against historical outcomes. If a calibrated credit or fraud scoring model clears that baseline on precision and recall without adding unacceptable latency, we build it into the live decision path. If the bottleneck is unstructured documents, a constrained classification pipeline with confidence thresholds routes uncertain cases to a reviewer and logs every correction for retraining.
 
-The complaint is the same in every case and the remedy is different. We would want to know which one applies before quoting for any of them.
+In both settings, the remedy follows the evidence, and we establish the baseline before committing to a build.
 
 ## How the work runs
 
-We begin with a question and a person who owns it. Then we look at whether the records can support an answer. Sometimes they cannot yet, and the first job is to start recording the right thing.
+We begin with a concrete decision, a measurable baseline and an owner. Then we test whether the historical records can support an answer, using strict backtesting rather than optimistic in-sample scores.
 
-A pilot takes on that one question over a few months, on your own data. The aim is to have something in use by the people it was made for, and a plain view of whether it was worth doing. If it was not, stop there.
-
-We write nearly all of it ourselves, and it connects to the systems your staff already use, so an estimate appears on the order screen and a report opens where people look for reports. The team that built it then operates it for the length of the contract, which may be one year or more than five. Models do need that attention. They are trained on a past that keeps getting older, and the work of keeping them current is covered under [MLOps](/solutions/platform-operations/mlops) and, for language models, [LLMOps](/solutions/platform-operations/llmops).
-
-Support, response times and ownership are agreed with each client and set down in the contract.
+- **2-Week Data & Baseline Audit.** We inspect the records, test a simple baseline against historical outcomes and establish whether a predictive or ML model will clear the bar. If the data cannot support it yet, you learn that in two weeks rather than six months.
+- **4–8 Week Production Build & Handoff.** We build, backtest and deploy the model or reporting layer on standard, inspectable open-source and cloud-native tooling inside your own cloud account, wired directly into your existing engineering or operational stack with full documentation and clean handoff.
+- **Optional Ongoing Operations Retainer.** Models degrade as the world moves. Your own engineers can take over the versioned training and evaluation pipelines at handoff, or we can stay on retainer to monitor drift and run retraining cycles under [MLOps](/solutions/platform-operations/mlops) and [LLMOps](/solutions/platform-operations/llmops).
 
 ## Who this is for
 
-This suits a company that makes the same decision over and over and keeps a record of how it turned out. A wholesaler placing hundreds of purchase orders a week. A field service firm scheduling engineers. A finance team that closes the books by hand and has no time left to read them.
+This suits any organization that makes high-volume or high-stakes decisions repeatedly and keeps a record of how they turned out. That includes fintech and SaaS teams building credit, fraud, churn, pricing or document-classification models alongside an internal engineering group, as well as distributors, field service firms and finance teams replacing guesswork with calibrated forecasts and trusted reporting.
 
-You do not need a data science department, and you do not need perfect data. You do need someone who wants the answer enough to change what they do when it arrives.
+You do not need perfect data to start. You do need a measurable outcome and an owner who will act on the result when it arrives.
 
-It is too early if your main systems are about to be replaced, since the history will change shape underneath the work. It is also too early if nobody can name the decision. A [data audit](/solutions/strategy/data-audit) is a better first step in both cases. It will show what your records can support today.
+It is too early if your core systems are mid-migration and the underlying history is still shifting, or if nobody can name the decision the model is meant to improve. A two-week [data audit](/solutions/strategy/data-audit) is the fastest way to check what your records can support today.

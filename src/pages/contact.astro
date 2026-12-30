@@ -4,7 +4,7 @@ import PageHero from '../components/PageHero.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import { OTHER_NEEDS, SOLUTION_NEEDS } from '../lib/contact';
-import { CONTACT_EMAIL, UDANT_EMAIL } from '../lib/site';
+import { CONTACT_EMAIL, DIRECT_EMAIL, UDANT_EMAIL } from '../lib/site';
 ---
 
 <Base
@@ -87,6 +87,10 @@ import { CONTACT_EMAIL, UDANT_EMAIL } from '../lib/site';
           <dd><a class="link-ink" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></dd>
         </div>
         <div>
+          <dt class="label">Direct</dt>
+          <dd><a class="link-ink" href={`mailto:${DIRECT_EMAIL}`}>{DIRECT_EMAIL}</a></dd>
+        </div>
+        <div>
           <dt class="label">Udant</dt>
           <dd><a class="link-ink" href={`mailto:${UDANT_EMAIL}`}>{UDANT_EMAIL}</a></dd>
         </div>
@@ -94,7 +98,7 @@ import { CONTACT_EMAIL, UDANT_EMAIL } from '../lib/site';
           <dt class="label">What happens next</dt>
           <dd>
             A person reads it and replies. If there is a fit, the first step is a conversation about
-            the problem, then a proposal for a pilot.
+            the problem, followed by a fixed-scope audit or build proposal.
           </dd>
         </div>
       </dl>

@@ -68,12 +68,14 @@ Some models should be switched off. The decision they supported has gone, or a s
 
 ## How an engagement runs
 
-MLOps consulting can easily end in a diagram of everything a company might need one day. We start with one model. It may be one your team has built and cannot get live, or one that comes out of our [machine learning](/solutions/analytics-ai/machine-learning) work.
+MLOps consulting can easily end in a diagram of everything a company might need one day. We keep it standalone and surgical, starting with the production models or pipelines that are hurting now.
 
-Over a pilot of a few months, that model goes the whole route in your own cloud account: rebuilt from versioned data, tested, run in shadow, and put in front of a small group. The second model can then reuse the path. If you go on to a full deployment, we [keep operating it](/solutions/platform-operations/managed-operations) for the contract term. When models are reviewed and who signs off a release are agreed with you, because they depend on what the models decide.
+- **2-Week MLOps Audit.** We inspect your existing training scripts, feature feeds, serving paths and monitoring in your own cloud account. You get a written diagnostic covering reproducibility gaps, silent drift risks, compute waste and a concrete remediation plan.
+- **4–6 Week Production Hardening Sprint.** We move your priority models onto standard, inspectable open-source and cloud-native tooling: versioned training pipelines, automated tests, shadow release paths, drift alerts and rollback gates, ending with clean documentation and handoff to your engineers.
+- **Optional Fractional Ops Retainer.** If you want ongoing [platform operations](/solutions/platform-operations/managed-operations), we stay on to monitor drift, manage retraining cycles and extend the pipeline to new models.
 
 ## Where it fits, and where it is too much
 
-It fits a company whose data scientists produce good work that stops at a slide deck. It fits a utility with several load models, each run by hand by whoever wrote it, or a healthcare supplier that may have to explain a stock decision long after it was made.
+It fits Series A to C SaaS, fintech and vertical-AI engineering teams whose product engineers or data scientists have models in production without automated retraining, lineage or drift monitoring. It also fits mid-sized operators with several forecasting or scoring models run by hand, or regulated teams that must explain a historical model decision months after it was made.
 
-It is too much for one model that runs once a year to inform a budget. A well-labeled folder and a careful colleague will do. If you have no model yet, begin with [predictive analytics](/solutions/analytics-ai/predictive-analytics) and find out whether the prediction is useful before paying to run it properly. And if the model in question writes sentences, most of its problems are different ones, covered under [LLMOps](/solutions/platform-operations/llmops).
+It is too much for one model that runs once a year to inform a budget. A well-labeled folder and a careful colleague will do. If you have no model yet, begin with [predictive analytics](/solutions/analytics-ai/predictive-analytics) and confirm the baseline before investing in serving infrastructure. And if the system in question is a language model, RAG pipeline or agent workflow, see [LLMOps](/solutions/platform-operations/llmops).

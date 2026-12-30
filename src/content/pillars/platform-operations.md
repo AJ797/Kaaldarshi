@@ -2,82 +2,84 @@
 name: "Platform & Operations"
 title: "Data platform services"
 seoTitle: "Data Platform Services | Kaaldarshi"
-description: "Data platform services in your own cloud account: cloud-native deployment, CI/CD, MLOps, LLMOps and day-to-day operation by the team that built it."
+description: "Data platform services in your own cloud account: MLOps, LLMOps, cloud-native deployment, CI/CD and clean handoff or fractional operations."
 primaryQuery: "data platform services"
 order: 5
-summary: "The running of it: deployed in your cloud, monitored, maintained and improved by the people who built it."
+summary: "MLOps, LLMOps and cloud-native data infrastructure, hardened in your own cloud with clean handoff."
 ---
 
-The cost most often left out of a proposal is the cost of an ordinary Tuesday in month fourteen. A supplier has changed the layout of a file, a certificate has expired, and the person who knew where the password was kept has taken another job. Our data platform services are about that Tuesday: where the system runs, how it gets changed, and who notices when part of it stops.
+The cost most often left out of an AI or data launch is month three in production. A prompt edit quietly degrades extraction accuracy, token and GPU bills triple after a traffic spike, a retrieval index drifts out of sync, or a scheduled training job fails on Friday and nobody notices until Tuesday. Our data platform services exist for that reality: where your models and pipelines run, how changes get tested before release, and how your team sees what is breaking before customers do.
 
 ## What a data platform is
 
-A data platform is the shared ground your data systems stand on. It includes the storage, the pipelines that fill it, the place where models and reports run, the permissions, and the tooling that takes a change from somebody’s laptop into daily use.
+A data platform is the shared ground your pipelines, predictive models and LLM workflows stand on. It covers storage, ingestion, model serving, evaluation harnesses, tracing, permissions, and the automated path that moves a change from a developer’s branch into live traffic.
 
-If you have an ERP export, a reporting database and a few scheduled scripts, you have a platform already. It may simply have no owner. The symptoms are familiar:
+If your product engineers are maintaining a retrieval pipeline, a handful of model endpoints and a few scheduled jobs, you already have a platform. It may simply have outgrown the scripts that launched it. The symptoms are familiar:
 
-- Important jobs run on a server nobody dares to restart.
-- Fixes are made directly in the live system, because there is nowhere else to make them.
-- A feed stops on Friday and finance finds out on Wednesday.
-- A supplier hosts the system, and getting your own records out means raising a ticket.
-- The cloud bill goes up and no one can say which part of it is useful.
+- An LLM or agent workflow ships without an automated evaluation suite, so every prompt tweak is a guess.
+- Inference and GPU spend climbs faster than usage, and nobody can attribute cost to a specific route, prompt or tenant.
+- Latency spikes across chained tool calls or multi-agent steps, with no trace showing where time was spent.
+- A production model is updated by hand because the training pipeline only works on one engineer’s machine.
+- A critical feed or webhook stops silently, and downstream analytics or billing keep running on stale records.
 
 ## Running in your own cloud account
 
-A common way to buy a data system is to send your data to the company that sells it. They hold the account, the database and the backups. You hold a login.
+Everything we build runs inside your own VPC and cloud account, on standard, inspectable open-source and cloud-native tooling. You do not send records to a proprietary hosted layer, and you are not locked into custom frameworks only one vendor can read.
 
-We do it the other way round. The system is deployed into a cloud account that belongs to your company. In practice, that divides things as follows.
+In practice, ownership divides cleanly:
 
-**What you hold.** The account itself, the records in it, the bill from the cloud provider, and the final say over who gets in. Your own administrators can look at what is running without going through us.
+**What you hold.** The cloud account, the data, the infrastructure-as-code repositories, the evaluation suites, the cloud bill and final authority over access. Your own engineers can inspect, modify and extend every component without going through us.
 
-**What we hold.** The access you grant us, limited to the parts we need in order to build and operate the system. We also hold the working knowledge: how it is put together, how changes are released, and why the odd-looking parts are odd. Who owns the software is a separate question, and the contract answers it.
+**What we hold.** Scoped access granted to named engineers for the duration of the engagement, plus responsibility for delivering tested, documented infrastructure that your team can operate on day one after handoff.
 
-**What happens to access.** It is given to named people and roles, so you can see who has it. It can be narrowed when the work moves from building to running, and you can withdraw it. When a contract ends, our access is removed and your records are where they were, because they were in your account to begin with.
-
-This arrangement asks something of you in return. Somebody on your side has to own the account, approve access and read the bill. We can help set that up, but the ownership should sit with you.
+**What happens at handoff.** Access is narrowed or revoked on your schedule. Because the stack is built on standard tooling in your own environment, nothing stops working when an engagement ends.
 
 ## What we mean by cloud-native
 
-The term is used loosely. We mean that the system is designed for rented infrastructure from the start, instead of being lifted out of a server room with its habits intact.
+We mean infrastructure designed for elastic compute and automated recovery from the start, rather than brittle single-box deployments.
 
-Storage and computing are kept apart, so a heavy month-end calculation can borrow more machines for an hour and give them back. The parts are small enough to replace one at a time. The setup is written as code, which means an environment can be rebuilt from a file and does not depend on somebody’s memory of which boxes they ticked.
+Storage and compute stay separate, so batch backfills, embedding jobs or model evaluations can scale up for an hour and scale back to zero. Environments are defined as code, so staging matches production and a broken deployment can be rolled back in minutes. Cost controls, rate limits and caching sit in the architecture rather than in a post-mortem spreadsheet.
 
-None of this makes a system cheap by itself. A careless design on rented machines can run up a bill faster than an old server ever could, so we treat cost as part of the design. Some things also belong close to the work. A machine on a factory floor with a poor connection should not wait on a distant data center to decide whether to stop.
+That matters acutely for LLM and multi-agent workloads. A naive agent loop that retries full-context calls on every tool timeout can burn through a monthly inference budget in an afternoon. Routing simple classification steps to smaller models, bounding context windows, caching deterministic lookups and enforcing per-tenant budgets are engineering decisions, not afterthoughts.
 
 ## How a change gets out
 
-CI/CD stands for continuous integration and continuous delivery. Changes are kept in version control, tested automatically when they are submitted, and released along a scripted path that does not rely on someone copying files by hand.
+CI/CD for data and AI systems treats prompts, schemas, feature pipelines and model weights with the same discipline as application code.
 
-We treat it as ordinary working practice, much as an accountant treats double entry. Take a correction to the way margin is calculated. It is written as a proposed change, run against cases where the right answer is known, and reviewed. It is tried somewhere harmless before it goes live. The earlier version is kept, so there is something to go back to.
+Take a change to a retrieval prompt or a scoring threshold. It is committed to version control, evaluated automatically against a versioned dataset of real production edge cases, checked for latency, cost and prompt-injection regressions, and promoted through staging before touching live traffic. The previous version stays ready for immediate rollback.
 
-Testing only checks what somebody thought to check, and mistakes still get through. The benefit is that you can see what changed and when, which shortens the search. How much of this machinery a system needs depends on what it does. A weekly report for six people can live with less ceremony than the tool that sets your prices.
+Automated tests only catch what has been encoded, and novel failures still appear in live traffic. The point is that every release is traceable: you can see which prompt, model version, retrieval chunk or schema change moved the metric, and revert it in minutes rather than spending two days debugging in the dark.
 
 ## Who is watching it
 
-Software does the dull part. It can check whether a job ran, whether about as many rows arrived as usual, whether the totals agree with the source, and whether spending is climbing. Those checks are cheap to write and easy to write too many of.
+Software handles the continuous checks: job completion, schema drift, row-count anomalies, p95 latency, error rates, token spend per task and online evaluation scores. Those checks are written to stay quiet when things are normal and surface exact context when a threshold is crossed.
 
-People do the rest. An alert is only useful if it reaches somebody who knows the system and can tell a late file from a lost one. Deciding which events deserve to interrupt that person is a design job, and we do it with the people who depend on the result.
-
-The hours covered, the way problems are reported and what happens next are agreed with each client and written into the contract. They differ too much from one system to another for this page to state them.
+People handle judgment and architecture. An alert only helps if it reaches an engineer with a trace attached and a clear runbook. Whether alerts route to your internal on-call rotation after handoff or to our team under an optional fractional operations retainer, deciding what deserves to wake somebody up is part of the build.
 
 ## The services under this heading
 
-[MLOps](/solutions/platform-operations/mlops) is for predictive models. It covers the route from a data scientist’s notebook into daily use, and the less popular subject of what to do when a model has stopped earning its place.
+[LLMOps](/solutions/platform-operations/llmops) is for systems built on language models, RAG pipelines and agent workflows, which fail fluently. The work covers evaluation harnesses, end-to-end tracing, prompt-injection and access controls, latency optimization and inference cost governance.
 
-[LLMOps](/solutions/platform-operations/llmops) is for systems built on language models, which fail in a different way: fluently. The work is in testing answers, tracing where they came from, and controlling what the model may read and spend.
+[MLOps](/solutions/platform-operations/mlops) is for predictive and scoring models. It covers reproducible training pipelines, data and model versioning, shadow deployments, drift detection and controlled retraining or retirement.
 
-[Managed analytics services](/solutions/platform-operations/managed-operations) cover the working relationship once things are live, including how you ask for a change, what you are shown, and how it ends.
+[Managed analytics services](/solutions/platform-operations/managed-operations) cover optional ongoing operations once a platform is hardened, with clear scopes for monitoring, incident response and incremental changes.
 
-If the platform you have is the source of the trouble, the first step may be [modernizing it](/solutions/data-engineering/platform-modernization), since running it carefully will not repair it.
+If the underlying warehouse or data stack is the bottleneck, the first step may be [platform modernization](/solutions/data-engineering/platform-modernization), since better operations will not fix a broken foundation.
 
 ## How the work runs
 
-These services are rarely bought alone. They come with something to run, such as a forecasting model or a new operational system, and the platform is built to the size of that first thing. We advise against building a large one in advance and waiting for uses to appear.
+MLOps and LLMOps are standalone, surgical engagements. You do not need to buy a broader transformation or replace your existing stack to bring us in. Most teams already have models, RAG pipelines or data jobs running in production and need them hardened quickly.
 
-The pilot lasts a few months and runs in your account, so questions about access and cost come up while the system is still small. Deployment extends what the pilot proved and leaves out what it did not. After that, the team that built it operates it for the contract, which can be one year or more than five. Most of the work is remote, and we come on site when it calls for that.
+We structure work in three modular stages:
+
+- **2-Week LLMOps / MLOps Audit.** A fixed-scope diagnostic in your live environment. We trace inference spend, latency bottlenecks, evaluation gaps, security and access boundaries, and pipeline fragility. You receive a written engineering report and prioritized remediation plan your team can execute with or without us.
+- **4–6 Week Production Hardening & Eval Sprint.** Focused implementation of evaluation harnesses, tracing, CI/CD release gates, cost controls, drift monitoring and infrastructure-as-code in your own cloud account, ending with documentation and clean handoff to your engineers.
+- **Optional Fractional Ops Retainer.** Ongoing monitoring, evaluation upkeep, model retraining and platform maintenance for teams that prefer not to hire a full-time MLOps or platform group right away.
 
 ## Who it is for
 
-Mostly mid-sized companies that depend on their data and do not employ a platform team. A manufacturer may have a capable IT department that looks after networks and laptops, with nobody whose job is the pipeline behind the production report. A distributor may have one very good analyst who has become the platform by accident.
+First, Series A to C SaaS, fintech and vertical-AI engineering teams whose product engineers are burning cycles babysitting fragile RAG pipelines, multi-agent latency, runaway token or GPU bills, or unversioned models. You have strong engineers building the product; you do not want them spending half their week on evaluation infrastructure and inference plumbing.
 
-If you already have engineers who run this well, keep them on it. If a packaged product covers your reporting and you are content for its maker to host your data, that will be simpler than what we do. And if nobody on your side can take ownership of a cloud account, settle that first, because the rest of the arrangement depends on it.
+Second, mid-sized companies that depend on production data and models without a dedicated platform team, where an analyst or backend developer has become the accidental owner of every pipeline and scheduled job.
+
+If you already have a dedicated MLOps or platform engineering group with spare capacity, keep them on it. If you want a fast, surgical hardening sprint with standard open-source tooling and a clean handoff back to your team, this is what we built the practice for.

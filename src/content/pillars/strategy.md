@@ -2,7 +2,7 @@
 name: "Strategy & Advisory"
 title: "Data strategy consulting"
 seoTitle: "Data Strategy Consulting | Kaaldarshi"
-description: "Data strategy consulting for mid-sized companies: an audit of what you have, and a roadmap ordered by what it changes for the business."
+description: "Data strategy consulting and AI readiness audits for technical leaders and operators: an honest diagnostic and a prioritized engineering roadmap."
 primaryQuery: "data strategy consulting"
 order: 6
 summary: "An honest look at what your data can support today, and an order to fix things in."
@@ -14,7 +14,7 @@ Data strategy has a poor reputation, and some of it is earned. The familiar prod
 
 A data strategy is a handful of decisions, written down with their reasons. Which business questions are worth spending money on. Which records answer them, and who is responsible for keeping those records right. What to build, what to buy, and what to leave alone. What comes first.
 
-It should be short enough that a finance director and a warehouse manager could both read it and agree on what it says. Technology choices belong in it only where they change the cost or close off an option. If the document would make equal sense with another company’s name on the cover, it has not decided anything.
+It should be short enough that a CTO, a finance director and an operations lead could all read it and agree on what it says. Technology choices belong in it only where they change the cost, latency or maintainability of the system. If the document would make equal sense with another company’s name on the cover, it has not decided anything.
 
 ## The problems it is for
 
@@ -50,14 +50,14 @@ There is an obvious objection. A firm that builds has a reason to recommend buil
 
 ## What an engagement looks like
 
-It is a small team and a lot of listening. We work remotely by default and come on site when the work needs it, which for this kind of work can mean standing in the stockroom while a delivery is booked in.
+It is a small senior engineering team and a lot of direct inspection. Most audits run remotely in two weeks, and we come on site when physical operations call for it.
 
-1. **Agree the question.** “Review our data” is too wide to finish. “Can we trust stock and margin well enough to automate purchasing?” is a question with an answer. We settle the wording with you, along with the systems in scope and the date the work ends.
-2. **Look at the records themselves.** System documentation says what a field was meant to hold. We read what is in it, and talk to the people who fill it in.
-3. **Put the findings in front of the people they concern.** If we have misread something, the person who runs that process should get to say so before the directors read it.
-4. **Decide, with the right people in the room.** Sequencing involves trade-offs between departments. We can set out the options and say which we would pick. Choosing is your job, and it goes better when the person holding the budget is present.
+1. **Agree the question.** “Review our data” is too wide to finish. “Is our data and inference architecture ready to scale this LLM workflow without tripling unit costs?” or “Can we trust stock and margin well enough to automate purchasing?” are questions with concrete answers. We settle the wording with you, along with the systems in scope and the date the work ends.
+2. **Inspect the live systems and records.** Architecture diagrams and documentation say what a pipeline or field was meant to hold. We read the actual schemas, traces, cloud bills and records, and talk to the engineers or operators who live with them.
+3. **Put the findings in front of the people they concern.** If we have misread a constraint, the engineer or manager who runs that system should get to say so before leadership reads the report.
+4. **Decide, with the right people in the room.** Sequencing involves trade-offs between product, engineering and operations. We set out the options and say which we would pick. Choosing is your job, and it goes better when the person holding the budget is present.
 
-If you then want us to build, the first project runs as a pilot for a few months in your own cloud account, followed by deployment and operation. If you would rather use somebody else, the documents are written to survive that.
+If you then want us to build, the first project runs as a fixed-scope 4–8 week build and handoff sprint in your own cloud account, with an optional operations retainer afterward. If you would rather execute internally or use somebody else, the documents are written to survive that.
 
 ## When you need no strategy at all
 
@@ -73,6 +73,10 @@ One modest project, chosen by common sense and finished, will often teach a comp
 
 ## Who it is for
 
-This is for companies where the stakes are large enough to think first and there is no department of analysts to do it. A manufacturer weighing a new [ERP](/solutions/business-systems/custom-erp-development) against repairs to the old one. A healthcare supplier with good records in four places and no way to see them together. A retailer whose stores, website and finance team each count a sale at a different moment. A utility with years of meter and maintenance data and a vague sense that it ought to be useful.
+This serves two groups where the cost of building the wrong thing is high.
 
-Bring the question that is bothering you, even if it is badly formed. Working out whether it needs a strategy, a project or an afternoon with a spreadsheet is a fair use of a first conversation.
+First, technical leaders — CTOs and VPs of Engineering at Series A to C SaaS, fintech and vertical-AI companies — who want an independent AI/LLM readiness audit or data architecture review before committing headcount or signing a multi-year vendor contract.
+
+Second, COOs, CFOs and managing directors at mid-sized operators weighing a major systems decision without an internal architecture group: a manufacturer weighing a new [ERP](/solutions/business-systems/custom-erp-development) against repairs to the old one, a healthcare supplier with records split across four depots, or a retailer whose stores, website and finance team each count a sale at a different moment.
+
+Bring the question that is bothering you, even if it is badly formed. Working out whether it needs a two-week audit, a focused build sprint or an afternoon with a spreadsheet is a fair use of a first conversation.

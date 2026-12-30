@@ -63,6 +63,6 @@ How support works, how quickly changes are made and who is on call are agreed wi
 
 ## Who this is for
 
-Mid-sized companies, mostly. Large enough that the workarounds are expensive, and small enough that a two-year packaged rollout would consume the people who run the place. The common thread is a process worth protecting: distribution, manufacturing, field service, [logistics](/industries/logistics), or a services firm with unusual billing.
+Business systems is our dedicated vertical practice for mid-sized operators whose competitive edge lives in a process that off-the-shelf software flattens. Large enough that spreadsheet workarounds are expensive, and small enough that a two-year packaged rollout would consume the people who run the place. The common thread is a process worth protecting: distribution, manufacturing, field service, [logistics](/industries/logistics), or a services firm with unusual billing.
 
 If you are not sure whether you need a new system or a better connection between the ones you have, start with [systems integration](/solutions/data-engineering/systems-integration) or a [data audit](/solutions/strategy/data-audit). Both cost less, and both tell you something true about the bigger question.
